@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment & local config
+.env
+.env.*
+*.local
+
+# Logs & OS caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Duplicate root-level raw video drops (canonical copies live in public/assets/gallery/)
+/*.mp4

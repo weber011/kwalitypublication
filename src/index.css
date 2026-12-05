@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  /* Retained Brand Anchors */
+  --color-maroon: #800D24;
+  --color-maroon-dark: #590719;
+
+  /* Storybook Violet & Pure White Educational Palette (Matched to NOW BG WIDESCREEN NEW.png & NEW BG MOBILE ONE MORE.png) */
+  --color-violet: #7C3AED;
+  --color-violet-deep: #4C1D95;
+  --color-violet-mid: #8B5CF6;
+  --color-violet-soft: #F5F0FF;
+  --color-lavender: #EFE7FF;
+  --color-orchid: #EC4899;
+  --color-orchid-soft: #FDF2F8;
+  --color-indigo-ink: #1E1B4B;
+  --color-muted-plum: #5B527A;
+  --color-cyan: #38BDF8;
+  --color-cyan-soft: #F0F9FF;
+
+  /* Crisp White & Lavender Neutral Bases */
+  --color-ivory: #FFFFFF;
+  --color-cream: #F6F1FF;
+  --color-charcoal: #1E1B4B;
+  --color-muted: #5B527A;
+
+  /* Eye-Catching Storybook Display + Crisp Modern Body Typography */
+  --font-serif: "Fredoka", "Plus Jakarta Sans", "Nunito", system-ui, sans-serif;
+  --font-display: "Fredoka", "Plus Jakarta Sans", "Nunito", system-ui, sans-serif;
+  --font-accent: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Nunito", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: var(--color-charcoal);
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Responsive Hero Backgrounds using NOW BG WIDESCREEN NEW.png & NEW BG MOBILE ONE MORE.png */
+.hero-canvas {
+  background-color: #FAF7FF;
+  background-image: url('/assets/hero-mobile-kids.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+@media (min-width: 768px) {
+  .hero-canvas {
+    background-image: url('/assets/hero-desktop-kids.png');
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Playful white + violet storybook cards */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 2px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 12px 30px -14px rgba(109, 40, 217, 0.14);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -12px rgba(124, 58, 237, 0.22);
+  border-color: rgba(124, 58, 237, 0.55);
+}
+
+/* Signature Violet & Orchid gradient top accent strip */
+.rainbow-strip {
+  background: linear-gradient(
+    90deg,
+    #6D28D9 0%,
+    #8B5CF6 35%,
+    #C084FC 60%,
+    #EC4899 82%,
+    #7C3AED 100%
+  );
+}
+
+/* Gentle floating motion for subtle educational accents */
+@keyframes kids-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+.kids-float {
+  animation: kids-float 6s ease-in-out infinite;
+}
+
+.kids-float-delayed {
+  animation: kids-float 7.5s ease-in-out 1.4s infinite;
+}
+
+/* Lightweight scroll reveal animations */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-element.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-dropdown-open .reveal-element {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Continuous running video gallery marquee */
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gallery-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-track.is-paused,
+.gallery-marquee-wrapper:hover .gallery-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-element {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .editorial-card,
+  .editorial-card:hover {
+    transform: none;
+    transition: none;
+  }
+  .kids-float,
+  .kids-float-delayed,
+  .gallery-marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom White-Violet Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(109, 40, 217, 0.8);
+}

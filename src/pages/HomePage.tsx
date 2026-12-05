@@ -15,6 +15,7 @@ import { DealerEnquiryForm } from '../components/sections/DealerEnquiryForm';
 import { ContactSection } from '../components/sections/ContactSection';
 import { SocialMediaSection } from '../components/sections/SocialMediaSection';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
+import { WelcomeEnquiryModal } from '../components/ui/WelcomeEnquiryModal';
 
 export function HomePage() {
   useDocumentMeta({
@@ -41,6 +42,7 @@ export function HomePage() {
       <ContactSection />
       <SocialMediaSection />
       <FinalCtaSection />
+      <WelcomeEnquiryModal />
     </main>
   );
 }

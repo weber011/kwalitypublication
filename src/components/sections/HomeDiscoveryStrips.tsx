@@ -37,14 +37,14 @@ export function HomeDiscoveryStrips() {
           </div>
 
           {/* Right Cards Strip */}
-          <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {CATALOGUE_CATEGORIES.map((category) => (
               <Link
                 key={category.slug}
                 to={`/publications/${category.slug}`}
-                className="group flex items-center gap-3 rounded-2xl border-2 border-[#E5DCFF] bg-white p-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7C3AED] hover:shadow-md xl:flex-col xl:items-stretch"
+                className="group flex flex-col items-stretch gap-2.5 rounded-2xl border-2 border-[#E5DCFF] bg-white p-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7C3AED] hover:shadow-md"
               >
-                <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-[#EFE7FF] bg-[#FAF7FF] xl:h-28 xl:w-full">
+                <div className="h-24 w-full shrink-0 overflow-hidden rounded-xl border border-[#EFE7FF] bg-[#FAF7FF] sm:h-28">
                   <img
                     src={category.coverImage}
                     alt={`${category.title} cover`}

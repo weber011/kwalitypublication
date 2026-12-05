@@ -95,3 +95,24 @@ export function buildDealerEnquiryMessage(data: DealerEnquiryPayload): string {
 
   return lines.join('\n');
 }
+
+export interface QuickPopupEnquiryPayload {
+  role: 'Seller' | 'Distributor' | 'School';
+  organizationName: string;
+  name: string;
+  phone: string;
+}
+
+export function buildQuickPopupEnquiryMessage(data: QuickPopupEnquiryPayload): string {
+  const orgLabel = data.role === 'School' ? 'School Name' : 'Company / Firm Name';
+  return [
+    'Hello Kwality Publications,',
+    'Quick Enquiry from Website Visitor:',
+    `Category: ${data.role}`,
+    `${orgLabel}: ${data.organizationName.trim()}`,
+    `Name: ${data.name.trim()}`,
+    `Phone Number: ${data.phone.trim()}`,
+    'Please connect with us to share catalogue & partnership details.',
+    'Thank you.',
+  ].join('\n');
+}

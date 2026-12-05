@@ -37,18 +37,18 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="hero-canvas relative flex min-h-[730px] items-center overflow-hidden pt-28 pb-56 sm:min-h-[760px] sm:pt-32 sm:pb-64 md:min-h-[640px] md:py-24 lg:min-h-[680px] lg:py-28"
+      className="hero-canvas relative flex min-h-[580px] items-center overflow-hidden pt-24 pb-14 sm:min-h-[620px] sm:pt-28 sm:pb-16 md:min-h-[590px] md:py-24 lg:min-h-[630px] lg:py-24"
     >
-      {/* Crisp white-violet center legibility scrim preserving illustrated corners cleanly */}
+      {/* Crisp white-violet center legibility scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.82)_0%,rgba(245,240,255,0.34)_54%,transparent_82%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.78)_0%,rgba(245,240,255,0.32)_54%,transparent_82%)]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Left Hero Column */}
-          <div className="text-center md:col-span-6 md:pb-16 md:text-left lg:col-span-6 lg:pb-12">
+          <div className="text-center md:col-span-6 md:text-left lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C4B5FD] bg-[#F5F0FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#5B21B6] shadow-2xs sm:text-xs">
               <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" aria-hidden="true" />
               <span>Established {BUSINESS_CONFIG.establishedYear}</span>
@@ -126,8 +126,8 @@ export function HeroSection() {
           </div>
 
           {/* Right Hero Column — Clickable AI Genie Details Card + Static Non-Clickable Books Showcase */}
-          <div className="relative md:col-span-6 md:pt-8 md:pr-8 md:pb-20 lg:col-span-6 lg:pt-10 lg:pr-14 lg:pb-24">
-            <div className="mx-auto flex w-full max-w-[430px] flex-col gap-3.5 sm:gap-4 md:ml-auto md:mr-2">
+          <div className="relative md:col-span-6 lg:col-span-6">
+            <div className="mx-auto flex w-full max-w-[440px] flex-col gap-3.5 sm:gap-4 md:ml-auto md:mr-0">
               {/* Clickable Cute Kiddish AI Genie Showcase -> /digital-learning/ai-genie */}
               <Link
                 to="/digital-learning/ai-genie"

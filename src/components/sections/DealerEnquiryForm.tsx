@@ -661,7 +661,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-7 py-3 text-sm font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#FFE8A3] px-7 py-3 text-sm font-extrabold text-[#111827] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#FFB5C8] disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {isSubmitting ? (
                     <>
@@ -680,7 +680,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] px-5 py-3 text-sm font-extrabold text-[#4C1D95] transition-colors hover:bg-[#EFE7FF]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#A8E6CF] px-5 py-3 text-sm font-extrabold text-[#111827] transition-colors hover:bg-[#FFE8A3]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#16A34A]" />
                   <span>Direct WhatsApp Enquiry</span>
@@ -765,10 +765,10 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
           <Reveal>
             <SectionHeader
               eyebrow="Partner With Us"
-              accent="purple"
+              accent="combo10"
               title={
                 <>
-                  Become a Dealer / <span className="text-[#7C3AED]">Enquiry Form</span>
+                  Become a Dealer / <span className="text-[#DB2777]">Enquiry Form</span>
                 </>
               }
               subtitle="Submit your dealership, bookseller, or school book enquiry on our dedicated enquiry form page."
@@ -786,7 +786,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             sublabel="Fill details, upload Visiting Card / Banner & send via WhatsApp"
             badge="Quick Form"
             icon={<Send className="h-5 w-5" aria-hidden="true" />}
-            variant="purple"
+            variant="combo10"
           >
             {formCard}
           </MobileDropdown>

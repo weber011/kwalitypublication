@@ -14,7 +14,17 @@ export type MobileDropdownVariant =
   | 'fresh'
   | 'purple'
   | 'pink'
-  | 'orange';
+  | 'orange'
+  | 'combo1'
+  | 'combo2'
+  | 'combo3'
+  | 'combo4'
+  | 'combo5'
+  | 'combo6'
+  | 'combo7'
+  | 'combo8'
+  | 'combo9'
+  | 'combo10';
 
 interface MobileDropdownProps {
   sectionId?: string;
@@ -36,93 +46,152 @@ const VARIANT_STYLES: Record<
   MobileDropdownVariant,
   { button: string; iconBox: string; badge: string; sublabel: string; chevronBox: string }
 > = {
+  combo1: {
+    button: 'border-[#4D96FF] bg-white text-[#111827] shadow-sm hover:border-[#FFD93D]',
+    iconBox: 'bg-[#FFD93D] text-[#111827]',
+    badge: 'bg-[#4D96FF] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#4D96FF] text-white',
+  },
+  combo2: {
+    button: 'border-[#B8A1FF] bg-white text-[#111827] shadow-sm hover:border-[#FF8FAB]',
+    iconBox: 'bg-[#FF8FAB] text-[#111827]',
+    badge: 'bg-[#B8A1FF] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FF8FAB] text-[#111827]',
+  },
+  combo3: {
+    button: 'border-[#FF914D] bg-white text-[#111827] shadow-sm hover:border-[#40C9C6]',
+    iconBox: 'bg-[#FF914D] text-[#111827]',
+    badge: 'bg-[#40C9C6] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#40C9C6] text-[#111827]',
+  },
+  combo4: {
+    button: 'border-[#8B5CF6] bg-white text-[#111827] shadow-sm hover:border-[#FFE45E]',
+    iconBox: 'bg-[#8B5CF6] text-white',
+    badge: 'bg-[#FFE45E] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#8B5CF6] text-white',
+  },
+  combo5: {
+    button: 'border-[#3987E8] bg-white text-[#111827] shadow-sm hover:border-[#FF4D4D]',
+    iconBox: 'bg-[#FF4D4D] text-white',
+    badge: 'bg-[#FFD93D] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#3987E8] text-white',
+  },
+  combo6: {
+    button: 'border-[#9BE7C4] bg-white text-[#111827] shadow-sm hover:border-[#FFC6A8]',
+    iconBox: 'bg-[#FFC6A8] text-[#111827]',
+    badge: 'bg-[#9BE7C4] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#9BE7C4] text-[#111827]',
+  },
+  combo7: {
+    button: 'border-[#38B2AC] bg-white text-[#111827] shadow-sm hover:border-[#FF6B6B]',
+    iconBox: 'bg-[#FF6B6B] text-white',
+    badge: 'bg-[#FFF4D6] text-[#111827] border border-[#38B2AC]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#38B2AC] text-white',
+  },
+  combo8: {
+    button: 'border-[#A8DADC] bg-white text-[#111827] shadow-sm hover:border-[#FFB5A7]',
+    iconBox: 'bg-[#FFB5A7] text-[#111827]',
+    badge: 'bg-[#A8DADC] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FFB5A7] text-[#111827]',
+  },
+  combo9: {
+    button: 'border-[#9B5DE5] bg-white text-[#111827] shadow-sm hover:border-[#FF914D]',
+    iconBox: 'bg-[#B7E778] text-[#111827]',
+    badge: 'bg-[#FF914D] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#9B5DE5] text-white',
+  },
+  combo10: {
+    button: 'border-[#FFB5C8] bg-white text-[#111827] shadow-sm hover:border-[#FFE8A3]',
+    iconBox: 'bg-[#FFE8A3] text-[#111827]',
+    badge: 'bg-[#FFB5C8] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FFB5C8] text-[#111827]',
+  },
   ivory: {
-    button:
-      'border-[#DDD6FE] bg-white text-[#4C1D95] shadow-xs hover:border-[#8B5CF6] hover:bg-[#FAF7FF]',
-    iconBox: 'bg-[#F5F0FF] text-[#6D28D9]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#EFE7FF] text-[#5B21B6]',
+    button: 'border-[#4D96FF] bg-white text-[#111827] shadow-sm hover:border-[#FFD93D]',
+    iconBox: 'bg-[#FFD93D] text-[#111827]',
+    badge: 'bg-[#4D96FF] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#4D96FF] text-white',
   },
   cream: {
-    button:
-      'border-[#DDD6FE] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-white text-[#5B21B6] border border-[#C4B5FD]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#F5F0FF] text-[#6D28D9]',
+    button: 'border-[#38B2AC] bg-white text-[#111827] shadow-sm hover:border-[#FF6B6B]',
+    iconBox: 'bg-[#FFF4D6] text-[#111827]',
+    badge: 'bg-[#38B2AC] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FF6B6B] text-white',
   },
   sky: {
-    button:
-      'border-[#DDD6FE] bg-white text-[#1E1B4B] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#EFE7FF] text-[#5B21B6]',
+    button: 'border-[#4D96FF] bg-white text-[#111827] shadow-sm hover:border-[#FFD93D]',
+    iconBox: 'bg-[#4D96FF] text-white',
+    badge: 'bg-[#FFD93D] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#4D96FF] text-white',
   },
   lime: {
-    button:
-      'border-[#C4B5FD] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#FDF2F8] text-[#BE185D] border border-[#FBCFE8]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#7C3AED] text-white',
+    button: 'border-[#B7E778] bg-white text-[#111827] shadow-sm hover:border-[#9B5DE5]',
+    iconBox: 'bg-[#B7E778] text-[#111827]',
+    badge: 'bg-[#9B5DE5] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#9B5DE5] text-white',
   },
   sunny: {
-    button:
-      'border-[#DDD6FE] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#C4B5FD]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#EFE7FF] text-[#5B21B6]',
+    button: 'border-[#FFD93D] bg-white text-[#111827] shadow-sm hover:border-[#4D96FF]',
+    iconBox: 'bg-[#FFD93D] text-[#111827]',
+    badge: 'bg-[#4D96FF] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#4D96FF] text-white',
   },
   coral: {
-    button:
-      'border-[#FBCFE8] bg-white text-[#4C1D95] shadow-xs hover:border-[#EC4899] hover:bg-[#FDF2F8]',
-    iconBox: 'bg-[#FCE7F3] text-[#BE185D]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#FCE7F3] text-[#BE185D]',
+    button: 'border-[#FF6B6B] bg-white text-[#111827] shadow-sm hover:border-[#38B2AC]',
+    iconBox: 'bg-[#FF6B6B] text-white',
+    badge: 'bg-[#38B2AC] text-white',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#38B2AC] text-white',
   },
   fresh: {
-    button:
-      'border-[#C4B5FD] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-white text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#EFE7FF] text-[#5B21B6]',
+    button: 'border-[#9BE7C4] bg-white text-[#111827] shadow-sm hover:border-[#FFC6A8]',
+    iconBox: 'bg-[#9BE7C4] text-[#111827]',
+    badge: 'bg-[#FFC6A8] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#9BE7C4] text-[#111827]',
   },
   purple: {
-    button:
-      'border-[#C4B5FD] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#FDF2F8] text-[#BE185D] border border-[#FBCFE8]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#7C3AED] text-white',
+    button: 'border-[#8B5CF6] bg-white text-[#111827] shadow-sm hover:border-[#FFE45E]',
+    iconBox: 'bg-[#8B5CF6] text-white',
+    badge: 'bg-[#FFE45E] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#8B5CF6] text-white',
   },
   pink: {
-    button:
-      'border-[#FBCFE8] bg-white text-[#4C1D95] shadow-xs hover:border-[#EC4899] hover:bg-[#FDF2F8]',
-    iconBox: 'bg-[#FCE7F3] text-[#BE185D]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#FCE7F3] text-[#BE185D]',
+    button: 'border-[#FF8FAB] bg-white text-[#111827] shadow-sm hover:border-[#B8A1FF]',
+    iconBox: 'bg-[#FF8FAB] text-[#111827]',
+    badge: 'bg-[#B8A1FF] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FF8FAB] text-[#111827]',
   },
   orange: {
-    button:
-      'border-[#DDD6FE] bg-white text-[#4C1D95] shadow-xs hover:border-[#8B5CF6] hover:bg-[#FAF7FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#DDD6FE]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#EFE7FF] text-[#5B21B6]',
+    button: 'border-[#FF914D] bg-white text-[#111827] shadow-sm hover:border-[#40C9C6]',
+    iconBox: 'bg-[#FF914D] text-[#111827]',
+    badge: 'bg-[#40C9C6] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#40C9C6] text-[#111827]',
   },
   dark: {
-    button:
-      'border-[#C4B5FD] bg-white text-[#4C1D95] shadow-xs hover:border-[#7C3AED] hover:bg-[#F5F0FF]',
-    iconBox: 'bg-[#EFE7FF] text-[#6D28D9]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border border-[#C4B5FD]',
-    sublabel: 'text-[#5B527A]',
-    chevronBox: 'bg-[#7C3AED] text-white',
+    button: 'border-[#3987E8] bg-white text-[#111827] shadow-sm hover:border-[#FF4D4D]',
+    iconBox: 'bg-[#3987E8] text-white',
+    badge: 'bg-[#FFD93D] text-[#111827]',
+    sublabel: 'text-[#374151]',
+    chevronBox: 'bg-[#FF4D4D] text-white',
   },
 };
 

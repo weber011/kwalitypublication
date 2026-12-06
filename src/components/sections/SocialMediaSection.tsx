@@ -11,36 +11,36 @@ const SOCIAL_CHANNELS = [
     description: 'Official updates, book announcements & events',
     href: BUSINESS_CONFIG.social.facebook,
     icon: Facebook,
-    badgeClass: 'bg-[#F5F0FF] text-[#5B21B6]',
-    borderClass: 'border-[#DDD6FE] hover:border-[#7C3AED]',
-    linkClass: 'text-[#6D28D9]',
+    badgeClass: 'bg-[#3987E8] text-white',
+    borderClass: 'border-[#3987E8] hover:border-[#111827]',
+    linkClass: 'text-[#111827]',
   },
   {
     name: 'Instagram',
     description: 'Visual highlights, book previews & digital learning',
     href: BUSINESS_CONFIG.social.instagram,
     icon: Instagram,
-    badgeClass: 'bg-[#FDF2F8] text-[#BE185D]',
-    borderClass: 'border-[#FBCFE8] hover:border-[#EC4899]',
-    linkClass: 'text-[#BE185D]',
+    badgeClass: 'bg-[#FF4D4D] text-white',
+    borderClass: 'border-[#FF4D4D] hover:border-[#111827]',
+    linkClass: 'text-[#111827]',
   },
   {
     name: 'Justdial',
     description: 'Verified business listing & customer reviews',
     href: BUSINESS_CONFIG.social.justdial,
     icon: Compass,
-    badgeClass: 'bg-[#EFE7FF] text-[#4C1D95]',
-    borderClass: 'border-[#C4B5FD] hover:border-[#6D28D9]',
-    linkClass: 'text-[#5B21B6]',
+    badgeClass: 'bg-[#FFD93D] text-[#111827]',
+    borderClass: 'border-[#FFD93D] hover:border-[#111827]',
+    linkClass: 'text-[#111827]',
   },
   {
     name: 'YouTube',
     description: 'Educational content & publication showcases',
     href: BUSINESS_CONFIG.social.youtube,
     icon: Youtube,
-    badgeClass: 'bg-[#FAF7FF] text-[#6D28D9]',
-    borderClass: 'border-[#DDD6FE] hover:border-[#7C3AED]',
-    linkClass: 'text-[#7C3AED]',
+    badgeClass: 'bg-[#FF6B6B] text-white',
+    borderClass: 'border-[#FF6B6B] hover:border-[#111827]',
+    linkClass: 'text-[#111827]',
   },
 ];
 
@@ -48,16 +48,16 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
   return (
     <section
       id="social-media"
-      className={standalone ? 'bg-white py-10 sm:py-16 lg:py-20' : 'bg-white py-10 sm:py-14 lg:py-16'}
+      className={standalone ? 'bg-white py-10 sm:py-16 lg:py-20' : 'border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16'}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
             eyebrow="Official Channels"
-            accent="pink"
+            accent="combo5"
             title={
               <>
-                Stay Connected With <span className="text-[#7C3AED]">Kwality Publications.</span>
+                Stay Connected With <span className="text-[#3987E8]">Kwality Publications.</span>
               </>
             }
             subtitle="Follow our official channels for publication updates, digital learning highlights, and institutional announcements."
@@ -72,7 +72,7 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
           sublabel="Facebook, Instagram, Justdial & YouTube"
           badge="4 Channels"
           icon={<Share2 className="h-5 w-5" aria-hidden="true" />}
-          variant="pink"
+          variant="combo5"
         >
           <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {SOCIAL_CHANNELS.map((channel, idx) => {

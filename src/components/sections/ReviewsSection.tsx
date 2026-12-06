@@ -116,10 +116,10 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
         <Reveal>
           <SectionHeader
             eyebrow="Customer Reviews & Testimonials"
-            accent="pink"
+            accent="combo9"
             title={
               <>
-                What Our <span className="text-[#7C3AED]">Customers Say</span>
+                What Our <span className="text-[#9B5DE5]">Customers Say</span>
               </>
             }
             subtitle="Trusted by Schools, Booksellers and Educational Partners."
@@ -134,9 +134,9 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           sublabel="View verified Google & Justdial customer screenshots"
           badge={`${REVIEW_SCREENSHOTS.length} Reviews`}
           icon={<Star className="h-5 w-5" aria-hidden="true" />}
-          variant="pink"
+          variant="combo9"
         >
-          {/* Source Filter Tabs */}
+          {/* Combo 9: Lime Green (#B7E778) + Orange (#FF914D) + Purple (#9B5DE5) */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8">
             {(['all', 'Google Reviews', 'Justdial Reviews'] as const).map((source) => {
               const active = sourceFilter === source;
@@ -148,10 +148,10 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                     setSourceFilter(source);
                     setActiveIndex(0);
                   }}
-                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`min-h-[40px] rounded-full border-2 px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
                     active
-                      ? 'bg-[#7C3AED] text-white shadow-2xs'
-                      : 'border-2 border-[#DDD6FE] bg-white text-[#5B21B6] hover:border-[#7C3AED] hover:bg-[#FAF7FF]'
+                      ? 'border-[#111827] bg-[#B7E778] text-[#111827] shadow-2xs'
+                      : 'border-[#9B5DE5] bg-white text-[#111827] hover:bg-[#FF914D]'
                   }`}
                 >
                   {source === 'all' ? 'All Verified Screenshots (5)' : source}
@@ -163,7 +163,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           {/* Authentic Screenshot Carousel */}
           <Reveal delayMs={80}>
             <div
-              className="mx-auto mt-8 max-w-4xl rounded-3xl border-2 border-[#DDD6FE] bg-white p-4 shadow-lg sm:p-8"
+              className="mx-auto mt-8 max-w-4xl rounded-3xl border-2 border-[#9B5DE5] bg-white p-4 shadow-lg sm:p-8"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={onTouchStart}
@@ -171,12 +171,12 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
             >
               {currentReview && (
                 <>
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE7FF] pb-3">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold ${
                         currentReview.source === 'Google Reviews'
-                          ? 'bg-[#F5F0FF] text-[#5B21B6]'
-                          : 'bg-[#FDF2F8] text-[#BE185D]'
+                          ? 'bg-[#B7E778] text-[#111827]'
+                          : 'bg-[#FF914D] text-[#111827]'
                       }`}
                     >
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                     <button
                       type="button"
                       onClick={() => setLightboxItem(currentReview)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C4B5FD] bg-[#F5F0FF] px-3.5 py-1.5 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111827] bg-[#9B5DE5] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#111827]"
                     >
                       <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>View Full Screenshot</span>
@@ -197,7 +197,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                   <button
                     type="button"
                     onClick={() => setLightboxItem(currentReview)}
-                    className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DDD6FE] bg-[#FAF7FF] p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] sm:p-6"
+                    className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FF914D] bg-white p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B5DE5] sm:p-6"
                     aria-label={`Open full view of ${currentReview.alt}`}
                   >
                     <img

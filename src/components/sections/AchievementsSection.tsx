@@ -14,11 +14,11 @@ import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
+/* Combo 5: Red (#FF4D4D) + Blue (#3987E8) + Yellow (#FFD93D) — Preschool */
 const CARD_PALETTES = [
-  { border: 'border-[#DDD6FE]', icon: 'bg-[#F5F0FF] text-[#6D28D9]', num: 'text-[#7C3AED]/45' },
-  { border: 'border-[#FBCFE8]', icon: 'bg-[#FDF2F8] text-[#BE185D]', num: 'text-[#EC4899]/45' },
-  { border: 'border-[#C4B5FD]', icon: 'bg-[#EFE7FF] text-[#5B21B6]', num: 'text-[#6D28D9]/45' },
-  { border: 'border-[#DDD6FE]', icon: 'bg-[#FAF7FF] text-[#4C1D95]', num: 'text-[#8B5CF6]/45' },
+  { border: 'border-[#FF4D4D]', icon: 'bg-[#FF4D4D] text-white', num: 'text-[#FF4D4D]' },
+  { border: 'border-[#3987E8]', icon: 'bg-[#3987E8] text-white', num: 'text-[#3987E8]' },
+  { border: 'border-[#FFD93D]', icon: 'bg-[#FFD93D] text-[#111827]', num: 'text-[#B45309]' },
 ];
 
 const ACHIEVEMENTS = [
@@ -87,10 +87,10 @@ export function AchievementsSection({ standalone = false }: { standalone?: boole
         <Reveal>
           <SectionHeader
             eyebrow="Our Achievements"
-            accent="purple"
+            accent="combo5"
             title={
               <>
-                Our Commitment to <span className="text-[#7C3AED]">Excellence</span>
+                Our Commitment to <span className="text-[#3987E8]">Excellence</span>
               </>
             }
             subtitle="Every publication and partnership reflects years of academic integrity, thoughtful design, and dependable service."
@@ -105,7 +105,7 @@ export function AchievementsSection({ standalone = false }: { standalone?: boole
           sublabel="View all 9 commitment & excellence milestones"
           badge={`${ACHIEVEMENTS.length} Milestones`}
           icon={<Award className="h-5 w-5" aria-hidden="true" />}
-          variant="purple"
+          variant="combo5"
         >
           <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {ACHIEVEMENTS.map((item, idx) => {

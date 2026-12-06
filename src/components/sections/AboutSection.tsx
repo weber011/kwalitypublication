@@ -21,24 +21,24 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16"
+      className="relative overflow-hidden border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16"
     >
-      {/* Subtle sky & violet star accents */}
-      <PlayfulCloud className="kids-float pointer-events-none absolute -top-3 right-8 hidden h-16 w-28 text-white/95 md:block" />
-      <SparkleStar className="kids-float-delayed pointer-events-none absolute bottom-10 left-8 hidden h-7 w-7 text-[#8B5CF6] lg:block" />
+      <PlayfulCloud className="kids-float pointer-events-none absolute -top-3 right-8 hidden h-16 w-28 text-[#E5E7EB] md:block" />
+      <SparkleStar className="kids-float-delayed pointer-events-none absolute bottom-10 left-8 hidden h-7 w-7 text-[#FF914D] lg:block" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Compact section heading shown above portal card on homepage */}
+        {/* Combo 3: Orange (#FF914D) + Turquoise (#40C9C6) — Energetic designs */}
         {!standalone && (
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-white px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#5B21B6]">
-              <span className="h-2 w-2 rounded-full bg-[#7C3AED]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#40C9C6] bg-[#FF914D] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#111827]">
+              <span className="h-2 w-2 rounded-full bg-[#111827]" aria-hidden="true" />
               <span>About Kwality Publications</span>
             </div>
-            <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight text-[#1E1B4B] sm:text-4xl">
-              Education That <span className="text-[#7C3AED]">Builds Tomorrow.</span>
+            <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl">
+              Education That <span className="text-[#FF914D]">Builds</span>{' '}
+              <span className="text-[#0F9D9A]">Tomorrow.</span>
             </h2>
-            <p className="mt-1.5 font-display text-base font-semibold text-[#BE185D] sm:text-lg">
+            <p className="mt-1.5 font-display text-base font-bold text-[#374151] sm:text-lg">
               A Trusted Name in Educational Publishing Since 2009.
             </p>
           </div>
@@ -52,7 +52,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
           sublabel="Our mission, NEP 2020 alignment & story"
           badge="Since 2009"
           icon={<BookOpenCheck className="h-5 w-5" aria-hidden="true" />}
-          variant="purple"
+          variant="combo3"
         >
           <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-0 lg:grid-cols-12 lg:gap-10">
             {/* Card-Based Editorial Copy Column */}

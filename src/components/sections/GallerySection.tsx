@@ -14,11 +14,12 @@ import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
+/* Combo 8: Baby Blue (#A8DADC) + Peach (#FFB5A7) — Children's books on Pure White */
 const REEL_BADGES = [
-  'border border-[#FBCFE8] bg-[#FDF2F8] text-[#BE185D]',
-  'border border-[#DDD6FE] bg-[#F5F0FF] text-[#5B21B6]',
-  'border border-[#C4B5FD] bg-[#EFE7FF] text-[#4C1D95]',
-  'border border-[#DDD6FE] bg-white text-[#6D28D9]',
+  'border border-[#111827] bg-[#A8DADC] text-[#111827]',
+  'border border-[#111827] bg-[#FFB5A7] text-[#111827]',
+  'border border-[#A8DADC] bg-white text-[#111827]',
+  'border border-[#FFB5A7] bg-white text-[#111827]',
 ];
 
 export function GallerySection({ standalone = false }: { standalone?: boolean }) {
@@ -80,10 +81,10 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
         <Reveal>
           <SectionHeader
             eyebrow="Video Gallery"
-            accent="coral"
+            accent="combo8"
             title={
               <>
-                Inside <span className="text-[#7C3AED]">Kwality Publications.</span>
+                Inside <span className="text-[#1D4ED8]">Kwality Publications.</span>
               </>
             }
             subtitle="Experience our educational books, classroom highlights, and learning ecosystem in motion."
@@ -98,17 +99,17 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
           sublabel="Watch our 4 running showcase videos"
           badge="4 Videos"
           icon={<Film className="h-5 w-5" aria-hidden="true" />}
-          variant="pink"
+          variant="combo8"
           onOpenChange={setIsMobileOpen}
         >
           {/* Running Reel Status & Controls */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#DDD6FE] bg-white px-4 py-3 shadow-2xs sm:mt-10 sm:px-5">
-            <div className="flex items-center gap-2.5 text-xs font-bold text-[#4C1D95] sm:text-sm">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#A8DADC] bg-white px-4 py-3 shadow-2xs sm:mt-10 sm:px-5">
+            <div className="flex items-center gap-2.5 text-xs font-bold text-[#111827] sm:text-sm">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
                 {!isTrackPaused && !activeVideo && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8B5CF6] opacity-75" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFB5A7] opacity-75" />
                 )}
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7C3AED]" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#111827]" />
               </span>
               <span>
                 Running Video Reel &bull; Tap any video to watch full screen with sound
@@ -118,7 +119,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
             <button
               type="button"
               onClick={() => setIsTrackPaused((prev) => !prev)}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] px-4 py-1.5 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[#111827] bg-[#FFB5A7] px-4 py-1.5 text-xs font-extrabold text-[#111827] transition-colors hover:bg-[#A8DADC]"
             >
               {isTrackPaused ? (
                 <>

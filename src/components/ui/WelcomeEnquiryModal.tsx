@@ -228,13 +228,13 @@ export function WelcomeEnquiryModal() {
                         }}
                         className={`flex flex-col items-center justify-center rounded-2xl border-2 px-2 py-2.5 text-center transition-all ${
                           active
-                            ? 'border-[#7C3AED] bg-[#F5F0FF] text-[#4C1D95] shadow-xs ring-2 ring-[#DDD6FE]'
-                            : 'border-[#E2E8F0] bg-white text-[#5B527A] hover:border-[#C4B5FD]'
+                            ? 'border-[#111827] bg-[#FFD93D] text-[#111827] shadow-xs ring-2 ring-[#4D96FF]'
+                            : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#4D96FF]'
                         }`}
                       >
                         <span
                           className={`flex h-8 w-8 items-center justify-center rounded-xl ${
-                            active ? 'bg-[#7C3AED] text-white' : 'bg-white text-[#6D28D9]'
+                            active ? 'bg-[#111827] text-white' : 'bg-[#4D96FF] text-white'
                           }`}
                         >
                           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -374,7 +374,7 @@ export function WelcomeEnquiryModal() {
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#6D28D9] px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#7C3AED]/25 transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#4D96FF] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#FFD93D] hover:text-[#111827]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Send Quick Enquiry</span>

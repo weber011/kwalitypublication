@@ -30,57 +30,58 @@ const ICON_MAP: Record<string, typeof PlayCircle> = {
   animation: Film,
 };
 
+/* Combo 6: Peach (#FFC6A8) + Mint Green (#9BE7C4) — Soft & friendly with solid dark contrast */
 const FEATURE_THEME: Record<
   string,
   { border: string; badge: string; icon: string; cta: string; cardBg: string }
 > = {
   'video-lectures': {
-    border: 'border-[#FBCFE8] hover:border-[#EC4899]',
-    badge: 'bg-[#FDF2F8] text-[#BE185D]',
-    icon: 'text-[#BE185D]',
-    cta: 'text-[#BE185D] hover:text-[#7C3AED]',
+    border: 'border-[#FFC6A8] hover:border-[#111827]',
+    badge: 'bg-[#FFC6A8] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#047857]',
     cardBg: 'bg-white',
   },
   'e-books': {
-    border: 'border-[#DDD6FE] hover:border-[#7C3AED]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6]',
-    icon: 'text-[#6D28D9]',
-    cta: 'text-[#5B21B6] hover:text-[#4C1D95]',
+    border: 'border-[#9BE7C4] hover:border-[#111827]',
+    badge: 'bg-[#9BE7C4] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#C2410C]',
     cardBg: 'bg-white',
   },
   'test-paper-generator': {
-    border: 'border-[#C4B5FD] hover:border-[#7C3AED]',
-    badge: 'bg-[#EFE7FF] text-[#4C1D95]',
-    icon: 'text-[#7C3AED]',
-    cta: 'text-[#6D28D9] hover:text-[#4C1D95]',
+    border: 'border-[#FFC6A8] hover:border-[#111827]',
+    badge: 'bg-[#FFC6A8] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#047857]',
     cardBg: 'bg-white',
   },
   'language-translator': {
-    border: 'border-[#FBCFE8] hover:border-[#EC4899]',
-    badge: 'bg-[#FDF2F8] text-[#BE185D]',
-    icon: 'text-[#BE185D]',
-    cta: 'text-[#BE185D] hover:text-[#5B21B6]',
+    border: 'border-[#9BE7C4] hover:border-[#111827]',
+    badge: 'bg-[#9BE7C4] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#C2410C]',
     cardBg: 'bg-white',
   },
   worksheets: {
-    border: 'border-[#DDD6FE] hover:border-[#7C3AED]',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6]',
-    icon: 'text-[#6D28D9]',
-    cta: 'text-[#5B21B6] hover:text-[#4C1D95]',
+    border: 'border-[#FFC6A8] hover:border-[#111827]',
+    badge: 'bg-[#FFC6A8] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#047857]',
     cardBg: 'bg-white',
   },
   'teachers-manuals': {
-    border: 'border-[#C4B5FD] hover:border-[#7C3AED]',
-    badge: 'bg-[#EFE7FF] text-[#4C1D95]',
-    icon: 'text-[#6D28D9]',
-    cta: 'text-[#6D28D9] hover:text-[#4C1D95]',
+    border: 'border-[#9BE7C4] hover:border-[#111827]',
+    badge: 'bg-[#9BE7C4] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#C2410C]',
     cardBg: 'bg-white',
   },
   animation: {
-    border: 'border-[#FBCFE8] hover:border-[#EC4899]',
-    badge: 'bg-[#FDF2F8] text-[#BE185D]',
-    icon: 'text-[#BE185D]',
-    cta: 'text-[#BE185D] hover:text-[#6D28D9]',
+    border: 'border-[#FFC6A8] hover:border-[#111827]',
+    badge: 'bg-[#FFC6A8] text-[#111827]',
+    icon: 'text-[#111827]',
+    cta: 'text-[#111827] hover:text-[#047857]',
     cardBg: 'bg-white',
   },
 };
@@ -96,24 +97,24 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
       className={
         standalone
           ? 'bg-white py-10 sm:py-16 lg:py-20'
-          : 'border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16'
+          : 'border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16'
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
             eyebrow="Digital Learning Solutions"
-            accent="purple"
+            accent="combo6"
             title={
               <>
                 Beyond Textbooks. Towards{' '}
-                <span className="text-[#7C3AED]">Future-Ready Education.</span>
+                <span className="text-[#059669]">Future-Ready Education.</span>
               </>
             }
             subtitle="At Kwality Publications, we believe that education extends beyond the pages of a textbook. We combine quality academic content with artificial intelligence, advanced technology and innovative digital learning resources to enrich the teaching and learning experience."
           />
           {standalone && (
-            <p className="mx-auto mt-4 max-w-3xl text-center text-sm font-semibold leading-relaxed text-[#5B527A] sm:text-base">
+            <p className="mx-auto mt-4 max-w-3xl text-center text-sm font-semibold leading-relaxed text-[#374151] sm:text-base">
               Our digital learning ecosystem is designed to empower students, support educators and
               make education more interactive, accessible, engaging and effective.
             </p>
@@ -128,7 +129,7 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
           sublabel="Video Lectures, E-Books, AI Genie Chatbot & more"
           badge="8 Solutions"
           icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
-          variant="purple"
+          variant="combo6"
         >
           <p className="mt-4 text-center text-sm font-semibold leading-relaxed text-[#5B527A] md:hidden">
             Our digital learning ecosystem is designed to empower students, support educators and
@@ -183,35 +184,35 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
           {/* Special Featured Card: 04. AI Genie Chatbot */}
           {aiGenie && (
             <Reveal delayMs={80}>
-              <article className="mt-8 overflow-hidden rounded-3xl border-2 border-[#C4B5FD] bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] p-6 text-[#1E1B4B] shadow-md sm:p-8 lg:p-10">
+              <article className="mt-8 overflow-hidden rounded-3xl border-2 border-[#9BE7C4] bg-white p-6 text-[#111827] shadow-md sm:p-8 lg:p-10">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-7">
-                    <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B21B6]">
+                    <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#111827] bg-[#FFC6A8] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#111827]">
                       <Bot className="h-4 w-4" aria-hidden="true" />
                       <span>04 • AI Genie Chatbot</span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-2xl font-bold leading-snug text-[#1E1B4B] sm:text-3xl">
+                    <h3 className="mt-4 font-display text-2xl font-bold leading-snug text-[#111827] sm:text-3xl">
                       {aiGenie.title}
                     </h3>
 
-                    <p className="mt-3 text-sm font-semibold leading-relaxed text-[#5B527A] sm:text-base">
+                    <p className="mt-3 text-sm font-semibold leading-relaxed text-[#374151] sm:text-base">
                       {aiGenie.shortDescription}
                     </p>
 
                     {aiGenie.capabilities && (
                       <div className="mt-6">
-                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#6D28D9]">
+                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#059669]">
                           Key Academic Capabilities
                         </p>
                         <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {aiGenie.capabilities.map((cap) => (
                             <li
                               key={cap}
-                              className="flex items-start gap-2 rounded-xl border border-[#EFE7FF] bg-white px-3 py-2 text-xs font-bold leading-relaxed text-[#1E1B4B] sm:text-[13px]"
+                              className="flex items-start gap-2 rounded-xl border border-[#9BE7C4] bg-white px-3 py-2 text-xs font-bold leading-relaxed text-[#111827] sm:text-[13px]"
                             >
                               <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]"
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
                                 aria-hidden="true"
                               />
                               <span>{cap}</span>
@@ -222,7 +223,7 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
                     )}
 
                     {aiGenie.closingStatement && (
-                      <p className="mt-5 rounded-xl border-l-4 border-[#7C3AED] bg-white px-4 py-2.5 text-sm font-bold italic text-[#4C1D95]">
+                      <p className="mt-5 rounded-xl border-l-4 border-[#FFC6A8] bg-white px-4 py-2.5 text-sm font-bold italic text-[#111827]">
                         {aiGenie.closingStatement}
                       </p>
                     )}
@@ -230,12 +231,12 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
                     <div className="mt-6 flex flex-wrap items-center gap-4">
                       <Link
                         to={`/digital-learning/${aiGenie.slug}`}
-                        className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5"
+                        className="inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-[#111827] bg-[#9BE7C4] px-6 py-3 text-sm font-extrabold text-[#111827] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#FFC6A8]"
                       >
                         <span>{aiGenie.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
-                      <span className="text-xs font-bold text-[#5B527A]">
+                      <span className="text-xs font-bold text-[#374151]">
                         Available via Kwality Publications school &amp; book ecosystem
                       </span>
                     </div>

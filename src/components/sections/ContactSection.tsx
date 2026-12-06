@@ -27,15 +27,15 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
         <Reveal>
           <SectionHeader
             eyebrow={focusMap ? 'Location Map & Directions' : 'Contact Us'}
-            accent="purple"
+            accent="combo3"
             title={
               focusMap ? (
                 <>
-                  Visit Our <span className="text-[#7C3AED]">Meerut Office.</span>
+                  Visit Our <span className="text-[#FF914D]">Meerut Office.</span>
                 </>
               ) : (
                 <>
-                  Let&apos;s Build <span className="text-[#7C3AED]">Better Learning</span> Together.
+                  Let&apos;s Build <span className="text-[#0F9D9A]">Better Learning</span> Together.
                 </>
               )
             }
@@ -47,54 +47,54 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
           <div className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
             <Link
               to="/contact"
-              className="group flex items-center justify-between gap-4 rounded-3xl border-2 border-[#DDD6FE] bg-white px-5 py-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7C3AED] hover:bg-[#FAF7FF] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] sm:px-6 sm:py-5"
+              className="group flex items-center justify-between gap-4 rounded-3xl border-2 border-[#40C9C6] bg-white px-5 py-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#111827] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#40C9C6] sm:px-6 sm:py-5"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F5F0FF] text-[#6D28D9] shadow-2xs transition-transform duration-200 group-hover:scale-105">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#40C9C6] text-[#111827] shadow-2xs transition-transform duration-200 group-hover:scale-105">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-base font-bold text-[#1E1B4B] sm:text-lg">
+                    <span className="font-display text-base font-bold text-[#111827] sm:text-lg">
                       Contact Details
                     </span>
-                    <span className="inline-flex items-center rounded-full border border-[#DDD6FE] bg-[#F5F0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5B21B6]">
+                    <span className="inline-flex items-center rounded-full bg-[#FF914D] px-2.5 py-0.5 text-[11px] font-extrabold text-[#111827]">
                       Phones &amp; Email
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#5B527A] sm:text-sm">
+                  <p className="mt-0.5 text-xs font-semibold text-[#374151] sm:text-sm">
                     Office address, general &amp; dealership phones, email &amp; WhatsApp
                   </p>
                 </div>
               </div>
-              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[#EFE7FF] px-3.5 text-xs font-extrabold text-[#5B21B6]">
+              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[#111827] px-3.5 text-xs font-extrabold text-white">
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
 
             <Link
               to="/location-map"
-              className="group flex items-center justify-between gap-4 rounded-3xl border-2 border-[#FBCFE8] bg-white px-5 py-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EC4899] hover:bg-[#FDF2F8] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EC4899] sm:px-6 sm:py-5"
+              className="group flex items-center justify-between gap-4 rounded-3xl border-2 border-[#FF914D] bg-white px-5 py-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#111827] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF914D] sm:px-6 sm:py-5"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FCE7F3] text-[#BE185D] shadow-2xs transition-transform duration-200 group-hover:scale-105">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF914D] text-[#111827] shadow-2xs transition-transform duration-200 group-hover:scale-105">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-base font-bold text-[#1E1B4B] sm:text-lg">
+                    <span className="font-display text-base font-bold text-[#111827] sm:text-lg">
                       Location Map
                     </span>
-                    <span className="inline-flex items-center rounded-full border border-[#FBCFE8] bg-[#FDF2F8] px-2.5 py-0.5 text-[11px] font-extrabold text-[#BE185D]">
+                    <span className="inline-flex items-center rounded-full bg-[#40C9C6] px-2.5 py-0.5 text-[11px] font-extrabold text-[#111827]">
                       Meerut Office
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#5B527A] sm:text-sm">
+                  <p className="mt-0.5 text-xs font-semibold text-[#374151] sm:text-sm">
                     Interactive Google Maps location &amp; directions to Baghpat Road
                   </p>
                 </div>
               </div>
-              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[#FCE7F3] px-3.5 text-xs font-extrabold text-[#BE185D]">
+              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[#111827] px-3.5 text-xs font-extrabold text-white">
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>

@@ -1,41 +1,42 @@
 import { Award, BookOpen, Globe2, Languages, Layers } from 'lucide-react';
 import { Reveal } from '../ui/Reveal';
 
+/* Combo 2 complementary badges on Pure White */
 const BRAND_HIGHLIGHTS = [
   {
     icon: Award,
     title: 'Established in 2009',
     subtitle: 'Trusted Educational Legacy',
-    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
-    iconClass: 'bg-[#EFE7FF] text-[#6D28D9]',
+    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
+    iconClass: 'bg-[#FF8FAB] text-[#111827]',
   },
   {
     icon: BookOpen,
     title: 'Nursery to Class 8',
     subtitle: 'Complete Academic Range',
-    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
-    iconClass: 'bg-[#F5F0FF] text-[#7C3AED]',
+    cardClass: 'border-[#B8A1FF] bg-white hover:border-[#111827]',
+    iconClass: 'bg-[#B8A1FF] text-[#111827]',
   },
   {
     icon: Languages,
     title: 'English & Hindi Medium',
     subtitle: 'Bilingual Curriculum Reach',
-    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#EC4899]',
-    iconClass: 'bg-[#FCE7F3] text-[#BE185D]',
+    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
+    iconClass: 'bg-[#FF8FAB] text-[#111827]',
   },
   {
     icon: Globe2,
     title: 'Pan-India Distribution',
     subtitle: 'Serving Schools & Booksellers',
-    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
-    iconClass: 'bg-[#EFE7FF] text-[#5B21B6]',
+    cardClass: 'border-[#B8A1FF] bg-white hover:border-[#111827]',
+    iconClass: 'bg-[#B8A1FF] text-[#111827]',
   },
   {
     icon: Layers,
     title: 'Complete School Solution',
     subtitle: 'Books + Digital + AI Ecosystem',
-    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#6D28D9]',
-    iconClass: 'bg-[#F5F0FF] text-[#6D28D9]',
+    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
+    iconClass: 'bg-[#111827] text-white',
   },
 ];
 
@@ -43,7 +44,7 @@ export function TrustHighlightsSection() {
   return (
     <section
       aria-label="Brand Highlights"
-      className="relative z-20 border-b border-[#E2E8F0] bg-white py-5 text-[#1E1B4B] sm:py-8"
+      className="relative z-20 border-b border-[#E5E7EB] bg-white py-5 text-[#111827] sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -63,10 +64,10 @@ export function TrustHighlightsSection() {
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-display text-xs font-bold leading-snug text-[#1E1B4B] sm:text-base">
+                    <p className="font-display text-xs font-bold leading-snug text-[#111827] sm:text-base">
                       {item.title}
                     </p>
-                    <p className="text-[11px] font-semibold text-[#5B527A] sm:text-xs">
+                    <p className="text-[11px] font-semibold text-[#374151] sm:text-xs">
                       {item.subtitle}
                     </p>
                   </div>

@@ -142,10 +142,10 @@ export function Header() {
                 key={item.label}
                 type="button"
                 onClick={() => handleNavClick(item.sectionId, item.path)}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] xl:px-3.5 xl:text-sm ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-extrabold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D96FF] xl:px-3.5 xl:text-sm ${
                   isActive
-                    ? 'bg-[#EFE7FF] font-extrabold text-[#5B21B6] shadow-2xs'
-                    : 'text-[#1E1B4B] hover:bg-[#F5F0FF] hover:text-[#6D28D9]'
+                    ? 'border-2 border-[#111827] bg-[#FFD93D] text-[#111827] shadow-2xs'
+                    : 'text-[#111827] hover:bg-[#FFD93D]/40'
                 }`}
               >
                 {item.label}
@@ -157,8 +157,8 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Interactive Search Pill (Desktop) */}
           <div ref={searchBoxRef} className="relative hidden xl:block">
-            <div className="flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-white px-3.5 py-1.5 shadow-2xs transition-colors focus-within:border-[#7C3AED]">
-              <Search className="h-4 w-4 shrink-0 text-[#7C3AED]" aria-hidden="true" />
+            <div className="flex items-center gap-2 rounded-full border-2 border-[#4D96FF] bg-white px-3.5 py-1.5 shadow-2xs transition-colors focus-within:border-[#111827]">
+              <Search className="h-4 w-4 shrink-0 text-[#4D96FF]" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
@@ -175,12 +175,12 @@ export function Header() {
                 }}
                 placeholder="Search books, series, topics..."
                 aria-label="Search books, series, or digital topics"
-                className="w-44 bg-transparent text-xs font-semibold text-[#1E1B4B] placeholder-[#7B729E] focus:outline-none"
+                className="w-44 bg-transparent text-xs font-bold text-[#111827] placeholder-[#6B7280] focus:outline-none"
               />
             </div>
 
             {searchFocused && searchQuery.trim().length > 0 && (
-              <div className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border-2 border-[#DDD6FE] bg-white p-2 shadow-xl">
+              <div className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border-2 border-[#4D96FF] bg-white p-2 shadow-xl">
                 {searchResults.length > 0 ? (
                   <ul className="space-y-1">
                     {searchResults.map((hit) => (
@@ -188,9 +188,9 @@ export function Header() {
                         <button
                           type="button"
                           onClick={() => handleSearchSelect(hit.path)}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#F5F0FF]"
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#FFD93D]/35"
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFE7FF] text-[#6D28D9]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#4D96FF] text-white">
                             {hit.kind === 'book' ? (
                               <BookOpen className="h-4 w-4" />
                             ) : (
@@ -198,10 +198,10 @@ export function Header() {
                             )}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-xs font-extrabold text-[#1E1B4B]">
+                            <span className="block truncate text-xs font-extrabold text-[#111827]">
                               {hit.title}
                             </span>
-                            <span className="block truncate text-[11px] font-semibold text-[#5B527A]">
+                            <span className="block truncate text-[11px] font-semibold text-[#374151]">
                               {hit.subtitle}
                             </span>
                           </span>
@@ -210,7 +210,7 @@ export function Header() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-3 py-2 text-xs font-semibold text-[#5B527A]">
+                  <p className="px-3 py-2 text-xs font-semibold text-[#374151]">
                     No matching series or resources found.
                   </p>
                 )}
@@ -220,7 +220,7 @@ export function Header() {
 
           <Link
             to="/dealership"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:from-[#6D28D9] hover:to-[#5B21B6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] sm:inline-flex xl:py-2 xl:text-sm"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#111827] bg-[#4D96FF] px-4 py-1.5 text-xs font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#3A84EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D96FF] sm:inline-flex xl:py-2 xl:text-sm"
           >
             <Handshake className="h-4 w-4" aria-hidden="true" />
             <span>Become a Dealer</span>
@@ -233,7 +233,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#DDD6FE] bg-[#F5F0FF] text-[#5B21B6] transition-colors hover:bg-[#EFE7FF] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#111827] bg-[#FFD93D] text-[#111827] transition-colors hover:bg-[#4D96FF] hover:text-white lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

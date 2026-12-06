@@ -15,21 +15,22 @@ import { KidsBookStackIcon } from '../ui/KidsAccents';
 import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 
+/* Combo 10: Butter Yellow (#FFE8A3) + Baby Pink (#FFB5C8) + Mint (#A8E6CF) — Cute illustrations */
 const PARTNER_ROLES = [
   {
     icon: Building2,
     label: 'Book Distributors',
-    badge: 'bg-[#FDF2F8] text-[#BE185D] border-[#FBCFE8]',
+    badge: 'bg-[#FFB5C8] text-[#111827] border-[#111827]',
   },
   {
     icon: Store,
     label: 'Wholesalers & Retailers',
-    badge: 'bg-[#F5F0FF] text-[#5B21B6] border-[#DDD6FE]',
+    badge: 'bg-[#FFE8A3] text-[#111827] border-[#111827]',
   },
   {
     icon: School,
     label: 'School Partners',
-    badge: 'bg-[#EFE7FF] text-[#4C1D95] border-[#C4B5FD]',
+    badge: 'bg-[#A8E6CF] text-[#111827] border-[#111827]',
   },
 ];
 
@@ -43,21 +44,21 @@ export function BecomeDealerSection({ standalone = false }: { standalone?: boole
       id="become-dealer"
       className={
         standalone
-          ? 'relative overflow-hidden bg-white py-10 text-[#1E1B4B] sm:py-16 lg:py-20'
-          : 'relative overflow-hidden border-b border-[#E2E8F0] bg-white py-10 text-[#1E1B4B] sm:py-14 lg:py-16'
+          ? 'relative overflow-hidden bg-white py-10 text-[#111827] sm:py-16 lg:py-20'
+          : 'relative overflow-hidden border-b border-[#E5E7EB] bg-white py-10 text-[#111827] sm:py-14 lg:py-16'
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {!standalone && (
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B21B6]">
-              <Handshake className="h-3.5 w-3.5 text-[#7C3AED]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#FFB5C8] bg-[#FFE8A3] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#111827]">
+              <Handshake className="h-3.5 w-3.5 text-[#111827]" aria-hidden="true" />
               <span>YOUR CITY. YOUR DEALERSHIP.</span>
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-[#1E1B4B] sm:text-4xl">
-              Become an <span className="text-[#7C3AED]">Authorized Dealer</span>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl">
+              Become an <span className="text-[#DB2777]">Authorized Dealer</span>
             </h2>
-            <p className="mt-2 text-sm font-medium text-[#5B527A] sm:text-base">
+            <p className="mt-2 text-sm font-semibold text-[#374151] sm:text-base">
               Explore partner roles as a book distributor, wholesaler, retailer, or school partner
               with dedicated dealership support.
             </p>
@@ -72,7 +73,7 @@ export function BecomeDealerSection({ standalone = false }: { standalone?: boole
           sublabel="Partner benefits, roles & dealership phone numbers"
           badge="Partner With Us"
           icon={<Handshake className="h-5 w-5" aria-hidden="true" />}
-          variant="purple"
+          variant="combo10"
         >
           <div className="mt-6 grid grid-cols-1 gap-8 md:mt-0 lg:grid-cols-12 lg:items-center lg:gap-10">
             <Reveal className="lg:col-span-7">

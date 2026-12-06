@@ -1,42 +1,42 @@
 import { Award, BookOpen, Globe2, Languages, Layers } from 'lucide-react';
 import { Reveal } from '../ui/Reveal';
 
-/* Combo 2 complementary badges on Pure White */
+/* Section 2 matching cards: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
 const BRAND_HIGHLIGHTS = [
   {
     icon: Award,
     title: 'Established in 2009',
     subtitle: 'Trusted Educational Legacy',
-    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
-    iconClass: 'bg-[#FF8FAB] text-[#111827]',
+    cardClass: 'border-[#BE185D] bg-white hover:border-[#EC4899] hover:shadow-[0_0_22px_rgba(236,72,153,0.42)]',
+    iconClass: 'fluoro-spark bg-[#BE185D] text-white shadow-[0_0_14px_rgba(236,72,153,0.45)]',
   },
   {
     icon: BookOpen,
     title: 'Nursery to Class 8',
     subtitle: 'Complete Academic Range',
-    cardClass: 'border-[#B8A1FF] bg-white hover:border-[#111827]',
-    iconClass: 'bg-[#B8A1FF] text-[#111827]',
+    cardClass: 'border-[#1E3A8A] bg-white hover:border-[#3B82F6] hover:shadow-[0_0_22px_rgba(59,130,246,0.42)]',
+    iconClass: 'fluoro-spark bg-[#1E3A8A] text-white shadow-[0_0_14px_rgba(59,130,246,0.45)]',
   },
   {
     icon: Languages,
     title: 'English & Hindi Medium',
     subtitle: 'Bilingual Curriculum Reach',
-    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
-    iconClass: 'bg-[#FF8FAB] text-[#111827]',
+    cardClass: 'border-[#BE185D] bg-white hover:border-[#EC4899] hover:shadow-[0_0_22px_rgba(236,72,153,0.42)]',
+    iconClass: 'fluoro-spark bg-[#BE185D] text-white shadow-[0_0_14px_rgba(236,72,153,0.45)]',
   },
   {
     icon: Globe2,
     title: 'Pan-India Distribution',
     subtitle: 'Serving Schools & Booksellers',
-    cardClass: 'border-[#B8A1FF] bg-white hover:border-[#111827]',
-    iconClass: 'bg-[#B8A1FF] text-[#111827]',
+    cardClass: 'border-[#1E3A8A] bg-white hover:border-[#3B82F6] hover:shadow-[0_0_22px_rgba(59,130,246,0.42)]',
+    iconClass: 'fluoro-spark bg-[#1E3A8A] text-white shadow-[0_0_14px_rgba(59,130,246,0.45)]',
   },
   {
     icon: Layers,
     title: 'Complete School Solution',
     subtitle: 'Books + Digital + AI Ecosystem',
-    cardClass: 'border-[#FF8FAB] bg-white hover:border-[#111827]',
-    iconClass: 'bg-[#111827] text-white',
+    cardClass: 'border-[#BE185D] bg-white hover:border-[#EC4899] hover:shadow-[0_0_22px_rgba(236,72,153,0.42)]',
+    iconClass: 'fluoro-spark bg-[#9D174D] text-white shadow-[0_0_14px_rgba(236,72,153,0.45)]',
   },
 ];
 

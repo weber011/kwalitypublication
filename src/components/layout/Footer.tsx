@@ -18,52 +18,52 @@ export function Footer() {
   const googleReviewReady = isGoogleReviewConfigured();
 
   return (
-    <footer className="relative border-t border-[#E2E8F0] bg-white text-[#1E1B4B]">
+    <footer className="relative border-t border-[#E5E7EB] bg-white text-[#111827]">
       <div className="rainbow-strip h-1.5 w-full" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <BrandLogo variant="light-bg" />
-            <p className="mt-4 font-display text-lg font-bold text-[#4C1D95]">
+            <p className="mt-4 font-display text-lg font-bold text-[#B91C1C]">
               {BUSINESS_CONFIG.tagline}
             </p>
-            <p className="mt-3 text-sm font-medium leading-relaxed text-[#5B527A]">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[#374151]">
               Established in {BUSINESS_CONFIG.establishedYear}, Kwality Publications is dedicated to
               shaping young minds with quality English and Hindi medium school books from Nursery to
               Class 8, paired with modern digital learning solutions.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C4B5FD] bg-white px-4 py-2 text-xs font-extrabold tracking-wide text-[#5B21B6]">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-[#1E3A8A] bg-white px-4 py-2 text-xs font-extrabold tracking-wide text-[#1E3A8A]">
               <span>{BUSINESS_CONFIG.secondaryPositioning}</span>
             </div>
           </div>
 
           {/* Quick Links & Publications */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-base font-bold text-[#4C1D95]">Quick Links</h3>
+            <h3 className="font-display text-base font-bold text-[#1E3A8A]">Quick Links</h3>
             <ul className="mt-4 space-y-2.5 text-sm font-semibold">
               <li>
-                <Link to="/" className="text-[#5B527A] transition-colors hover:text-[#7C3AED]">
+                <Link to="/" className="text-[#374151] transition-colors hover:text-[#B91C1C]">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-[#5B527A] transition-colors hover:text-[#7C3AED]">
+                <Link to="/about" className="text-[#374151] transition-colors hover:text-[#B91C1C]">
                   About Us
                 </Link>
               </li>
               <li>
                 <Link
                   to="/publications"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
-                  Our Publications
+                  Our Products
                 </Link>
               </li>
               <li>
                 <Link
                   to="/digital-learning"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Digital Learning
                 </Link>
@@ -71,7 +71,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/dealership"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Become a Dealer
                 </Link>
@@ -79,7 +79,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/gallery"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Video Gallery
                 </Link>
@@ -87,7 +87,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/reviews"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Customer Reviews
                 </Link>
@@ -95,7 +95,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/enquiry"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Enquiry Form
                 </Link>
@@ -103,7 +103,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/contact"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Contact &amp; Map
                 </Link>
@@ -113,14 +113,14 @@ export function Footer() {
 
           {/* Digital & Catalogue Links */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-base font-bold text-[#4C1D95]">
+            <h3 className="font-display text-base font-bold text-[#1E3A8A]">
               Books &amp; Digital Solutions
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-semibold">
               <li>
                 <Link
                   to="/publications/nursery"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Nursery &amp; Pre-Primary
                 </Link>
@@ -128,7 +128,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/publications/primary-classes"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Primary Classes (1–5)
                 </Link>
@@ -136,7 +136,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/publications/middle-school"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Middle School (6–8)
                 </Link>
@@ -144,7 +144,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/digital-learning/ai-genie"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   AI Genie Academic Assistant
                 </Link>
@@ -152,7 +152,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/digital-learning/video-lectures"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Video Lectures &amp; E-Books
                 </Link>
@@ -160,7 +160,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/digital-learning/test-paper-generator"
-                  className="text-[#5B527A] transition-colors hover:text-[#7C3AED]"
+                  className="text-[#374151] transition-colors hover:text-[#B91C1C]"
                 >
                   Test Paper Generator
                 </Link>
@@ -170,25 +170,25 @@ export function Footer() {
 
           {/* Contact & Reviews CTA */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-base font-bold text-[#4C1D95]">
+            <h3 className="font-display text-base font-bold text-[#1E3A8A]">
               Contact Information
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#5B527A]">
+            <ul className="mt-4 space-y-3 text-sm text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                 <span className="font-medium">
                   {BUSINESS_CONFIG.address.line1} {BUSINESS_CONFIG.address.line2}{' '}
                   {BUSINESS_CONFIG.address.cityStatePin}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
                 <div className="flex flex-wrap gap-x-2 gap-y-1">
                   {BUSINESS_CONFIG.generalPhones.map((phone) => (
                     <a
                       key={phone.e164}
                       href={`tel:${phone.e164}`}
-                      className="font-bold text-[#4C1D95] underline decoration-[#C4B5FD] underline-offset-2 hover:text-[#7C3AED]"
+                      className="font-bold text-[#111827] underline decoration-[#1E3A8A]/50 underline-offset-2 hover:text-[#B91C1C]"
                     >
                       {phone.display}
                     </a>
@@ -196,9 +196,9 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#EC4899]" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#BE185D]" aria-hidden="true" />
                 <div>
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9]">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#BE185D]">
                     Dealership Enquiries
                   </span>
                   <div className="flex flex-wrap gap-x-2 gap-y-1">
@@ -206,7 +206,7 @@ export function Footer() {
                       <a
                         key={phone.e164}
                         href={`tel:${phone.e164}`}
-                        className="font-bold text-[#4C1D95] underline decoration-[#FBCFE8] underline-offset-2 hover:text-[#BE185D]"
+                        className="font-bold text-[#111827] underline decoration-[#BE185D]/50 underline-offset-2 hover:text-[#BE185D]"
                       >
                         {phone.display}
                       </a>
@@ -215,10 +215,10 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#6D28D9]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                 <a
                   href={`mailto:${BUSINESS_CONFIG.email}`}
-                  className="break-all font-bold text-[#4C1D95] hover:text-[#7C3AED]"
+                  className="break-all font-bold text-[#111827] hover:text-[#B91C1C]"
                 >
                   {BUSINESS_CONFIG.email}
                 </a>
@@ -232,7 +232,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kwality Publications on Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DDD6FE] bg-white text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1D4ED8] bg-white text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8] hover:text-white"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -241,7 +241,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kwality Publications on Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#FBCFE8] bg-white text-[#BE185D] transition-colors hover:bg-[#FDF2F8]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#BE185D] bg-white text-[#BE185D] transition-colors hover:bg-[#BE185D] hover:text-white"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -250,7 +250,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kwality Publications on YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DDD6FE] bg-white text-[#6D28D9] transition-colors hover:bg-[#EFE7FF]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-white text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white"
               >
                 <Youtube className="h-4 w-4" />
               </a>
@@ -259,7 +259,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kwality Publications on Justdial"
-                className="flex h-9 items-center gap-1.5 rounded-xl border border-[#DDD6FE] bg-white px-3 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                className="flex h-9 items-center gap-1.5 rounded-xl border-2 border-[#78350F] bg-white px-3 text-xs font-extrabold text-[#78350F] transition-colors hover:bg-[#78350F] hover:text-white"
               >
                 <Compass className="h-3.5 w-3.5" />
                 <span>Justdial</span>
@@ -273,7 +273,7 @@ export function Footer() {
                   href={BUSINESS_CONFIG.reviews.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C4B5FD] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#166534]"
                 >
                   <Star className="h-3.5 w-3.5 fill-current" />
                   <span>Review Us on Google</span>
@@ -282,7 +282,7 @@ export function Footer() {
                 <Link
                   to="/reviews"
                   title="Direct Google Review link pending configuration"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6FE] bg-white px-3.5 py-1.5 text-xs font-bold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#15803D] bg-white px-3.5 py-1.5 text-xs font-bold text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white"
                 >
                   <Star className="h-3.5 w-3.5" />
                   <span>Google Review (Link Pending)</span>
@@ -292,7 +292,7 @@ export function Footer() {
                 href={BUSINESS_CONFIG.reviews.justdialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFE8] bg-[#FDF2F8] px-3.5 py-1.5 text-xs font-extrabold text-[#BE185D] transition-colors hover:bg-[#FCE7F3]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#BE185D] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#9D174D]"
               >
                 <span>Review on Justdial</span>
                 <ExternalLink className="h-3 w-3" />
@@ -301,21 +301,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#DDD6FE] pt-7 text-center text-xs text-[#5B527A] sm:flex-row sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#E5E7EB] pt-7 text-center text-xs text-[#374151] sm:flex-row sm:text-left">
           <p className="font-semibold">
             © {currentYear} {BUSINESS_CONFIG.companyName}. All Rights Reserved.
           </p>
-          <p className="font-bold text-[#4C1D95]">{BUSINESS_CONFIG.secondaryPositioning}</p>
+          <p className="font-bold text-[#B91C1C]">{BUSINESS_CONFIG.secondaryPositioning}</p>
         </div>
 
-        <div className="mt-4 flex justify-center border-t border-[#DDD6FE]/60 pt-4 text-center text-xs text-[#5B527A]">
+        <div className="mt-4 flex justify-center border-t border-[#E5E7EB] pt-4 text-center text-xs text-[#374151]">
           <p className="font-semibold">
             Built by{' '}
             <a
               href="https://webbybuilder.online"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-extrabold text-[#6D28D9] underline decoration-[#C4B5FD] underline-offset-4 transition-colors hover:text-[#4C1D95]"
+              className="font-extrabold text-[#1E3A8A] underline decoration-[#B91C1C]/60 underline-offset-4 transition-colors hover:text-[#B91C1C]"
             >
               WebbyBuilder
             </a>

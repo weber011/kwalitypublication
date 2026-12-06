@@ -8,25 +8,27 @@ import { CuteKidsGenieIcon, SparkleStar } from '../ui/KidsAccents';
 const HERO_STATIC_BOOKS = [
   {
     category: CATALOGUE_CATEGORIES[0], // Nursery
-    jacketBg: 'bg-[#FFD93D]',
-    borderClass: 'border-[#111827]',
-    pillBg: 'bg-[#111827] text-white',
+    jacketBg: 'bg-[#B91C1C]',
+    borderClass: 'border-[#991B1B]',
+    pillBg: 'bg-white text-[#B91C1C]',
     badgeText: 'Nursery',
+    titleColor: 'text-white',
   },
   {
     category: CATALOGUE_CATEGORIES[2], // Primary Classes
-    jacketBg: 'bg-[#4D96FF]',
-    borderClass: 'border-[#111827]',
-    pillBg: 'bg-[#FFD93D] text-[#111827]',
+    jacketBg: 'bg-[#DC2626]',
+    borderClass: 'border-[#B91C1C]',
+    pillBg: 'bg-[#D97706] text-white',
     badgeText: 'Class 1–5',
     titleColor: 'text-white',
   },
   {
     category: CATALOGUE_CATEGORIES[1], // Kindergarten
-    jacketBg: 'bg-[#FFD93D]',
-    borderClass: 'border-[#4D96FF]',
-    pillBg: 'bg-[#4D96FF] text-white',
+    jacketBg: 'bg-[#991B1B]',
+    borderClass: 'border-[#7F1D1D]',
+    pillBg: 'bg-white text-[#991B1B]',
     badgeText: 'LKG & UKG',
+    titleColor: 'text-white',
   },
 ];
 
@@ -42,16 +44,18 @@ export function HeroSection() {
     >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
-          {/* Left Hero Column — Combo 1: Sunshine Yellow (#FFD93D) + Sky Blue (#4D96FF) + Dark Ink */}
+          {/* Left Hero Column — Section 1: More Crimson Red (#B91C1C / #DC2626) + subtle warm amber touch on Pure White */}
           <div className="text-center md:col-span-6 md:text-left lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#4D96FF] bg-[#FFD93D] px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#111827] shadow-xs sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#111827]" aria-hidden="true" />
+            <div className="cta-shine inline-flex items-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#B91C1C] px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.15em] text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] sm:text-xs">
+              <Sparkles className="fluoro-spark h-3.5 w-3.5 text-[#FDE047]" aria-hidden="true" />
               <span>Established {BUSINESS_CONFIG.establishedYear}</span>
             </div>
 
             <h1 className="mt-4 font-display text-[2.25rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
               <span className="block text-[#111827]">Empowering</span>
-              <span className="block text-[#4D96FF]">Young Learners</span>
+              <span className="block text-[#DC2626] drop-shadow-[0_2px_10px_rgba(239,68,68,0.22)]">
+                Young Learners
+              </span>
               <span className="block text-[#111827]">Through Books.</span>
             </h1>
 
@@ -60,12 +64,12 @@ export function HeroSection() {
               learning solutions for holistic growth from Nursery to Class 8.
             </p>
 
-            {/* Primary Sky Blue & Sunshine Yellow Solid Pills */}
+            {/* Primary Glowing Red & Secondary Fluorescent Crimson Pills */}
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
               <button
                 type="button"
                 onClick={() => scrollToSection('publications')}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#4D96FF] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#3A84EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D96FF] sm:w-auto"
+                className="cta-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#991B1B] bg-[#DC2626] px-6 py-3 text-sm font-extrabold text-white shadow-[0_0_22px_rgba(239,68,68,0.48)] transition-all hover:bg-[#EF4444] hover:shadow-[0_0_28px_rgba(244,63,94,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] sm:w-auto"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>Explore Our Books</span>
@@ -74,9 +78,9 @@ export function HeroSection() {
 
               <Link
                 to="/gallery"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#FFD93D] px-6 py-3 text-sm font-extrabold text-[#111827] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#F5CB1B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD93D] sm:w-auto"
+                className="cta-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#B91C1C] px-6 py-3 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(225,29,72,0.4)] transition-all hover:bg-[#E11D48] hover:shadow-[0_0_26px_rgba(244,63,94,0.62)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] sm:w-auto"
               >
-                <PlayCircle className="h-4 w-4 text-[#111827]" aria-hidden="true" />
+                <PlayCircle className="h-4 w-4 text-white" aria-hidden="true" />
                 <span>Watch Our Story</span>
               </Link>
             </div>
@@ -84,7 +88,7 @@ export function HeroSection() {
             {/* 3 Mini Trust Badges */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-[#E5E7EB] pt-5 md:justify-start sm:gap-6">
               <div className="flex items-center gap-2 text-left">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#111827] bg-[#FFD93D] text-[#111827]">
+                <span className="fluoro-spark flex h-9 w-9 items-center justify-center rounded-xl bg-[#B91C1C] text-white shadow-[0_0_14px_rgba(239,68,68,0.42)]">
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-extrabold leading-tight text-[#111827]">
@@ -95,7 +99,7 @@ export function HeroSection() {
               </div>
 
               <div className="flex items-center gap-2 text-left">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#111827] bg-[#4D96FF] text-white">
+                <span className="fluoro-spark flex h-9 w-9 items-center justify-center rounded-xl bg-[#DC2626] text-white shadow-[0_0_14px_rgba(239,68,68,0.45)]">
                   <Star className="h-4 w-4 fill-current" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-extrabold leading-tight text-[#111827]">
@@ -106,8 +110,8 @@ export function HeroSection() {
               </div>
 
               <div className="flex items-center gap-2 text-left">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#4D96FF] bg-[#FFD93D] text-[#111827]">
-                  <Award className="h-4 w-4" aria-hidden="true" />
+                <span className="fluoro-spark flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#F59E0B] bg-[#991B1B] text-white shadow-[0_0_14px_rgba(245,158,11,0.45)]">
+                  <Award className="h-4 w-4 text-[#FDE047]" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-extrabold leading-tight text-[#111827]">
                   Holistic
@@ -124,22 +128,22 @@ export function HeroSection() {
               {/* Clickable Cute Kiddish AI Genie Showcase -> /digital-learning/ai-genie */}
               <Link
                 to="/digital-learning/ai-genie"
-                className="group relative flex items-center gap-3.5 rounded-3xl border-2 border-[#4D96FF] bg-white px-4 py-3 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#111827] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D96FF]"
+                className="group relative flex items-center gap-3.5 rounded-3xl border-2 border-[#DC2626] bg-white px-4 py-3 shadow-[0_6px_26px_-4px_rgba(239,68,68,0.35)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E11D48] hover:shadow-[0_0_28px_rgba(244,63,94,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
               >
-                <SparkleStar className="pointer-events-none absolute -right-2 -top-2 h-5 w-5 text-[#FFD93D]" />
+                <SparkleStar className="fluoro-spark pointer-events-none absolute -right-2 -top-2 h-5 w-5 text-[#F59E0B]" />
                 <CuteKidsGenieIcon className="h-12 w-12 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#4D96FF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                      <span className="cta-shine inline-flex items-center gap-1 rounded-full bg-[#B91C1C] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(239,68,68,0.45)]">
                         <Wand2 className="h-2.5 w-2.5" aria-hidden="true" />
                         <span>AI Genie</span>
                       </span>
-                      <span className="rounded-full bg-[#FFD93D] px-2 py-0.5 text-[10px] font-extrabold text-[#111827]">
+                      <span className="rounded-full bg-[#D97706] px-2 py-0.5 text-[10px] font-extrabold text-white">
                         Kids Study Buddy
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#111827] bg-[#111827] px-2.5 py-0.5 text-[10px] font-extrabold text-white transition-colors group-hover:bg-[#4D96FF]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#111827] px-2.5 py-0.5 text-[10px] font-extrabold text-white transition-colors group-hover:bg-[#E11D48]">
                       <span>Details</span>
                       <ArrowRight className="h-2.5 w-2.5" aria-hidden="true" />
                     </span>
@@ -154,16 +158,14 @@ export function HeroSection() {
               </Link>
 
               {/* 3 Static Evenly Spaced Book Jacket Showcase Cards (Non-Clickable) */}
-              <div className="pointer-events-none grid select-none grid-cols-3 items-stretch gap-2.5 sm:gap-3.5">
+              <div className="pointer-events-none grid select-none grid-cols-3 items-stretch gap-2 sm:gap-3.5">
                 {HERO_STATIC_BOOKS.map((item) => (
                   <div
                     key={item.category.slug}
-                    className={`flex flex-col rounded-2xl border-2 p-2 shadow-md sm:rounded-3xl sm:p-2.5 ${item.jacketBg} ${item.borderClass}`}
+                    className={`flex min-w-0 flex-col rounded-2xl border-2 p-1.5 shadow-[0_10px_24px_-4px_rgba(220,38,38,0.42)] sm:rounded-3xl sm:p-2.5 ${item.jacketBg} ${item.borderClass}`}
                   >
                     <span
-                      className={`block truncate px-0.5 text-center font-display text-[10px] font-bold sm:text-xs ${
-                        item.titleColor ?? 'text-[#111827]'
-                      }`}
+                      className={`block px-0.5 text-center font-display text-[9px] font-bold leading-tight min-[360px]:text-[10px] sm:text-xs ${item.titleColor}`}
                     >
                       {item.category.title.replace(' / Pre-Primary', '')}
                     </span>
@@ -177,7 +179,7 @@ export function HeroSection() {
                     </div>
 
                     <span
-                      className={`mx-auto mt-2 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide shadow-2xs sm:text-[11px] ${item.pillBg}`}
+                      className={`mx-auto mt-1.5 inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-wide shadow-2xs sm:mt-2 sm:px-2.5 sm:text-[11px] ${item.pillBg}`}
                     >
                       {item.badgeText}
                     </span>

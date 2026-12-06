@@ -253,10 +253,10 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
   const directWhatsAppUrl = buildWhatsAppUrl(buildGeneralWhatsAppMessage());
 
   const inputBase = (hasError: boolean) =>
-    `mt-1.5 w-full rounded-xl border-2 px-4 py-3 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:ring-4 ${
+    `mt-1.5 w-full rounded-xl border-2 px-4 py-3 text-sm font-medium text-[#111827] outline-none transition-colors focus:ring-4 ${
       hasError
-        ? 'border-[#EC4899] bg-white focus:ring-[#EC4899]/20'
-        : 'border-[#DDD6FE] bg-white focus:border-[#7C3AED] focus:ring-[#EDE9FE]'
+        ? 'border-[#DC2626] bg-white focus:ring-[#DC2626]/20'
+        : 'border-[#CBD5E1] bg-white focus:border-[#9D174D] focus:ring-[#9D174D]/15'
     }`;
 
   const formCard = (
@@ -264,7 +264,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
       <div
         className={`${
           embeddedOnDetailPage ? '' : 'mt-6 sm:mt-10'
-        } overflow-hidden rounded-3xl border-2 border-[#C4B5FD] bg-white shadow-lg`}
+        } overflow-hidden rounded-3xl border-2 border-[#9D174D] bg-white shadow-lg`}
       >
         <div className="rainbow-strip h-2 w-full" aria-hidden="true" />
         <div className="p-6 sm:p-8 lg:p-10">
@@ -274,9 +274,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-name"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  Name <span className="text-[#BE185D]">*</span>
+                  Name <span className="text-[#B91C1C]">*</span>
                 </label>
                 <input
                   id="dealer-name"
@@ -289,7 +289,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.name))}
                 />
                 {errors.name && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.name}</span>
                   </p>
@@ -300,14 +300,14 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-business"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
                   {isSchoolSelected
                     ? 'School Name'
                     : isBookSellerSelected
                       ? 'Firm / Shop Name'
                       : 'Firm / Shop / School Name'}{' '}
-                  <span className="text-[#A83228]">*</span>
+                  <span className="text-[#B91C1C]">*</span>
                 </label>
                 <input
                   id="dealer-business"
@@ -326,7 +326,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.businessName))}
                 />
                 {errors.businessName && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.businessName}</span>
                   </p>
@@ -337,9 +337,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-mobile"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  Mobile Number <span className="text-[#A83228]">*</span>
+                  Mobile Number <span className="text-[#B91C1C]">*</span>
                 </label>
                 <input
                   id="dealer-mobile"
@@ -353,7 +353,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.mobile))}
                 />
                 {errors.mobile && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.mobile}</span>
                   </p>
@@ -365,16 +365,16 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="dealer-whatsapp"
-                    className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                    className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                   >
-                    WhatsApp Number <span className="text-[#A83228]">*</span>
+                    WhatsApp Number <span className="text-[#B91C1C]">*</span>
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-bold text-[#6D28D9]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-bold text-[#9D174D]">
                     <input
                       type="checkbox"
                       checked={sameAsMobile}
                       onChange={(e) => handleSameAsMobileToggle(e.target.checked)}
-                      className="h-3.5 w-3.5 accent-[#7C3AED]"
+                      className="h-3.5 w-3.5 accent-[#9D174D]"
                     />
                     <span>Same as mobile</span>
                   </label>
@@ -391,7 +391,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.whatsapp))}
                 />
                 {errors.whatsapp && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.whatsapp}</span>
                   </p>
@@ -402,9 +402,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-city"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  City <span className="text-[#A83228]">*</span>
+                  City <span className="text-[#B91C1C]">*</span>
                 </label>
                 <input
                   id="dealer-city"
@@ -417,7 +417,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.city))}
                 />
                 {errors.city && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.city}</span>
                   </p>
@@ -428,9 +428,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-state"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  State <span className="text-[#A83228]">*</span>
+                  State <span className="text-[#B91C1C]">*</span>
                 </label>
                 <input
                   id="dealer-state"
@@ -443,7 +443,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   className={inputBase(Boolean(errors.state))}
                 />
                 {errors.state && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.state}</span>
                   </p>
@@ -454,9 +454,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-type"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  Enquiry Type <span className="text-[#A83228]">*</span>
+                  Enquiry Type <span className="text-[#B91C1C]">*</span>
                 </label>
                 <select
                   id="dealer-type"
@@ -474,7 +474,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   ))}
                 </select>
                 {errors.enquiryType && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.enquiryType}</span>
                   </p>
@@ -485,9 +485,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               <div>
                 <label
                   htmlFor="dealer-medium"
-                  className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                  className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                 >
-                  Interested In <span className="text-[#A83228]">*</span>
+                  Interested In <span className="text-[#B91C1C]">*</span>
                 </label>
                 <select
                   id="dealer-medium"
@@ -505,7 +505,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   ))}
                 </select>
                 {errors.interestedIn && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#A83228]">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>{errors.interestedIn}</span>
                   </p>
@@ -517,19 +517,19 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             {showAdditionalSection && (
               <div
                 className={`rounded-2xl border-2 bg-white p-4 sm:p-5 ${
-                  isSchoolSelected ? 'border-[#C4B5FD]' : 'border-[#FBCFE8]'
+                  isSchoolSelected ? 'border-[#78350F]' : 'border-[#9D174D]'
                 }`}
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p
                       className={`text-xs font-extrabold uppercase tracking-wider ${
-                        isSchoolSelected ? 'text-[#5B21B6]' : 'text-[#BE185D]'
+                        isSchoolSelected ? 'text-[#78350F]' : 'text-[#9D174D]'
                       }`}
                     >
                       Additional Details for {form.enquiryType}
                     </p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#5B527A]">
+                    <p className="mt-0.5 text-xs font-semibold text-[#374151]">
                       {isSchoolSelected
                         ? 'Upload your School Visiting Card / Banner below.'
                         : 'Upload your Firm Visiting Card below.'}
@@ -541,51 +541,51 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                 <div>
                   <label
                     htmlFor="dealer-attachment"
-                    className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                    className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
                   >
                     {isSchoolSelected ? 'Upload Visiting Card / Banner' : 'Upload Visiting Card'}{' '}
-                    <span className="text-[#5B527A]">(Photo or PDF)</span>
+                    <span className="text-[#4B5563]">(Photo or PDF)</span>
                   </label>
 
                   <div className="mt-2">
                     {!uploadedFile ? (
                       <label
                         htmlFor="dealer-attachment"
-                        className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#C4B5FD] bg-white px-4 py-5 text-center transition-colors hover:border-[#7C3AED] hover:bg-[#FAF7FF]"
+                        className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#9D174D]/60 bg-white px-4 py-5 text-center transition-colors hover:border-[#9D174D]"
                       >
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFE7FF] text-[#6D28D9]">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#9D174D] text-white">
                           <UploadCloud className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div>
-                          <span className="block text-sm font-extrabold text-[#5B21B6]">
+                          <span className="block text-sm font-extrabold text-[#9D174D]">
                             {isSchoolSelected
                               ? 'Tap to upload School Visiting Card or Banner'
                               : 'Tap to upload Visiting Card'}
                           </span>
-                          <span className="mt-0.5 block text-xs font-semibold text-[#5B527A]">
+                          <span className="mt-0.5 block text-xs font-semibold text-[#374151]">
                             JPG, PNG, WEBP or PDF (up to 10 MB)
                           </span>
                         </div>
                       </label>
                     ) : (
-                      <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[#C4B5FD] bg-white p-3.5">
+                      <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[#9D174D] bg-white p-3.5">
                         <div className="flex min-w-0 items-center gap-3">
                           {previewUrl ? (
                             <img
                               src={previewUrl}
                               alt="Uploaded preview"
-                              className="h-14 w-20 shrink-0 rounded-xl border border-[#DDD6FE] object-cover shadow-2xs"
+                              className="h-14 w-20 shrink-0 rounded-xl border border-[#E5E7EB] object-cover shadow-2xs"
                             />
                           ) : (
-                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EFE7FF] text-[#6D28D9]">
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#9D174D] text-white">
                               <FileImage className="h-6 w-6" />
                             </span>
                           )}
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-extrabold text-[#4C1D95]">
+                            <p className="truncate text-sm font-extrabold text-[#111827]">
                               {uploadedFile.name}
                             </p>
-                            <p className="text-xs font-semibold text-[#6D28D9]">
+                            <p className="text-xs font-semibold text-[#15803D]">
                               {(uploadedFile.size / 1024).toFixed(0)} KB &bull; Ready
                             </p>
                           </div>
@@ -595,7 +595,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                           type="button"
                           onClick={handleRemoveFile}
                           aria-label="Remove uploaded file"
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FBCFE8] bg-[#FDF2F8] text-[#BE185D] hover:bg-[#FCE7F3]"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -613,7 +613,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   </div>
 
                   {errors.attachment && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#BE185D]">
+                    <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[#B91C1C]">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                       <span>{errors.attachment}</span>
                     </p>
@@ -626,9 +626,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             <div>
               <label
                 htmlFor="dealer-message"
-                className="block text-xs font-extrabold uppercase tracking-wider text-[#4C1D95]"
+                className="block text-xs font-extrabold uppercase tracking-wider text-[#111827]"
               >
-                Message / Enquiry <span className="text-[#5B527A]">(Optional)</span>
+                Message / Enquiry <span className="text-[#4B5563]">(Optional)</span>
               </label>
               <textarea
                 id="dealer-message"
@@ -636,7 +636,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                 value={form.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
                 placeholder="Share classes required, approximate requirement, or any questions..."
-                className="mt-1.5 w-full rounded-xl border-2 border-[#DDD6FE] bg-white px-4 py-3 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:border-[#7C3AED] focus:ring-4 focus:ring-[#EDE9FE]"
+                className="mt-1.5 w-full rounded-xl border-2 border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#111827] outline-none transition-colors focus:border-[#9D174D] focus:ring-4 focus:ring-[#9D174D]/15"
               />
             </div>
 
@@ -644,9 +644,9 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             {duplicateNotice && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-2xl border-2 border-[#C4B5FD] bg-[#F5F0FF] p-3.5 text-xs font-semibold text-[#5B21B6]"
+                className="flex items-start gap-2.5 rounded-2xl border-2 border-[#78350F] bg-white p-3.5 text-xs font-semibold text-[#78350F]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#78350F]" />
                 <span>
                   These exact enquiry details were already prepared for WhatsApp. You can use the{' '}
                   <strong>Open WhatsApp Again</strong> button below or update any field to prepare
@@ -656,12 +656,12 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             )}
 
             {/* Submit + Direct WhatsApp CTA */}
-            <div className="flex flex-col gap-3 border-t-2 border-dashed border-[#DDD6FE] pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t-2 border-dashed border-[#E5E7EB] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#FFE8A3] px-7 py-3 text-sm font-extrabold text-[#111827] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#FFB5C8] disabled:cursor-not-allowed disabled:opacity-65"
+                  className="cta-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#9D174D] px-7 py-3 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(236,72,153,0.45)] transition-all hover:bg-[#BE185D] disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {isSubmitting ? (
                     <>
@@ -680,14 +680,14 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#111827] bg-[#A8E6CF] px-5 py-3 text-sm font-extrabold text-[#111827] transition-colors hover:bg-[#FFE8A3]"
+                  className="cta-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(34,197,94,0.45)] transition-colors hover:bg-[#16A34A]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#16A34A]" />
+                  <MessageCircle className="h-4 w-4 text-white" />
                   <span>Direct WhatsApp Enquiry</span>
                 </a>
               </div>
 
-              <p className="text-xs font-semibold text-[#5B527A]">
+              <p className="text-xs font-semibold text-[#374151]">
                 Enquiries connect to {BUSINESS_CONFIG.whatsapp.primaryDisplay} on WhatsApp
               </p>
             </div>
@@ -698,15 +698,15 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             <div
               role="status"
               aria-live="polite"
-              className="mt-6 rounded-2xl border-2 border-[#8B5CF6] bg-[#F5F0FF] p-5 text-[#4C1D95]"
+              className="mt-6 rounded-2xl border-2 border-[#15803D] bg-white p-5 text-[#111827]"
             >
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#7C3AED]" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#15803D]" />
                 <div className="flex-1">
-                  <h3 className="font-display text-lg font-bold text-[#1E1B4B]">
+                  <h3 className="font-display text-lg font-bold text-[#111827]">
                     Enquiry Ready — Complete Sending in WhatsApp
                   </h3>
-                  <p className="mt-1 text-sm font-medium leading-relaxed text-[#1E1B4B]">
+                  <p className="mt-1 text-sm font-medium leading-relaxed text-[#374151]">
                     Your details have been validated and formatted into a WhatsApp message.{' '}
                     <strong>
                       Please tap &ldquo;Send&rdquo; inside WhatsApp to deliver your enquiry to
@@ -715,7 +715,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                   </p>
 
                   {showAdditionalSection && uploadedFile && (
-                    <div className="mt-3 flex items-center gap-3 rounded-xl border border-[#DDD6FE] bg-white p-3 text-xs font-bold text-[#4C1D95]">
+                    <div className="mt-3 flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3 text-xs font-bold text-[#9D174D]">
                       {previewUrl && (
                         <img
                           src={previewUrl}
@@ -730,7 +730,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                     </div>
                   )}
 
-                  <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-[#DDD6FE] bg-white p-3 font-sans text-xs text-[#1E1B4B]">
+                  <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-white p-3 font-sans text-xs text-[#111827]">
                     {preparedMessage}
                   </pre>
 
@@ -739,7 +739,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                       href={preparedWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-5 py-2 text-xs font-extrabold text-white shadow-2xs"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#15803D] px-5 py-2 text-xs font-extrabold text-white shadow-2xs hover:bg-[#166534]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Open WhatsApp Again</span>
@@ -758,7 +758,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
   return (
     <section
       id="enquiry-form"
-      className={embeddedOnDetailPage ? 'bg-white py-4' : 'border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16'}
+      className={embeddedOnDetailPage ? 'bg-white py-4' : 'border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16'}
     >
       <div className={embeddedOnDetailPage ? '' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
         {!embeddedOnDetailPage && (
@@ -768,7 +768,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
               accent="combo10"
               title={
                 <>
-                  Become a Dealer / <span className="text-[#DB2777]">Enquiry Form</span>
+                  Become a Dealer / <span className="text-[#9D174D]">Enquiry Form</span>
                 </>
               }
               subtitle="Submit your dealership, bookseller, or school book enquiry on our dedicated enquiry form page."

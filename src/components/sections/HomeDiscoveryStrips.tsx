@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
 
-/* Combo 2: Coral Pink (#FF8FAB) + Lavender (#B8A1FF) — Cute & playful on Pure White */
+/* Section 2: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
 export function HomeDiscoveryStrips() {
   return (
     <section
@@ -15,12 +15,12 @@ export function HomeDiscoveryStrips() {
           {/* Left Intro & View All Pill */}
           <div className="shrink-0 lg:w-56">
             <div className="inline-flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#111827] bg-[#FF8FAB] text-[#111827] shadow-2xs">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#BE185D] text-white shadow-xs">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
               </span>
               <h2
                 id="featured-series-heading"
-                className="font-display text-xl font-bold text-[#111827]"
+                className="font-display text-xl font-bold text-[#1E3A8A]"
               >
                 Featured Series
               </h2>
@@ -30,7 +30,7 @@ export function HomeDiscoveryStrips() {
             </p>
             <Link
               to="/publications"
-              className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border-2 border-[#111827] bg-[#B8A1FF] px-4 py-1.5 text-xs font-extrabold text-[#111827] shadow-2xs transition-all hover:bg-[#FF8FAB]"
+              className="cta-shine mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#1E3A8A] px-4 py-1.5 text-xs font-extrabold text-white shadow-[0_0_18px_rgba(37,99,235,0.42)] transition-all hover:bg-[#BE185D] hover:shadow-[0_0_22px_rgba(236,72,153,0.55)]"
             >
               <span>View All Books</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -45,10 +45,10 @@ export function HomeDiscoveryStrips() {
                 <Link
                   key={category.slug}
                   to={`/publications/${category.slug}`}
-                  className={`group flex flex-col items-stretch gap-2.5 rounded-2xl border-2 bg-white p-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                  className={`group flex flex-col items-stretch gap-2.5 rounded-2xl border-2 bg-white p-2.5 shadow-xs transition-all duration-200 hover:-translate-y-1 ${
                     isPink
-                      ? 'border-[#FF8FAB] hover:border-[#111827]'
-                      : 'border-[#B8A1FF] hover:border-[#111827]'
+                      ? 'border-[#BE185D] hover:border-[#EC4899] hover:shadow-[0_0_24px_rgba(236,72,153,0.42)]'
+                      : 'border-[#1E3A8A] hover:border-[#3B82F6] hover:shadow-[0_0_24px_rgba(59,130,246,0.42)]'
                   }`}
                 >
                   <div className="h-24 w-full shrink-0 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white sm:h-28">
@@ -63,22 +63,32 @@ export function HomeDiscoveryStrips() {
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col justify-between">
                     <div>
-                      <h3 className="truncate font-display text-sm font-bold text-[#111827]">
+                      <h3 className="font-display text-[13px] font-bold leading-tight text-[#111827] sm:text-sm">
                         {category.title}
                       </h3>
-                      <p className="truncate text-[11px] font-bold text-[#6D28D9]">
+                      <p
+                        className={`mt-0.5 text-[11px] font-bold leading-snug ${
+                          isPink ? 'text-[#BE185D]' : 'text-[#1E3A8A]'
+                        }`}
+                      >
                         {category.classesCovered}
                       </p>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold text-[#111827] ${
-                          isPink ? 'bg-[#FF8FAB]' : 'bg-[#B8A1FF]'
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white ${
+                          isPink ? 'bg-[#BE185D]' : 'bg-[#1E3A8A]'
                         }`}
                       >
                         {category.mediums.length > 1 ? 'Eng & Hin' : category.mediums[0]}
                       </span>
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#111827] text-white shadow-2xs transition-colors group-hover:bg-[#FF8FAB] group-hover:text-[#111827]">
+                      <span
+                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white shadow-2xs transition-colors ${
+                          isPink
+                            ? 'bg-[#1E3A8A] group-hover:bg-[#BE185D]'
+                            : 'bg-[#BE185D] group-hover:bg-[#1E3A8A]'
+                        }`}
+                      >
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </div>

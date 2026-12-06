@@ -84,9 +84,9 @@ export function RainbowUnderline({ className = 'h-3 w-full' }: { className?: str
           y2="8"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#6D28D9" />
-          <stop offset="50%" stopColor="#A855F7" />
-          <stop offset="100%" stopColor="#EC4899" />
+          <stop offset="0%" stopColor="#B91C1C" />
+          <stop offset="50%" stopColor="#DC2626" />
+          <stop offset="100%" stopColor="#1E3A8A" />
         </linearGradient>
       </defs>
     </svg>

@@ -15,55 +15,55 @@ import { KidsBookStackIcon } from '../ui/KidsAccents';
 import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 
-/* Combo 7: Coral (#FF6B6B) + Teal (#38B2AC) + Cream (#FFF4D6) — Kids' branding on Pure White */
+/* Combo 7: Dark Teal (#0F766E) + Crimson Red (#B91C1C) on Pure White */
 const ECOSYSTEM_ITEMS = [
   {
     icon: BookOpen,
     text: 'Nursery से Class 8 तक Complete Book Range',
-    iconBg: 'bg-[#FF6B6B] text-white',
-    cardBorder: 'border-[#FF6B6B]',
+    iconBg: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C]',
   },
   {
     icon: Globe,
     text: 'English & Hindi Medium',
-    iconBg: 'bg-[#38B2AC] text-white',
-    cardBorder: 'border-[#38B2AC]',
+    iconBg: 'bg-[#0F766E] text-white',
+    cardBorder: 'border-[#0F766E]',
   },
   {
     icon: Video,
     text: 'Video Lectures & Interactive Flipbooks',
-    iconBg: 'bg-[#FFF4D6] text-[#111827] border border-[#38B2AC]',
-    cardBorder: 'border-[#38B2AC]',
+    iconBg: 'bg-[#0F766E] text-white',
+    cardBorder: 'border-[#0F766E]',
   },
   {
     icon: FileSpreadsheet,
     text: 'Test Paper Generator & Worksheet Creator',
-    iconBg: 'bg-[#FF6B6B] text-white',
-    cardBorder: 'border-[#FF6B6B]',
+    iconBg: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C]',
   },
   {
     icon: UserCheck,
     text: "Teacher's Help Book",
-    iconBg: 'bg-[#38B2AC] text-white',
-    cardBorder: 'border-[#38B2AC]',
+    iconBg: 'bg-[#0F766E] text-white',
+    cardBorder: 'border-[#0F766E]',
   },
   {
     icon: Bot,
     text: 'AI Genie Chatbot',
-    iconBg: 'bg-[#FFF4D6] text-[#111827] border border-[#FF6B6B]',
-    cardBorder: 'border-[#FF6B6B]',
+    iconBg: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C]',
   },
   {
     icon: Languages,
     text: 'Language Translator',
-    iconBg: 'bg-[#38B2AC] text-white',
-    cardBorder: 'border-[#38B2AC]',
+    iconBg: 'bg-[#0F766E] text-white',
+    cardBorder: 'border-[#0F766E]',
   },
   {
     icon: Truck,
     text: 'Fast Dispatch & Pan-India Support',
-    iconBg: 'bg-[#FF6B6B] text-white',
-    cardBorder: 'border-[#FF6B6B]',
+    iconBg: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C]',
   },
 ];
 
@@ -81,13 +81,14 @@ export function CompleteSolutionSection({ standalone = false }: { standalone?: b
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#FF6B6B] bg-[#FFF4D6] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#111827]">
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#0F766E] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white">
               <KidsBookStackIcon className="h-4 w-4" />
               <span>Unified Academic Ecosystem</span>
             </span>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl lg:text-5xl">
               One Publisher.{' '}
-              <span className="text-[#38B2AC]">Complete School Solution.</span>
+              <span className="text-[#0F766E]">Complete School</span>{' '}
+              <span className="text-[#B91C1C]">Solution.</span>
             </h2>
           </div>
         </Reveal>
@@ -123,21 +124,22 @@ export function CompleteSolutionSection({ standalone = false }: { standalone?: b
           </div>
 
           <Reveal delayMs={120}>
-            <div className="mx-auto mt-10 max-w-4xl rounded-3xl border-2 border-[#38B2AC] bg-white px-6 py-6 text-center shadow-md sm:px-10 sm:py-8">
-              <p className="inline-block rounded-xl bg-[#FFF4D6] px-4 py-2 font-display text-xl font-bold leading-relaxed text-[#111827] sm:text-2xl lg:text-[1.7rem]">
-                &ldquo;अब सिर्फ books नहीं—Books + Digital + AI का complete learning ecosystem.&rdquo;
+            <div className="mx-auto mt-10 max-w-4xl rounded-3xl border-2 border-[#0F766E] bg-white px-6 py-6 text-center shadow-[0_6px_26px_-6px_rgba(20,184,166,0.35)] sm:px-10 sm:py-8">
+              <p className="font-display text-xl font-bold leading-relaxed text-[#111827] sm:text-2xl lg:text-[1.7rem]">
+                &ldquo;अब सिर्फ books नहीं—<span className="text-[#0F766E]">Books + Digital + AI</span>{' '}
+                <span className="text-[#B91C1C]">का complete learning ecosystem.</span>&rdquo;
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to="/publications"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-[#111827] bg-[#FF6B6B] px-6 py-2.5 text-sm font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5"
+                  className="cta-shine inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#B91C1C] px-6 py-2.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(239,68,68,0.45)] transition-all hover:bg-[#DC2626]"
                 >
                   <span>Explore Publications</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/dealership"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-[#111827] bg-[#38B2AC] px-6 py-2.5 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5"
+                  className="cta-shine inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0F766E] px-6 py-2.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(20,184,166,0.45)] transition-all hover:bg-[#0D9488]"
                 >
                   <span>Partner as a Dealer</span>
                 </Link>

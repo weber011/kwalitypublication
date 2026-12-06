@@ -119,7 +119,8 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
             accent="combo9"
             title={
               <>
-                What Our <span className="text-[#9B5DE5]">Customers Say</span>
+                What Our <span className="text-[#15803D]">Customers</span>{' '}
+                <span className="text-[#6D28D9]">Say</span>
               </>
             }
             subtitle="Trusted by Schools, Booksellers and Educational Partners."
@@ -136,7 +137,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           icon={<Star className="h-5 w-5" aria-hidden="true" />}
           variant="combo9"
         >
-          {/* Combo 9: Lime Green (#B7E778) + Orange (#FF914D) + Purple (#9B5DE5) */}
+          {/* Combo 9: Dark Green (#15803D) + Deep Purple (#6D28D9) on Pure White */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:mt-8">
             {(['all', 'Google Reviews', 'Justdial Reviews'] as const).map((source) => {
               const active = sourceFilter === source;
@@ -150,8 +151,8 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                   }}
                   className={`min-h-[40px] rounded-full border-2 px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
                     active
-                      ? 'border-[#111827] bg-[#B7E778] text-[#111827] shadow-2xs'
-                      : 'border-[#9B5DE5] bg-white text-[#111827] hover:bg-[#FF914D]'
+                      ? 'border-[#15803D] bg-[#15803D] text-white shadow-2xs'
+                      : 'border-[#6D28D9] bg-white text-[#6D28D9] hover:bg-[#6D28D9] hover:text-white'
                   }`}
                 >
                   {source === 'all' ? 'All Verified Screenshots (5)' : source}
@@ -163,7 +164,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           {/* Authentic Screenshot Carousel */}
           <Reveal delayMs={80}>
             <div
-              className="mx-auto mt-8 max-w-4xl rounded-3xl border-2 border-[#9B5DE5] bg-white p-4 shadow-lg sm:p-8"
+              className="mx-auto mt-8 max-w-4xl rounded-3xl border-2 border-[#15803D] bg-white p-4 shadow-lg sm:p-8"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={onTouchStart}
@@ -173,10 +174,10 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                 <>
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold text-white ${
                         currentReview.source === 'Google Reviews'
-                          ? 'bg-[#B7E778] text-[#111827]'
-                          : 'bg-[#FF914D] text-[#111827]'
+                          ? 'bg-[#15803D]'
+                          : 'bg-[#6D28D9]'
                       }`}
                     >
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -186,7 +187,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                     <button
                       type="button"
                       onClick={() => setLightboxItem(currentReview)}
-                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111827] bg-[#9B5DE5] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#111827]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#6D28D9] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#15803D]"
                     >
                       <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>View Full Screenshot</span>
@@ -197,7 +198,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                   <button
                     type="button"
                     onClick={() => setLightboxItem(currentReview)}
-                    className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FF914D] bg-white p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B5DE5] sm:p-6"
+                    className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[#6D28D9] bg-white p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] sm:p-6"
                     aria-label={`Open full view of ${currentReview.alt}`}
                   >
                     <img
@@ -208,7 +209,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                     />
                   </button>
 
-                  <p className="mt-3 text-center text-xs font-semibold text-[#5B527A]">
+                  <p className="mt-3 text-center text-xs font-semibold text-[#374151]">
                     {currentReview.caption} — Click screenshot to enlarge
                   </p>
 
@@ -218,7 +219,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous review screenshot"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#15803D] bg-white text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -234,8 +235,8 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                           onClick={() => setActiveIndex(idx)}
                           className={`h-2.5 rounded-full transition-all ${
                             idx === safeIndex
-                              ? 'w-8 bg-[#7C3AED]'
-                              : 'w-2.5 bg-[#DDD6FE] hover:bg-[#8B5CF6]'
+                              ? 'w-8 bg-[#15803D]'
+                              : 'w-2.5 bg-[#CBD5E1] hover:bg-[#6D28D9]'
                           }`}
                         />
                       ))}
@@ -245,7 +246,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       type="button"
                       onClick={handleNext}
                       aria-label="Next review screenshot"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#6D28D9] bg-white text-[#6D28D9] transition-colors hover:bg-[#6D28D9] hover:text-white"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -270,11 +271,11 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                   }}
                   className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-white p-2 text-left transition-all ${
                     isCurrent
-                      ? 'border-[#7C3AED] ring-2 ring-[#C4B5FD]'
-                      : 'border-[#DDD6FE] hover:border-[#7C3AED]'
+                      ? 'border-[#15803D] ring-2 ring-[#15803D]/30'
+                      : 'border-[#E5E7EB] hover:border-[#6D28D9]'
                   }`}
                 >
-                  <div className="flex h-16 w-full items-center justify-center overflow-hidden rounded-lg bg-[#FAF7FF]">
+                  <div className="flex h-16 w-full items-center justify-center overflow-hidden rounded-lg bg-white">
                     <img
                       src={item.image}
                       alt={item.alt}
@@ -282,7 +283,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       loading="lazy"
                     />
                   </div>
-                  <span className="mt-1.5 truncate text-[10px] font-extrabold text-[#1E1B4B]">
+                  <span className="mt-1.5 truncate text-[10px] font-extrabold text-[#111827]">
                     {item.source === 'Google Reviews' ? 'Google' : 'Justdial'}
                   </span>
                 </button>
@@ -292,20 +293,20 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
 
           {/* Trust Content & Review Us CTAs */}
           <Reveal delayMs={120}>
-            <div className="mt-12 rounded-3xl border-2 border-[#DDD6FE] bg-white p-6 shadow-md sm:p-8">
+            <div className="mt-12 rounded-3xl border-2 border-[#6D28D9] bg-white p-6 shadow-md sm:p-8">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <h3 className="font-display text-xl font-bold text-[#1E1B4B] sm:text-2xl">
+                  <h3 className="font-display text-xl font-bold text-[#111827] sm:text-2xl">
                     Built on Authentic Educational Partnerships
                   </h3>
                   <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {TRUST_STATEMENTS.map((stmt) => (
                       <li
                         key={stmt}
-                        className="flex items-start gap-2 rounded-xl bg-[#FAF7FF] px-3 py-2 text-sm font-semibold text-[#1E1B4B]"
+                        className="flex items-start gap-2 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-semibold text-[#111827]"
                       >
                         <span
-                          className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#7C3AED]"
+                          className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#15803D]"
                           aria-hidden="true"
                         />
                         <span>{stmt}</span>
@@ -324,7 +325,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                         href={BUSINESS_CONFIG.reviews.googleReviewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-5 py-2.5 text-sm font-extrabold text-white shadow-2xs transition-colors"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-extrabold text-white shadow-2xs transition-colors hover:bg-[#166534]"
                       >
                         <Star className="h-4 w-4" />
                         <span>Review Us on Google</span>
@@ -334,7 +335,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       <button
                         type="button"
                         onClick={() => setShowGooglePendingNote((prev) => !prev)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] px-5 py-2.5 text-sm font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-[#166534]"
                       >
                         <Star className="h-4 w-4" />
                         <span>Review Us on Google</span>
@@ -345,7 +346,7 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                       href={BUSINESS_CONFIG.reviews.justdialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#FBCFE8] bg-[#FDF2F8] px-5 py-2.5 text-sm font-extrabold text-[#BE185D] shadow-2xs transition-colors hover:bg-[#FCE7F3]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#6D28D9] px-5 py-2.5 text-sm font-extrabold text-white shadow-2xs transition-colors hover:bg-[#5B21B6]"
                     >
                       <span>Review Us on Justdial</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -353,8 +354,8 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
                   </div>
 
                   {!googleReviewReady && showGooglePendingNote && (
-                    <div className="flex items-start gap-2 rounded-xl border border-[#DDD6FE] bg-[#FAF7FF] p-3 text-left text-xs text-[#1E1B4B]">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
+                    <div className="flex items-start gap-2 rounded-xl border-2 border-[#6D28D9] bg-white p-3 text-left text-xs text-[#111827]">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
                       <span>
                         The direct Google Review submission link is awaiting final business profile
                         URL configuration in <code>src/config/business.ts</code>. Meanwhile, you can
@@ -375,11 +376,11 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           role="dialog"
           aria-modal="true"
           aria-label={`Review screenshot viewer (${lightboxItem.source})`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B4B]/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/80 p-4 backdrop-blur-xs"
           onClick={() => setLightboxItem(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-[#C4B5FD] bg-white shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-[#15803D] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0].clientX;
@@ -393,16 +394,16 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               touchStartX.current = null;
             }}
           >
-            <div className="flex items-center justify-between border-b border-[#DDD6FE] bg-[#F5F0FF] px-4 py-3 sm:px-6">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#4C1D95] sm:text-sm">
-                <ShieldCheck className="h-4 w-4 text-[#7C3AED]" />
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-6">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#15803D] sm:text-sm">
+                <ShieldCheck className="h-4 w-4 text-[#15803D]" />
                 <span>{lightboxItem.source}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close review image viewer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#FBCFE8] bg-[#FDF2F8] text-[#BE185D] hover:bg-[#FCE7F3]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#6D28D9] bg-white text-[#6D28D9] hover:bg-[#6D28D9] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -416,23 +417,23 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#DDD6FE] bg-[#F5F0FF] px-4 py-3 sm:px-6">
+            <div className="flex items-center justify-between border-t border-[#E5E7EB] bg-white px-4 py-3 sm:px-6">
               <button
                 type="button"
                 onClick={() => stepLightbox(-1)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-[#C4B5FD] bg-white px-4 py-2 text-xs font-extrabold text-[#5B21B6] hover:bg-[#EFE7FF]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-[#15803D] bg-white px-4 py-2 text-xs font-extrabold text-[#15803D] hover:bg-[#15803D] hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Previous</span>
               </button>
-              <span className="text-xs font-bold text-[#5B527A]">
+              <span className="text-xs font-bold text-[#374151]">
                 {REVIEW_SCREENSHOTS.findIndex((r) => r.id === lightboxItem.id) + 1} of{' '}
                 {REVIEW_SCREENSHOTS.length}
               </span>
               <button
                 type="button"
                 onClick={() => stepLightbox(1)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-[#C4B5FD] bg-white px-4 py-2 text-xs font-extrabold text-[#5B21B6] hover:bg-[#EFE7FF]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-[#6D28D9] bg-white px-4 py-2 text-xs font-extrabold text-[#6D28D9] hover:bg-[#6D28D9] hover:text-white"
               >
                 <span>Next</span>
                 <ChevronRight className="h-4 w-4" />

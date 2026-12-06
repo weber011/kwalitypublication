@@ -4,7 +4,7 @@ import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
-/* Combo 4: Purple (#8B5CF6) + Lemon Yellow (#FFE45E) — Creative learning */
+/* Section 4: Blue (#1D4ED8) + Red (#B91C1C) on Pure White */
 const JOURNEY_PILLARS = [
   {
     badge: '2009 — The Beginning',
@@ -12,10 +12,10 @@ const JOURNEY_PILLARS = [
     description:
       'Founded in 2009 with a clear mission to make well-crafted, trustworthy school educational books accessible to every learner.',
     icon: Compass,
-    nodeBg: 'bg-[#8B5CF6]',
-    badgeClass: 'bg-[#8B5CF6] text-white',
-    cardBorder: 'border-[#8B5CF6] hover:border-[#111827]',
-    iconColor: 'text-[#8B5CF6]',
+    nodeBg: 'bg-[#1D4ED8]',
+    badgeClass: 'bg-[#1D4ED8] text-white',
+    cardBorder: 'border-[#1D4ED8] hover:border-[#B91C1C]',
+    iconColor: 'text-[#1D4ED8]',
   },
   {
     badge: 'Portfolio Growth',
@@ -23,10 +23,10 @@ const JOURNEY_PILLARS = [
     description:
       'Expanded our publishing portfolio across Nursery, Kindergarten, Primary, and Middle school stages in both English and Hindi medium.',
     icon: BookMarked,
-    nodeBg: 'bg-[#FFE45E]',
-    badgeClass: 'bg-[#FFE45E] text-[#111827]',
-    cardBorder: 'border-[#FFE45E] hover:border-[#111827]',
-    iconColor: 'text-[#111827]',
+    nodeBg: 'bg-[#B91C1C]',
+    badgeClass: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C] hover:border-[#1D4ED8]',
+    iconColor: 'text-[#B91C1C]',
   },
   {
     badge: 'Network Expansion',
@@ -34,10 +34,10 @@ const JOURNEY_PILLARS = [
     description:
       'Built enduring partnerships with schools, booksellers, dealers, and distributors across India grounded in reliability and timely supply.',
     icon: Layers,
-    nodeBg: 'bg-[#8B5CF6]',
-    badgeClass: 'bg-[#8B5CF6] text-white',
-    cardBorder: 'border-[#8B5CF6] hover:border-[#111827]',
-    iconColor: 'text-[#8B5CF6]',
+    nodeBg: 'bg-[#1D4ED8]',
+    badgeClass: 'bg-[#1D4ED8] text-white',
+    cardBorder: 'border-[#1D4ED8] hover:border-[#B91C1C]',
+    iconColor: 'text-[#1D4ED8]',
   },
   {
     badge: 'Modern Innovation',
@@ -45,10 +45,10 @@ const JOURNEY_PILLARS = [
     description:
       'Embraced educational technology—integrating Video Lectures, E-Books, Test Paper Generator, and AI Genie alongside print textbooks.',
     icon: Cpu,
-    nodeBg: 'bg-[#FFE45E]',
-    badgeClass: 'bg-[#FFE45E] text-[#111827]',
-    cardBorder: 'border-[#FFE45E] hover:border-[#111827]',
-    iconColor: 'text-[#111827]',
+    nodeBg: 'bg-[#B91C1C]',
+    badgeClass: 'bg-[#B91C1C] text-white',
+    cardBorder: 'border-[#B91C1C] hover:border-[#1D4ED8]',
+    iconColor: 'text-[#B91C1C]',
   },
 ];
 
@@ -69,7 +69,7 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
             accent="combo4"
             title={
               <>
-                Growing with Education <span className="text-[#8B5CF6]">Since 2009.</span>
+                Growing with Education <span className="text-[#1D4ED8]">Since 2009.</span>
               </>
             }
             subtitle="From Meerut to schools and educational partners across India — discover our milestones and growth."
@@ -95,7 +95,7 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
                   accent="combo4"
                   title={
                     <>
-                      Growing with Education <span className="text-[#8B5CF6]">Since 2009.</span>
+                      Growing with Education <span className="text-[#B91C1C]">Since 2009.</span>
                     </>
                   }
                   align="left"
@@ -103,7 +103,7 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
               </div>
 
               <div className="mt-6 space-y-3.5">
-                <div className="rounded-3xl border-2 border-[#8B5CF6] bg-white p-5 shadow-2xs">
+                <div className="rounded-3xl border-2 border-[#1D4ED8] bg-white p-5 shadow-2xs">
                   <div className="flex items-start gap-3">
                     <KidsOpenBookBadge className="h-8 w-8 shrink-0" />
                     <p className="text-sm font-semibold leading-relaxed text-[#111827]">
@@ -112,13 +112,13 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
                     </p>
                   </div>
                 </div>
-                <div className="rounded-3xl border-2 border-[#FFE45E] bg-white p-5 shadow-2xs">
+                <div className="rounded-3xl border-2 border-[#B91C1C] bg-white p-5 shadow-2xs">
                   <p className="text-sm font-semibold leading-relaxed text-[#111827]">
                     Over the years, we have expanded our portfolio, strengthened our distribution
                     network and embraced technological advancements in education.
                   </p>
                 </div>
-                <div className="rounded-3xl border-2 border-[#8B5CF6] bg-white p-5 shadow-2xs">
+                <div className="rounded-3xl border-2 border-[#1D4ED8] bg-white p-5 shadow-2xs">
                   <p className="text-sm font-semibold leading-relaxed text-[#111827]">
                     Our journey reflects our unwavering commitment to academic excellence,
                     innovation, quality and customer satisfaction.
@@ -126,17 +126,17 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
                 </div>
               </div>
 
-              <div className="mt-6 rounded-3xl border-2 border-[#111827] bg-[#FFE45E] p-6 text-[#111827] shadow-sm">
+              <div className="mt-6 rounded-3xl border-2 border-[#B91C1C] bg-white p-6 text-[#111827] shadow-sm">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#5B21B6]">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
                     Foundation Milestone
                   </p>
                   <KidsBookStackIcon className="h-8 w-8" />
                 </div>
-                <p className="mt-2 font-display text-2xl font-bold text-[#111827]">
+                <p className="mt-2 font-display text-2xl font-bold text-[#B91C1C]">
                   2009 — The Beginning
                 </p>
-                <p className="mt-2 text-sm font-semibold leading-relaxed text-[#1F2937]">
+                <p className="mt-2 text-sm font-semibold leading-relaxed text-[#374151]">
                   Over a decade and a half of dedicated educational publishing from Meerut to
                   schools and educational partners across India.
                 </p>
@@ -145,7 +145,7 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
 
             {/* Right Colourful Stepping-Stone Timeline Column */}
             <div className="lg:col-span-7">
-              <div className="relative space-y-5 border-l-4 border-[#8B5CF6] pl-6 sm:pl-8">
+              <div className="relative space-y-5 border-l-4 border-[#1D4ED8] pl-6 sm:pl-8">
                 {JOURNEY_PILLARS.map((pillar, idx) => {
                   const Icon = pillar.icon;
                   return (
@@ -155,7 +155,7 @@ export function JourneySection({ standalone = false }: { standalone?: boolean })
                       >
                         <span
                           aria-hidden="true"
-                          className={`absolute -left-[35px] top-6 flex h-5 w-5 items-center justify-center rounded-full ring-4 ring-white sm:-left-[43px] ${pillar.nodeBg}`}
+                          className={`fluoro-spark absolute -left-[35px] top-6 flex h-5 w-5 items-center justify-center rounded-full shadow-[0_0_12px_rgba(37,99,235,0.55)] ring-4 ring-white sm:-left-[43px] ${pillar.nodeBg}`}
                         />
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span

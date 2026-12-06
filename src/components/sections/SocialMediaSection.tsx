@@ -11,36 +11,36 @@ const SOCIAL_CHANNELS = [
     description: 'Official updates, book announcements & events',
     href: BUSINESS_CONFIG.social.facebook,
     icon: Facebook,
-    badgeClass: 'bg-[#3987E8] text-white',
-    borderClass: 'border-[#3987E8] hover:border-[#111827]',
-    linkClass: 'text-[#111827]',
+    badgeClass: 'bg-[#1D4ED8] text-white',
+    borderClass: 'border-[#1D4ED8] hover:border-[#B91C1C]',
+    linkClass: 'text-[#1D4ED8]',
   },
   {
     name: 'Instagram',
     description: 'Visual highlights, book previews & digital learning',
     href: BUSINESS_CONFIG.social.instagram,
     icon: Instagram,
-    badgeClass: 'bg-[#FF4D4D] text-white',
-    borderClass: 'border-[#FF4D4D] hover:border-[#111827]',
-    linkClass: 'text-[#111827]',
+    badgeClass: 'bg-[#BE185D] text-white',
+    borderClass: 'border-[#BE185D] hover:border-[#78350F]',
+    linkClass: 'text-[#BE185D]',
   },
   {
     name: 'Justdial',
     description: 'Verified business listing & customer reviews',
     href: BUSINESS_CONFIG.social.justdial,
     icon: Compass,
-    badgeClass: 'bg-[#FFD93D] text-[#111827]',
-    borderClass: 'border-[#FFD93D] hover:border-[#111827]',
-    linkClass: 'text-[#111827]',
+    badgeClass: 'bg-[#78350F] text-white',
+    borderClass: 'border-[#78350F] hover:border-[#BE185D]',
+    linkClass: 'text-[#78350F]',
   },
   {
     name: 'YouTube',
     description: 'Educational content & publication showcases',
     href: BUSINESS_CONFIG.social.youtube,
     icon: Youtube,
-    badgeClass: 'bg-[#FF6B6B] text-white',
-    borderClass: 'border-[#FF6B6B] hover:border-[#111827]',
-    linkClass: 'text-[#111827]',
+    badgeClass: 'bg-[#B91C1C] text-white',
+    borderClass: 'border-[#B91C1C] hover:border-[#1D4ED8]',
+    linkClass: 'text-[#B91C1C]',
   },
 ];
 
@@ -57,7 +57,8 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
             accent="combo5"
             title={
               <>
-                Stay Connected With <span className="text-[#3987E8]">Kwality Publications.</span>
+                Stay Connected With <span className="text-[#BE185D]">Kwality</span>{' '}
+                <span className="text-[#78350F]">Publications.</span>
               </>
             }
             subtitle="Follow our official channels for publication updates, digital learning highlights, and institutional announcements."
@@ -83,7 +84,7 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`editorial-card group flex h-full flex-col justify-between rounded-3xl border-2 p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${channel.borderClass}`}
+                    className={`editorial-card group flex h-full flex-col justify-between rounded-3xl border-2 p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] ${channel.borderClass}`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
@@ -95,15 +96,15 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
                         <div className="flex items-center gap-2">
                           <KidsOpenBookBadge className="h-6 w-6 opacity-80" />
                           <ExternalLink
-                            className="h-4 w-4 text-[#7B729E] transition-colors group-hover:text-[#6D28D9]"
+                            className="h-4 w-4 text-[#6B7280] transition-colors group-hover:text-[#111827]"
                             aria-hidden="true"
                           />
                         </div>
                       </div>
-                      <h3 className="mt-4 font-display text-xl font-bold text-[#1E1B4B]">
+                      <h3 className="mt-4 font-display text-xl font-bold text-[#111827]">
                         {channel.name}
                       </h3>
-                      <p className="mt-1.5 text-sm font-medium text-[#5B527A]">
+                      <p className="mt-1.5 text-sm font-medium text-[#374151]">
                         {channel.description}
                       </p>
                     </div>

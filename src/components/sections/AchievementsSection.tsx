@@ -14,11 +14,11 @@ import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
-/* Combo 5: Red (#FF4D4D) + Blue (#3987E8) + Yellow (#FFD93D) — Preschool */
+/* Section 5: Pink (#BE185D) + Brown (#78350F) on Pure White */
 const CARD_PALETTES = [
-  { border: 'border-[#FF4D4D]', icon: 'bg-[#FF4D4D] text-white', num: 'text-[#FF4D4D]' },
-  { border: 'border-[#3987E8]', icon: 'bg-[#3987E8] text-white', num: 'text-[#3987E8]' },
-  { border: 'border-[#FFD93D]', icon: 'bg-[#FFD93D] text-[#111827]', num: 'text-[#B45309]' },
+  { border: 'border-[#BE185D] hover:border-[#78350F]', icon: 'bg-[#BE185D] text-white', num: 'text-[#BE185D]' },
+  { border: 'border-[#78350F] hover:border-[#BE185D]', icon: 'bg-[#78350F] text-white', num: 'text-[#78350F]' },
+  { border: 'border-[#9D174D] hover:border-[#92400E]', icon: 'bg-[#9D174D] text-white', num: 'text-[#92400E]' },
 ];
 
 const ACHIEVEMENTS = [
@@ -90,7 +90,7 @@ export function AchievementsSection({ standalone = false }: { standalone?: boole
             accent="combo5"
             title={
               <>
-                Our Commitment to <span className="text-[#3987E8]">Excellence</span>
+                Our Commitment to <span className="text-[#BE185D]">Excellence</span>
               </>
             }
             subtitle="Every publication and partnership reflects years of academic integrity, thoughtful design, and dependable service."
@@ -129,10 +129,10 @@ export function AchievementsSection({ standalone = false }: { standalone?: boole
                         </span>
                       </div>
                     </div>
-                    <h3 className="mt-4 font-display text-xl font-bold text-[#1E1B4B]">
+                    <h3 className="mt-4 font-display text-xl font-bold text-[#111827]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm font-medium leading-relaxed text-[#5B527A]">
+                    <p className="mt-2 text-sm font-medium leading-relaxed text-[#374151]">
                       {item.description}
                     </p>
                   </article>

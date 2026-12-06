@@ -26,7 +26,7 @@ export function PublicationsPage() {
 
   return (
     <main className="pt-20">
-      <section className="border-b-4 border-[#8B5CF6] bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-14 text-[#1E1B4B] sm:py-16">
+      <section className="border-b border-[#E2E8F0] bg-white py-14 text-[#1E1B4B] sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb theme="light" items={[{ label: 'Publications' }]} />
           <div className="max-w-3xl">

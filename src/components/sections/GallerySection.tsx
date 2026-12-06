@@ -72,8 +72,8 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
       id="gallery"
       className={
         standalone
-          ? 'bg-gradient-to-b from-white via-[#FAF7FF] to-[#F5F0FF] py-10 sm:py-16 lg:py-20'
-          : 'bg-white py-10 sm:py-14 lg:py-16'
+          ? 'bg-white py-10 sm:py-16 lg:py-20'
+          : 'border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16'
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -135,14 +135,14 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
           </div>
 
           {/* Continuous Running Horizontal Video Strip */}
-          <div className="gallery-marquee-wrapper relative mt-5 overflow-hidden rounded-3xl border-2 border-[#DDD6FE] bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-6 shadow-md sm:py-8">
+          <div className="gallery-marquee-wrapper relative mt-5 overflow-hidden rounded-3xl border-2 border-[#DDD6FE] bg-white py-6 shadow-md sm:py-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-[#F5F0FF] to-transparent sm:block"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-white to-transparent sm:block"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-[#EFE7FF] to-transparent sm:block"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-white to-transparent sm:block"
             />
 
             {shouldRenderVideos && (

@@ -7,7 +7,7 @@ export function HomeDiscoveryStrips() {
     <section
       id="publications"
       aria-labelledby="featured-series-heading"
-      className="relative z-20 scroll-mt-20 border-y border-[#DDD6FE] bg-gradient-to-r from-[#F5F0FF] via-white to-[#EFE7FF] py-8 sm:py-10"
+      className="relative z-20 scroll-mt-20 border-y border-[#E2E8F0] bg-white py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center">

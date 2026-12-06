@@ -19,8 +19,8 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
       id="contact"
       className={
         standalone
-          ? 'bg-gradient-to-b from-[#F5F0FF] via-white to-[#FAF7FF] py-10 sm:py-16 lg:py-20'
-          : 'bg-[#F5F0FF] py-10 sm:py-14 lg:py-16'
+          ? 'bg-white py-10 sm:py-16 lg:py-20'
+          : 'border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16'
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

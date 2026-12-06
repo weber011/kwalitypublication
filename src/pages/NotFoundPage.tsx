@@ -11,7 +11,7 @@ export function NotFoundPage() {
   });
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center bg-[#FAF7FF] px-4 pt-28 pb-20">
+    <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 pt-28 pb-20">
       <div className="max-w-lg rounded-3xl border-2 border-[#DDD6FE] bg-white p-8 text-center shadow-lg">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F5F0FF] text-[#6D28D9]">
           <BookOpen className="h-7 w-7" />

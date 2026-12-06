@@ -6,36 +6,36 @@ const BRAND_HIGHLIGHTS = [
     icon: Award,
     title: 'Established in 2009',
     subtitle: 'Trusted Educational Legacy',
-    cardClass: 'border-[#DDD6FE] bg-[#FAF7FF] hover:border-[#7C3AED]',
+    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
     iconClass: 'bg-[#EFE7FF] text-[#6D28D9]',
   },
   {
     icon: BookOpen,
     title: 'Nursery to Class 8',
     subtitle: 'Complete Academic Range',
-    cardClass: 'border-[#E5DCFF] bg-white hover:border-[#7C3AED]',
+    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
     iconClass: 'bg-[#F5F0FF] text-[#7C3AED]',
   },
   {
     icon: Languages,
     title: 'English & Hindi Medium',
     subtitle: 'Bilingual Curriculum Reach',
-    cardClass: 'border-[#FBCFE8] bg-[#FDF2F8] hover:border-[#EC4899]',
+    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#EC4899]',
     iconClass: 'bg-[#FCE7F3] text-[#BE185D]',
   },
   {
     icon: Globe2,
     title: 'Pan-India Distribution',
     subtitle: 'Serving Schools & Booksellers',
-    cardClass: 'border-[#DDD6FE] bg-white hover:border-[#7C3AED]',
+    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#7C3AED]',
     iconClass: 'bg-[#EFE7FF] text-[#5B21B6]',
   },
   {
     icon: Layers,
     title: 'Complete School Solution',
     subtitle: 'Books + Digital + AI Ecosystem',
-    cardClass: 'border-[#C4B5FD] bg-[#F5F0FF] hover:border-[#6D28D9]',
-    iconClass: 'bg-white text-[#6D28D9]',
+    cardClass: 'border-[#E2E8F0] bg-white hover:border-[#6D28D9]',
+    iconClass: 'bg-[#F5F0FF] text-[#6D28D9]',
   },
 ];
 
@@ -43,7 +43,7 @@ export function TrustHighlightsSection() {
   return (
     <section
       aria-label="Brand Highlights"
-      className="relative z-20 border-b border-[#DDD6FE] bg-white py-5 text-[#1E1B4B] sm:py-8"
+      className="relative z-20 border-b border-[#E2E8F0] bg-white py-5 text-[#1E1B4B] sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>

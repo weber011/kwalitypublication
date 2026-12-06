@@ -28,7 +28,7 @@ export function SectionDetailPage({
 
   return (
     <main className="pt-20">
-      <div className="border-b border-[#DDD6FE] bg-[#FAF7FF] py-4">
+      <div className="border-b border-[#E2E8F0] bg-white py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Breadcrumb theme="light" items={[{ label: breadcrumbLabel }]} />
           <Link

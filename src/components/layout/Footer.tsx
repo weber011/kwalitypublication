@@ -18,7 +18,7 @@ export function Footer() {
   const googleReviewReady = isGoogleReviewConfigured();
 
   return (
-    <footer className="relative border-t border-[#DDD6FE] bg-gradient-to-b from-white via-[#FAF7FF] to-[#EFE7FF] text-[#1E1B4B]">
+    <footer className="relative border-t border-[#E2E8F0] bg-white text-[#1E1B4B]">
       <div className="rainbow-strip h-1.5 w-full" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">

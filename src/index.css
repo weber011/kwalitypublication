@@ -56,21 +56,10 @@
   }
 }
 
-/* Responsive Hero Backgrounds using NOW BG WIDESCREEN NEW.png & NEW BG MOBILE ONE MORE.png */
+/* Clean plain white Hero background */
 .hero-canvas {
-  background-color: #FAF7FF;
-  background-image: url('/assets/hero-mobile-kids.png');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
-}
-
-@media (min-width: 768px) {
-  .hero-canvas {
-    background-image: url('/assets/hero-desktop-kids.png');
-    background-size: cover;
-    background-position: center center;
-  }
+  background-color: #FFFFFF;
+  background-image: none;
 }
 
 /* Playful white + violet storybook cards */
@@ -201,7 +190,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F0FF;
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {

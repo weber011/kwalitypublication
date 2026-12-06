@@ -55,7 +55,7 @@ export function AboutPage() {
   return (
     <main className="pt-20">
       {/* Page Hero Banner */}
-      <section className="border-b-4 border-[#8B5CF6] bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-14 text-[#1E1B4B] sm:py-16">
+      <section className="border-b border-[#E2E8F0] bg-white py-14 text-[#1E1B4B] sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb theme="light" items={[{ label: 'About Us' }]} />
           <div className="max-w-3xl">
@@ -205,7 +205,7 @@ export function AboutPage() {
       </section>
 
       {/* Four Pillars */}
-      <section className="bg-[#F5F0FF] py-14 sm:py-16">
+      <section className="border-t border-[#E2E8F0] bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold text-[#1E1B4B] sm:text-3xl">
             How We Empower Schools &amp; Learners

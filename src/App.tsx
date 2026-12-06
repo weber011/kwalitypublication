@@ -123,7 +123,7 @@ export function App() {
                   metaDescription="Submit your bookstore, wholesaler, distributor, or school book enquiry and upload your visiting card or banner via WhatsApp."
                   canonicalPath="/enquiry"
                 >
-                  <section className="bg-gradient-to-b from-[#F5F0FF] to-white py-10 sm:py-14 lg:py-18">
+                  <section className="bg-white py-10 sm:py-14 lg:py-18">
                     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                       <SectionHeader
                         eyebrow="Partner With Us"

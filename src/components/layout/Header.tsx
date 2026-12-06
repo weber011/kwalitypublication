@@ -9,7 +9,7 @@ import { BrandLogo } from '../ui/BrandLogo';
 const NAV_LINKS = [
   { label: 'Home', sectionId: 'hero', path: '/' },
   { label: 'About Us', sectionId: '', path: '/about' },
-  { label: 'Publications', sectionId: 'publications', path: '/#publications' },
+  { label: 'Our Products', sectionId: 'publications', path: '/#publications' },
   { label: 'Digital Learning', sectionId: '', path: '/digital-learning' },
   { label: 'Gallery', sectionId: '', path: '/gallery' },
   { label: 'Reviews', sectionId: '', path: '/reviews' },
@@ -157,7 +157,7 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Interactive Search Pill (Desktop) */}
           <div ref={searchBoxRef} className="relative hidden xl:block">
-            <div className="flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-[#FAF7FF] px-3.5 py-1.5 shadow-2xs transition-colors focus-within:border-[#7C3AED] focus-within:bg-white">
+            <div className="flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-white px-3.5 py-1.5 shadow-2xs transition-colors focus-within:border-[#7C3AED]">
               <Search className="h-4 w-4 shrink-0 text-[#7C3AED]" aria-hidden="true" />
               <input
                 type="search"

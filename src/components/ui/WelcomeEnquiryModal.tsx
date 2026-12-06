@@ -154,7 +154,7 @@ export function WelcomeEnquiryModal() {
         </button>
 
         {/* Header */}
-        <div className="bg-gradient-to-br from-[#F5F0FF] via-white to-[#FDF2F8] px-5 pt-5 pb-4 sm:px-6">
+        <div className="border-b border-[#E2E8F0] bg-white px-5 pt-5 pb-4 sm:px-6">
           <div className="flex items-center gap-3 pr-9">
             <CuteKidsGenieIcon className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
             <div>
@@ -229,7 +229,7 @@ export function WelcomeEnquiryModal() {
                         className={`flex flex-col items-center justify-center rounded-2xl border-2 px-2 py-2.5 text-center transition-all ${
                           active
                             ? 'border-[#7C3AED] bg-[#F5F0FF] text-[#4C1D95] shadow-xs ring-2 ring-[#DDD6FE]'
-                            : 'border-[#E5DCFF] bg-[#FAF7FF] text-[#5B527A] hover:border-[#C4B5FD] hover:bg-white'
+                            : 'border-[#E2E8F0] bg-white text-[#5B527A] hover:border-[#C4B5FD]'
                         }`}
                       >
                         <span
@@ -282,8 +282,8 @@ export function WelcomeEnquiryModal() {
                     }
                     className={`w-full rounded-xl border-2 py-2.5 pr-3.5 pl-10 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:ring-4 ${
                       errors.organizationName
-                        ? 'border-[#EC4899] bg-[#FDF2F8] focus:ring-[#EC4899]/20'
-                        : 'border-[#DDD6FE] bg-[#FAF7FF] focus:border-[#7C3AED] focus:bg-white focus:ring-[#EDE9FE]'
+                        ? 'border-[#EC4899] bg-white focus:ring-[#EC4899]/20'
+                        : 'border-[#DDD6FE] bg-white focus:border-[#7C3AED] focus:ring-[#EDE9FE]'
                     }`}
                   />
                 </div>
@@ -319,8 +319,8 @@ export function WelcomeEnquiryModal() {
                     placeholder="Enter your full name"
                     className={`w-full rounded-xl border-2 py-2.5 pr-3.5 pl-10 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:ring-4 ${
                       errors.name
-                        ? 'border-[#EC4899] bg-[#FDF2F8] focus:ring-[#EC4899]/20'
-                        : 'border-[#DDD6FE] bg-[#FAF7FF] focus:border-[#7C3AED] focus:bg-white focus:ring-[#EDE9FE]'
+                        ? 'border-[#EC4899] bg-white focus:ring-[#EC4899]/20'
+                        : 'border-[#DDD6FE] bg-white focus:border-[#7C3AED] focus:ring-[#EDE9FE]'
                     }`}
                   />
                 </div>
@@ -357,8 +357,8 @@ export function WelcomeEnquiryModal() {
                     placeholder="10-digit mobile number"
                     className={`w-full rounded-xl border-2 py-2.5 pr-3.5 pl-10 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:ring-4 ${
                       errors.phone
-                        ? 'border-[#EC4899] bg-[#FDF2F8] focus:ring-[#EC4899]/20'
-                        : 'border-[#DDD6FE] bg-[#FAF7FF] focus:border-[#7C3AED] focus:bg-white focus:ring-[#EDE9FE]'
+                        ? 'border-[#EC4899] bg-white focus:ring-[#EC4899]/20'
+                        : 'border-[#DDD6FE] bg-white focus:border-[#7C3AED] focus:ring-[#EDE9FE]'
                     }`}
                   />
                 </div>

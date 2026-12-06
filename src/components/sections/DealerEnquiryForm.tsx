@@ -255,8 +255,8 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
   const inputBase = (hasError: boolean) =>
     `mt-1.5 w-full rounded-xl border-2 px-4 py-3 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:ring-4 ${
       hasError
-        ? 'border-[#EC4899] bg-[#FDF2F8] focus:ring-[#EC4899]/20'
-        : 'border-[#DDD6FE] bg-[#FAF7FF] focus:border-[#7C3AED] focus:bg-white focus:ring-[#EDE9FE]'
+        ? 'border-[#EC4899] bg-white focus:ring-[#EC4899]/20'
+        : 'border-[#DDD6FE] bg-white focus:border-[#7C3AED] focus:ring-[#EDE9FE]'
     }`;
 
   const formCard = (
@@ -516,10 +516,8 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
             {/* Additional Conditional Fields appearing when Book Seller or School is selected from dropdown */}
             {showAdditionalSection && (
               <div
-                className={`rounded-2xl border-2 p-4 sm:p-5 ${
-                  isSchoolSelected
-                    ? 'border-[#C4B5FD] bg-[#F5F0FF]'
-                    : 'border-[#FBCFE8] bg-[#FDF2F8]'
+                className={`rounded-2xl border-2 bg-white p-4 sm:p-5 ${
+                  isSchoolSelected ? 'border-[#C4B5FD]' : 'border-[#FBCFE8]'
                 }`}
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -638,7 +636,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
                 value={form.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
                 placeholder="Share classes required, approximate requirement, or any questions..."
-                className="mt-1.5 w-full rounded-xl border-2 border-[#DDD6FE] bg-[#FAF7FF] px-4 py-3 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:border-[#7C3AED] focus:bg-white focus:ring-4 focus:ring-[#EDE9FE]"
+                className="mt-1.5 w-full rounded-xl border-2 border-[#DDD6FE] bg-white px-4 py-3 text-sm font-medium text-[#1E1B4B] outline-none transition-colors focus:border-[#7C3AED] focus:ring-4 focus:ring-[#EDE9FE]"
               />
             </div>
 
@@ -760,7 +758,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
   return (
     <section
       id="enquiry-form"
-      className={embeddedOnDetailPage ? 'py-4' : 'bg-[#FAF7FF] py-10 sm:py-14 lg:py-16'}
+      className={embeddedOnDetailPage ? 'bg-white py-4' : 'border-b border-[#E2E8F0] bg-white py-10 sm:py-14 lg:py-16'}
     >
       <div className={embeddedOnDetailPage ? '' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
         {!embeddedOnDetailPage && (

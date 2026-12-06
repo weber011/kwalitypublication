@@ -5,7 +5,7 @@ import { Reveal } from '../ui/Reveal';
 
 export function FinalCtaSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-16 text-[#1E1B4B] sm:py-20">
+    <section className="relative overflow-hidden border-t border-[#E2E8F0] bg-white py-16 text-[#1E1B4B] sm:py-20">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
           <div className="rounded-3xl border-2 border-[#C4B5FD] bg-white p-8 shadow-md sm:p-12">

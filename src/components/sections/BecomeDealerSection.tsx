@@ -43,8 +43,8 @@ export function BecomeDealerSection({ standalone = false }: { standalone?: boole
       id="become-dealer"
       className={
         standalone
-          ? 'relative overflow-hidden bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-10 text-[#1E1B4B] sm:py-16 lg:py-20'
-          : 'relative overflow-hidden bg-white py-10 text-[#1E1B4B] sm:py-14 lg:py-16'
+          ? 'relative overflow-hidden bg-white py-10 text-[#1E1B4B] sm:py-16 lg:py-20'
+          : 'relative overflow-hidden border-b border-[#E2E8F0] bg-white py-10 text-[#1E1B4B] sm:py-14 lg:py-16'
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

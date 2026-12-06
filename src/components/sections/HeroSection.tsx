@@ -37,14 +37,8 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="hero-canvas relative flex min-h-[580px] items-center overflow-hidden pt-24 pb-14 sm:min-h-[620px] sm:pt-28 sm:pb-16 md:min-h-[590px] md:py-24 lg:min-h-[630px] lg:py-24"
+      className="hero-canvas relative flex min-h-[580px] items-center overflow-hidden bg-white pt-24 pb-14 sm:min-h-[620px] sm:pt-28 sm:pb-16 md:min-h-[590px] md:py-24 lg:min-h-[630px] lg:py-24"
     >
-      {/* Crisp white-violet center legibility scrim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.78)_0%,rgba(245,240,255,0.32)_54%,transparent_82%)]"
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Left Hero Column */}

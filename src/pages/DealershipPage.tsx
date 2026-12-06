@@ -83,7 +83,7 @@ export function DealershipPage() {
   return (
     <main className="pt-20">
       {/* Banner */}
-      <section className="border-b-4 border-[#8B5CF6] bg-gradient-to-br from-[#F5F0FF] via-white to-[#EFE7FF] py-14 text-[#1E1B4B] sm:py-16">
+      <section className="border-b border-[#E2E8F0] bg-white py-14 text-[#1E1B4B] sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb theme="light" items={[{ label: 'Become a Dealer' }]} />
           <div className="max-w-3xl">
@@ -149,7 +149,7 @@ export function DealershipPage() {
       </section>
 
       {/* Available Categories & Mediums */}
-      <section className="bg-[#F5F0FF] py-12 sm:py-16">
+      <section className="border-y border-[#E2E8F0] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">

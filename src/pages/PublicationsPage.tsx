@@ -175,7 +175,7 @@ export function PublicationsPage() {
                 separately for effortless browsing.
               </p>
             </div>
-            <MediumSeriesSection mode={seriesMode} showEnquiryCta collapsible defaultOpen />
+            <MediumSeriesSection mode={seriesMode} collapsible defaultOpen />
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-[#DDD6FE] pt-8">

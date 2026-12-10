@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronDown, Download, MessageCircle } from 'lucide-react';
+import { BookOpen, ChevronDown, Download } from 'lucide-react';
 import {
   ENGLISH_MEDIUM_SERIES,
   HINDI_MEDIUM_SERIES,
   type BookProduct,
 } from '../../data/catalogue';
-import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import { SeriesDownloadModal } from './SeriesDownloadModal';
 
 interface MediumSeriesSectionProps {
   mode?: 'both' | 'english' | 'hindi';
   compact?: boolean;
-  showEnquiryCta?: boolean;
   collapsible?: boolean;
   defaultOpen?: boolean;
 }
@@ -62,20 +60,12 @@ const MEDIUM_GROUPS: MediumGroupConfig[] = [
 function SeriesCard({
   series,
   group,
-  compact,
-  showEnquiryCta,
   onOpenDownload,
 }: {
   series: BookProduct;
   group: MediumGroupConfig;
-  compact: boolean;
-  showEnquiryCta: boolean;
   onOpenDownload: (series: BookProduct) => void;
 }) {
-  const whatsappUrl = buildWhatsAppUrl(
-    buildBookEnquiryMessage(`${series.title} Series`, series.medium)
-  );
-
   return (
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 ${group.borderClass}`}
@@ -83,7 +73,7 @@ function SeriesCard({
       <Link
         to={`/publications/${series.slug}`}
         className="block p-2 pb-0 sm:p-2.5 sm:pb-0"
-        aria-label={`View ${series.title} (${series.medium}) details`}
+        aria-label={`View ${series.title} (${series.medium}) description and downloads`}
       >
         <div
           className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 p-2 sm:p-2.5"
@@ -100,51 +90,26 @@ function SeriesCard({
 
       <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3.5">
         <div>
-          <div className="flex items-start justify-between gap-1.5">
-            <Link to={`/publications/${series.slug}`} className="min-w-0 flex-1">
-              <h4 className="truncate font-display text-sm font-bold leading-snug text-[#111827] transition-colors group-hover:text-[#1E3A8A] sm:text-base">
-                {series.title}
-              </h4>
-            </Link>
-          </div>
-          {series.tagline ? (
-            <p className="mt-0.5 line-clamp-1 text-[11px] font-semibold text-[#4B5563]">
-              {series.tagline}
-            </p>
-          ) : (
-            <p className="mt-0.5 text-[11px] font-semibold text-[#4B5563]">{series.classGrade}</p>
-          )}
+          <Link to={`/publications/${series.slug}`} className="block">
+            <h4 className="truncate font-display text-sm font-bold leading-snug text-[#111827] transition-colors group-hover:text-[#1E3A8A] sm:text-base">
+              {series.title}
+            </h4>
+          </Link>
+          <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-snug text-[#4B5563]">
+            {series.shortDescription}
+          </p>
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between gap-1.5">
-          <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${group.pillClass}`}
-          >
-            {series.medium}
-          </span>
-        </div>
-
-        {showEnquiryCta && !compact ? (
-          <div className="mt-3 flex flex-col gap-1.5 border-t border-[#E5E7EB] pt-2.5 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => onOpenDownload(series)}
-              className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-extrabold text-white shadow-2xs transition-colors ${group.arrowClass}`}
+        <div className="mt-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${group.pillClass}`}
             >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Download</span>
-            </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#15803D] px-3 py-1.5 text-[11px] font-extrabold text-white transition-colors hover:bg-[#166534]"
-            >
-              <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Enquire</span>
-            </a>
+              {series.medium}
+            </span>
+            <span className="text-[10px] font-bold text-[#6B7280]">{series.classGrade}</span>
           </div>
-        ) : (
+
           <div className="mt-2.5 border-t border-[#E5E7EB] pt-2.5">
             <button
               type="button"
@@ -155,7 +120,7 @@ function SeriesCard({
               <span>Download</span>
             </button>
           </div>
-        )}
+        </div>
       </div>
     </article>
   );
@@ -164,7 +129,6 @@ function SeriesCard({
 export function MediumSeriesSection({
   mode = 'both',
   compact = false,
-  showEnquiryCta = false,
   collapsible = false,
   defaultOpen = true,
 }: MediumSeriesSectionProps) {
@@ -284,8 +248,6 @@ export function MediumSeriesSection({
                       key={series.slug}
                       series={series}
                       group={group}
-                      compact={compact}
-                      showEnquiryCta={showEnquiryCta}
                       onOpenDownload={setDownloadSeries}
                     />
                   ))}

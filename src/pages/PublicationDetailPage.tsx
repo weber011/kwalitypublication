@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   Download,
   Info,
-  MessageCircle,
-  Phone,
   Sparkles,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
@@ -20,7 +18,6 @@ import {
   type BookProduct,
 } from '../data/catalogue';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { MediumSeriesSection } from '../components/ui/MediumSeriesSection';
 import {
@@ -33,13 +30,7 @@ export function PublicationDetailPage() {
   const book = getBookBySlug(slug);
   const category = getCategoryBySlug(slug);
 
-  const defaultMedium = category?.mediums.join(' & ') || book?.medium || 'English & Hindi Medium';
-  const [selectedMedium, setSelectedMedium] = useState<string>(defaultMedium);
   const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
-
-  useEffect(() => {
-    setSelectedMedium(defaultMedium);
-  }, [slug, defaultMedium]);
 
   const itemTitle = book?.title || category?.title || 'Publication Category';
 
@@ -71,8 +62,6 @@ export function PublicationDetailPage() {
     );
   }
 
-  const enquirySubject = book ? `${book.title} Series` : category!.whatsappSubject;
-  const whatsappUrl = buildWhatsAppUrl(buildBookEnquiryMessage(enquirySubject, selectedMedium));
   const relatedCategories = CATALOGUE_CATEGORIES.filter((c) => c.slug !== slug).slice(0, 3);
   const categorySeriesMode =
     category?.slug === 'english-medium'
@@ -191,43 +180,6 @@ export function PublicationDetailPage() {
                     </div>
                   </div>
                 )}
-
-                <div className="mt-6 rounded-2xl border-2 border-[#DDD6FE] bg-white p-4">
-                  <label
-                    htmlFor="medium-preference"
-                    className="block text-xs font-extrabold uppercase tracking-wider text-[#1E1B4B]"
-                  >
-                    Select Medium for Enquiry
-                  </label>
-                  <select
-                    id="medium-preference"
-                    value={selectedMedium}
-                    onChange={(e) => setSelectedMedium(e.target.value)}
-                    className="mt-2 w-full rounded-xl border-2 border-[#DDD6FE] bg-[#FAF7FF] px-3.5 py-2.5 text-sm font-semibold text-[#1E1B4B]"
-                  >
-                    <option value="English & Hindi Medium">English &amp; Hindi Medium (Both)</option>
-                    <option value="English Medium">English Medium</option>
-                    <option value="Hindi Medium">Hindi Medium</option>
-                  </select>
-
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] px-5 py-3 text-sm font-extrabold text-white shadow-sm"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Enquire on WhatsApp</span>
-                  </a>
-
-                  <a
-                    href={`tel:${BUSINESS_CONFIG.generalPhones[0].e164}`}
-                    className="mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-[#F5F0FF] px-4 py-2.5 text-sm font-extrabold text-[#4C1D95] hover:bg-[#EFE7FF]"
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span>Call {BUSINESS_CONFIG.generalPhones[0].display}</span>
-                  </a>
-                </div>
               </div>
             </div>
 
@@ -278,6 +230,25 @@ export function PublicationDetailPage() {
                     <div className="mt-4">
                       <SeriesDownloadOptions series={book} />
                     </div>
+
+                    {book.subjectsCovered.length > 0 && (
+                      <>
+                        <h3 className="mt-8 font-display text-xl font-bold text-[#1E1B4B]">
+                          What This Series Covers
+                        </h3>
+                        <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          {book.subjectsCovered.map((subject) => (
+                            <li
+                              key={subject}
+                              className="flex items-start gap-2 rounded-xl border border-[#DDD6FE] bg-[#FAF7FF] px-3 py-2 text-xs font-semibold text-[#1E1B4B]"
+                            >
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
+                              <span>{subject}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
 
                     <h3 className="mt-8 flex items-center gap-2 font-display text-xl font-bold text-[#1E1B4B]">
                       <Sparkles className="h-5 w-5 text-[#7C3AED]" />
@@ -377,7 +348,7 @@ export function PublicationDetailPage() {
                       : 'Explore English Medium and Hindi Medium series separated clearly for easy selection.'}
                 </p>
               </div>
-              <MediumSeriesSection mode={categorySeriesMode} showEnquiryCta />
+              <MediumSeriesSection mode={categorySeriesMode} />
             </div>
           )}
 
@@ -410,6 +381,9 @@ export function PublicationDetailPage() {
                         <h3 className="truncate font-display text-sm font-bold text-[#1E1B4B] sm:text-base">
                           {rel.title}
                         </h3>
+                        <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-snug text-[#5B527A]">
+                          {rel.shortDescription}
+                        </p>
                       </Link>
                     </div>
                     <button

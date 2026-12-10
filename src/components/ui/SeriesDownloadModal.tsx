@@ -4,11 +4,9 @@ import {
   ClipboardList,
   Clock,
   Download,
-  MessageCircle,
   X,
 } from 'lucide-react';
 import type { BookProduct, SeriesDocument } from '../../data/catalogue';
-import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 
 interface DocumentRowProps {
   title: string;
@@ -156,9 +154,6 @@ export function SeriesDownloadModal({ series, onClose }: SeriesDownloadModalProp
   if (!series) return null;
 
   const isEnglish = series.medium === 'English Medium';
-  const whatsappUrl = buildWhatsAppUrl(
-    buildBookEnquiryMessage(`${series.title} Series (Catalogue / Order Form)`, series.medium)
-  );
 
   return (
     <div
@@ -186,24 +181,26 @@ export function SeriesDownloadModal({ series, onClose }: SeriesDownloadModalProp
               />
             </div>
             <div>
-              <span
-                className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                  isEnglish
-                    ? 'bg-[#EFF6FF] text-[#1E3A8A] ring-1 ring-[#93C5FD]'
-                    : 'bg-[#FDF2F8] text-[#BE185D] ring-1 ring-[#F9A8D4]'
-                }`}
-              >
-                {series.medium}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
+                    isEnglish
+                      ? 'bg-[#EFF6FF] text-[#1E3A8A] ring-1 ring-[#93C5FD]'
+                      : 'bg-[#FDF2F8] text-[#BE185D] ring-1 ring-[#F9A8D4]'
+                  }`}
+                >
+                  {series.medium}
+                </span>
+                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[10px] font-extrabold text-[#334155]">
+                  {series.classGrade}
+                </span>
+              </div>
               <h3
                 id="series-download-modal-title"
                 className="mt-1 font-display text-xl font-bold text-[#111827]"
               >
-                {series.title} — Downloads
+                {series.title} Series
               </h3>
-              <p className="text-xs font-medium text-[#4B5563]">
-                Choose an option below to download the PDF.
-              </p>
             </div>
           </div>
 
@@ -217,25 +214,31 @@ export function SeriesDownloadModal({ series, onClose }: SeriesDownloadModalProp
           </button>
         </div>
 
+        {/* Catalogue-Backed Series Description & Subjects */}
+        <div className="mt-4 rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 sm:p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
+            About This Series
+          </p>
+          <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#1E293B] sm:text-[13px]">
+            {series.description || series.shortDescription}
+          </p>
+          {series.subjectsCovered.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {series.subjectsCovered.map((subject) => (
+                <span
+                  key={subject}
+                  className="rounded-full border border-[#CBD5E1] bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#334155]"
+                >
+                  {subject}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Two Download Options */}
         <div className="mt-4">
           <SeriesDownloadOptions series={series} />
-        </div>
-
-        {/* Footer Assistance */}
-        <div className="mt-5 flex flex-col items-stretch justify-between gap-2.5 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:items-center">
-          <p className="text-[11px] font-medium text-[#64748B]">
-            Need printed specimen copies or bulk pricing?
-          </p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#15803D] px-4 py-1.5 text-xs font-extrabold text-white transition-colors hover:bg-[#166534]"
-          >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Ask on WhatsApp</span>
-          </a>
         </div>
       </div>
     </div>

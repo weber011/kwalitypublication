@@ -122,7 +122,7 @@ export function PublicationsSection() {
 
           {/* Individual Book Series — Separated into English Medium & Hindi Medium */}
           <div className="mt-10">
-            <MediumSeriesSection mode={seriesMode} showEnquiryCta />
+            <MediumSeriesSection mode={seriesMode} />
           </div>
 
           {/* Children's Bookstore Category Cards with Kids Book Icons & Cover Artwork */}

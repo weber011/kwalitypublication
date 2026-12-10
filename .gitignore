@@ -19,5 +19,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# Duplicate root-level raw video drops (canonical copies live in public/assets/gallery/)
+# Duplicate root-level raw video, image & PDF drops (canonical copies live in public/assets/)
 /*.mp4
+/*.pdf
+/WhatsApp Image 2026-12-09*.jpeg

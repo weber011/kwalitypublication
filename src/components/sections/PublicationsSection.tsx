@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, MessageCircle, Sparkles, Info } from 'lucide-react';
 import {
-  BOOK_PRODUCTS,
   CATALOGUE_CATEGORIES,
   CATALOGUE_FILTERS,
   type CatalogueFilterKey,
 } from '../../data/catalogue';
 import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import { KidsBookStackIcon, KidsOpenBookBadge } from '../ui/KidsAccents';
+import { MediumSeriesSection } from '../ui/MediumSeriesSection';
 import { MobileDropdown } from '../ui/MobileDropdown';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
@@ -61,6 +61,8 @@ export function PublicationsSection() {
   const filteredCategories = CATALOGUE_CATEGORIES.filter((cat) =>
     cat.filterTags.includes(activeFilter)
   );
+  const seriesMode =
+    activeFilter === 'english' ? 'english' : activeFilter === 'hindi' ? 'hindi' : 'both';
 
   return (
     <section
@@ -118,54 +120,10 @@ export function PublicationsSection() {
             </div>
           </Reveal>
 
-          {/* Individual Books Grid (renders automatically if verified book assets are added) */}
-          {BOOK_PRODUCTS.length > 0 && (
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {BOOK_PRODUCTS.map((book) => (
-                <article key={book.slug} className="editorial-card flex flex-col rounded-3xl p-5">
-                  <Link
-                    to={`/publications/${book.slug}`}
-                    className="block overflow-hidden rounded-2xl bg-[#E4F8FF]/50 p-3"
-                  >
-                    <img
-                      src={book.coverImage}
-                      alt={`${book.title} cover`}
-                      className="h-60 w-full object-contain transition-transform duration-300 hover:scale-105"
-                      loading="lazy"
-                    />
-                  </Link>
-                  <div className="mt-4 flex-1">
-                    <span className="inline-block rounded-full bg-[#E4F8FF] px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#006FA6]">
-                      {book.classGrade} • {book.medium}
-                    </span>
-                    <h3 className="mt-2 font-display text-xl font-extrabold text-[#11643B]">
-                      {book.title}
-                    </h3>
-                    {book.description && (
-                      <p className="mt-2 text-sm text-[#4E5E58]">{book.description}</p>
-                    )}
-                  </div>
-                  <div className="mt-5 flex flex-wrap gap-2.5">
-                    <Link
-                      to={`/publications/${book.slug}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[#29C7FF] bg-[#D4F4FF] px-3.5 py-2.5 text-xs font-extrabold text-[#006FA6] hover:bg-[#BBEBFF]"
-                    >
-                      <span>View Book Details</span>
-                    </Link>
-                    <a
-                      href={buildWhatsAppUrl(buildBookEnquiryMessage(book.title, book.medium))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-[#5CE62E] bg-[#DCFFD0] px-3.5 py-2.5 text-xs font-extrabold text-[#15752A] hover:bg-[#C6FFBA]"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      <span>Enquire About Books</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          {/* Individual Book Series — Separated into English Medium & Hindi Medium */}
+          <div className="mt-10">
+            <MediumSeriesSection mode={seriesMode} showEnquiryCta />
+          </div>
 
           {/* Children's Bookstore Category Cards with Kids Book Icons & Cover Artwork */}
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

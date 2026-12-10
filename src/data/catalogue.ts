@@ -25,22 +25,371 @@ export interface CatalogueCategory {
   whatsappSubject: string;
 }
 
-/**
- * Populated only when individual book cover images and verified metadata are supplied.
- * Currently empty per brand authenticity guidelines — do not add fabricated book names, prices, or ISBNs.
- */
+export interface SeriesDocument {
+  url: string;
+  fileName: string;
+  sizeLabel: string;
+}
+
 export interface BookProduct {
   slug: string;
   title: string;
   classGrade: string;
   subject?: string;
-  medium: 'English Medium' | 'Hindi Medium' | 'English & Hindi Medium';
+  medium: 'English Medium' | 'Hindi Medium';
   coverImage: string;
+  coverBg: string;
+  tagline?: string;
+  searchAliases?: string[];
   description?: string;
-  supportingResources: string[];
+  cataloguePdf?: SeriesDocument;
+  orderFormPdf?: SeriesDocument;
+  supportingResources: {
+    name: string;
+    slug: string;
+  }[];
 }
 
-export const BOOK_PRODUCTS: BookProduct[] = [];
+const DEFAULT_SERIES_RESOURCES: { name: string; slug: string }[] = [
+  { name: 'Video Lectures', slug: 'video-lectures' },
+  { name: 'E-Books', slug: 'e-books' },
+  { name: 'Worksheets', slug: 'worksheets' },
+  { name: "Teacher's Manuals / E-Guides", slug: 'teachers-manuals' },
+];
+
+export const ENGLISH_MEDIUM_SERIES: BookProduct[] = [
+  {
+    slug: 'decent',
+    title: 'Decent',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/decent.jpeg',
+    coverBg: '#000000',
+    description:
+      'Decent is part of Kwality Publications’ English Medium school book portfolio, crafted for clear conceptual understanding, engaging practice exercises, and NEP 2020 & NCF 2023 aligned learning.',
+    cataloguePdf: {
+      url: '/assets/downloads/decent-catalogue-2027-28.pdf',
+      fileName: 'Decent Catalogue 2027-28.pdf',
+      sizeLabel: '6.3 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'green-lamp',
+    title: 'Green Lamp',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/green-lamp.jpeg',
+    coverBg: '#000000',
+    searchAliases: ['Greenlamp'],
+    description:
+      'Green Lamp illuminates foundational and school-level English Medium learning with structured lessons, child-friendly presentation, and integrated digital support.',
+    cataloguePdf: {
+      url: '/assets/downloads/greenlamp-catalogue-2026-27.pdf',
+      fileName: 'Greenlamp Catalogue 2026-27.pdf',
+      sizeLabel: '5.9 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/greenlamp-order-form-2027.pdf',
+      fileName: 'Greenlamp Order Form 2027.pdf',
+      sizeLabel: '1.9 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'red-rose',
+    title: 'Red Rose',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/red-rose.jpeg',
+    coverBg: '#000000',
+    description:
+      'Red Rose brings vibrant illustrations, joyful exercises, and step-by-step academic clarity to English Medium classrooms from early years onward.',
+    cataloguePdf: {
+      url: '/assets/downloads/red-rose-catalogue-2027-28.pdf',
+      fileName: 'Red Rose Catalogue 2027-28.pdf',
+      sizeLabel: '4.5 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/red-rose-order-form-2027.pdf',
+      fileName: 'Red Rose Order Form 2027.pdf',
+      sizeLabel: '2.3 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'blue-heavens',
+    title: 'Blue Heavens',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/blue-heavens.jpeg',
+    coverBg: '#000000',
+    description:
+      'Blue Heavens is an English Medium educational series designed to broaden curiosity, strengthen core concepts, and support holistic student growth.',
+    cataloguePdf: {
+      url: '/assets/downloads/blue-heavens-catalogue-2027-28.pdf',
+      fileName: 'Blue Heavens Catalogue 2027-28.pdf',
+      sizeLabel: '41 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/blue-heavens-order-form-2027.pdf',
+      fileName: 'Blue Heavens Order Form 2027.pdf',
+      sizeLabel: '1.2 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'excellent',
+    title: 'Excellent',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/excellent.jpeg',
+    coverBg: '#000000',
+    description:
+      'Excellent empowers English Medium learners and educators with well-graded content, skill-building activities, and digital classroom companions.',
+    cataloguePdf: {
+      url: '/assets/downloads/excellent-catalogue-2027-28.pdf',
+      fileName: 'Excellent Catalogue 2027-28.pdf',
+      sizeLabel: '4.1 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/excellent-order-form-2027.pdf',
+      fileName: 'Excellent Order Form 2027.pdf',
+      sizeLabel: '1.9 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'flora',
+    title: 'Flora',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/flora.jpeg',
+    coverBg: '#F7F7F7',
+    tagline: 'From Little Buds To A Blooming Future',
+    searchAliases: ['Flora Zippy'],
+    description:
+      'Flora — "From Little Buds To A Blooming Future" — nurtures English Medium students with thoughtfully paced lessons, attractive visuals, and engaging activities.',
+    cataloguePdf: {
+      url: '/assets/downloads/flora-catalogue-2027-28.pdf',
+      fileName: 'Flora Catalogue 2027-2028.pdf',
+      sizeLabel: '96.2 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/flora-order-form-2027.pdf',
+      fileName: 'Flora Order Form 2027.pdf',
+      sizeLabel: '2 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'zippy',
+    title: 'Zippy',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/zippy.jpeg',
+    coverBg: '#F7F7F7',
+    tagline: 'Books That Zip Into Young Minds',
+    searchAliases: ['Flora Zippy'],
+    description:
+      'Zippy — "Books That Zip Into Young Minds" — delivers lively, engaging English Medium textbooks crafted to spark interest and joyful learning.',
+    cataloguePdf: {
+      url: '/assets/downloads/zippy-catalogue-2027-28.pdf',
+      fileName: 'Zippy Catalogue 2027-28.pdf',
+      sizeLabel: '109.5 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/zippy-order-form-2027.pdf',
+      fileName: 'Zippy Order Form 2027.pdf',
+      sizeLabel: '2.9 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'skooby',
+    title: 'Skooby',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/skooby.jpeg',
+    coverBg: '#2CB34A',
+    tagline: 'Open a Book, Unlock a Universe',
+    description:
+      'Skooby — "Open a Book, Unlock a Universe" — invites English Medium learners into interactive reading, discovery, and concept mastery.',
+    cataloguePdf: {
+      url: '/assets/downloads/skooby-catalogue-2027-28.pdf',
+      fileName: 'Skooby Catalogue 2027-28 English Medium Series.pdf',
+      sizeLabel: '25.5 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/skooby-order-form-2027.pdf',
+      fileName: 'Skooby Order Form 2027 New.pdf',
+      sizeLabel: '2 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'little-wings',
+    title: 'Little Wings',
+    classGrade: 'Nursery to Class 8',
+    medium: 'English Medium',
+    coverImage: '/assets/series/little-wings.jpeg',
+    coverBg: '#000000',
+    description:
+      'Little Wings supports English Medium learners with confident early foundations, playful visuals, and modern NEP 2020 & NCF 2023 aligned learning resources.',
+    cataloguePdf: {
+      url: '/assets/downloads/little-wings-catalogue-2027-28.pdf',
+      fileName: 'Little Wings Catalogue 2027-28.pdf',
+      sizeLabel: '3.9 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/little-wings-order-form-2027.pdf',
+      fileName: 'Little Wings Order Form 2027.pdf',
+      sizeLabel: '1.7 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+];
+
+export const HINDI_MEDIUM_SERIES: BookProduct[] = [
+  {
+    slug: 'jyoti',
+    title: 'Jyoti',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/jyoti.jpeg',
+    coverBg: '#000000',
+    description:
+      'Jyoti is a trusted Hindi Medium book series from Kwality Publications, crafted in clear, accessible Hindi with engaging visuals and digital support.',
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'mahima',
+    title: 'Mahima',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/mahima.jpeg',
+    coverBg: '#3E4095',
+    description:
+      'Mahima enriches Hindi Medium school education with well-structured chapters, activity-based exercises, and NEP 2020 & NCF 2023 alignment.',
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'aastha',
+    title: 'Aastha',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/aastha.jpeg',
+    coverBg: '#000000',
+    tagline: 'सफलता की ओर',
+    description:
+      'Aastha ("सफलता की ओर") guides Hindi Medium learners toward steady academic progress with lucid explanations and practice-driven exercises.',
+    cataloguePdf: {
+      url: '/assets/downloads/aastha-catalogue-2027-28.pdf',
+      fileName: 'Aastha Catalogue 2027-28.pdf',
+      sizeLabel: '5.4 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/aastha-order-form-2027.pdf',
+      fileName: 'Aastha Order Form 2027.pdf',
+      sizeLabel: '2.3 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'kanika',
+    title: 'Kanika',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/kanika.jpeg',
+    coverBg: '#000000',
+    description:
+      'Kanika offers vibrant Hindi Medium textbooks designed for joyful comprehension, strong language & subject fundamentals, and classroom engagement.',
+    orderFormPdf: {
+      url: '/assets/downloads/kanika-order-form-2027.pdf',
+      fileName: 'Kanika Order Form 2027.pdf',
+      sizeLabel: '2.3 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'tanya',
+    title: 'Tanya',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/tanya.jpeg',
+    coverBg: '#000000',
+    description:
+      'Tanya combines clear Hindi presentation, attractive artwork, and structured exercises to support Hindi Medium schools across India.',
+    orderFormPdf: {
+      url: '/assets/downloads/tanya-order-form-2027.pdf',
+      fileName: 'Tanya Order Form 2027.pdf',
+      sizeLabel: '1.1 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'vani',
+    title: 'Vani',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/vani.jpeg',
+    coverBg: '#000000',
+    description:
+      'Vani nurtures expressive learning and strong subject foundations in Hindi Medium classrooms, backed by digital learning companions.',
+    cataloguePdf: {
+      url: '/assets/downloads/vani-catalogue-2027-28.pdf',
+      fileName: 'Vani Catalogue 2027-2028.pdf',
+      sizeLabel: '138.6 MB',
+    },
+    orderFormPdf: {
+      url: '/assets/downloads/vani-order-form-2027.pdf',
+      fileName: 'Vani Order Form 2027.pdf',
+      sizeLabel: '1.2 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'neera',
+    title: 'Neera',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/neera.svg',
+    coverBg: '#0F766E',
+    description:
+      'Neera is part of Kwality Publications’ Hindi Medium portfolio, offering clear, learner-friendly textbooks with supporting digital resources.',
+    orderFormPdf: {
+      url: '/assets/downloads/neera-order-form-2027.pdf',
+      fileName: 'Neera Order Form 2027.pdf',
+      sizeLabel: '1.1 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+  {
+    slug: 'surbhi',
+    title: 'Surbhi',
+    classGrade: 'Nursery to Class 8',
+    medium: 'Hindi Medium',
+    coverImage: '/assets/series/surbhi.jpeg',
+    coverBg: '#000000',
+    description:
+      'Surbhi brings engaging Hindi Medium educational content, colorful presentation, and holistic learning exercises from Nursery to Class 8.',
+    orderFormPdf: {
+      url: '/assets/downloads/surbhi-order-form-2027.pdf',
+      fileName: 'Surbhi Order Form 2027.pdf',
+      sizeLabel: '1.7 MB',
+    },
+    supportingResources: DEFAULT_SERIES_RESOURCES,
+  },
+];
+
+export const BOOK_PRODUCTS: BookProduct[] = [
+  ...ENGLISH_MEDIUM_SERIES,
+  ...HINDI_MEDIUM_SERIES,
+];
+
+export function getBookBySlug(slug: string): BookProduct | undefined {
+  return BOOK_PRODUCTS.find((b) => b.slug === slug);
+}
 
 export const CATALOGUE_FILTERS: { key: CatalogueFilterKey; label: string }[] = [
   { key: 'all', label: 'All Categories' },

@@ -11,6 +11,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { KidsBookStackIcon, KidsOpenBookBadge } from '../components/ui/KidsAccents';
+import { MediumSeriesSection } from '../components/ui/MediumSeriesSection';
 
 export function PublicationsPage() {
   const [filter, setFilter] = useState<CatalogueFilterKey>('all');
@@ -23,6 +24,7 @@ export function PublicationsPage() {
   });
 
   const visibleCategories = CATALOGUE_CATEGORIES.filter((cat) => cat.filterTags.includes(filter));
+  const seriesMode = filter === 'english' ? 'english' : filter === 'hindi' ? 'hindi' : 'both';
 
   return (
     <main className="pt-20">
@@ -157,6 +159,23 @@ export function PublicationsPage() {
                 </article>
               );
             })}
+          </div>
+
+          {/* All Book Series — Separated by English Medium & Hindi Medium */}
+          <div className="mt-12 border-t-2 border-dashed border-[#DDD6FE] pt-10 sm:mt-14 sm:pt-12">
+            <div className="mb-6">
+              <span className="inline-block rounded-full border border-[#DDD6FE] bg-[#F5F0FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#5B21B6]">
+                Medium-Wise Book Series
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#1E1B4B] sm:text-3xl">
+                All Book Series by Medium
+              </h2>
+              <p className="mt-1 text-sm font-medium text-[#5B527A]">
+                Explore our complete range of English Medium and Hindi Medium series, organized
+                separately for effortless browsing.
+              </p>
+            </div>
+            <MediumSeriesSection mode={seriesMode} showEnquiryCta collapsible defaultOpen />
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-[#DDD6FE] pt-8">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Neera Hindi Medium Book Series Cover">
+  <defs>
+    <linearGradient id="neeraBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="neeraWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A7F3D0" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#neeraBg)" />
+  <circle cx="200" cy="145" r="118" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="6" />
+  <path d="M98 188 Q150 165 200 185 T302 182" fill="none" stroke="url(#neeraWave)" stroke-width="7" stroke-linecap="round" />
+  <path d="M122 204 Q165 188 200 202 T278 200" fill="none" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+  <text x="200" y="138" text-anchor="middle" font-family="Noto Sans Devanagari, Arial, sans-serif" font-size="68" font-weight="800" fill="#0F766E">नीरा</text>
+  <text x="200" y="170" text-anchor="middle" font-family="Fredoka, Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#BE185D">NEERA</text>
+  <text x="200" y="232" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#065F46">HINDI MEDIUM SERIES</text>
+</svg>

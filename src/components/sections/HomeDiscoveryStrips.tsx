@@ -1,9 +1,19 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
+import {
+  CATALOGUE_CATEGORIES,
+  ENGLISH_MEDIUM_SERIES,
+  HINDI_MEDIUM_SERIES,
+} from '../../data/catalogue';
+import { MediumSeriesSection } from '../ui/MediumSeriesSection';
+
+type FeaturedMediumTab = 'both' | 'english' | 'hindi';
 
 /* Section 2: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
 export function HomeDiscoveryStrips() {
+  const [mediumTab, setMediumTab] = useState<FeaturedMediumTab>('both');
+
   return (
     <section
       id="publications"
@@ -26,7 +36,8 @@ export function HomeDiscoveryStrips() {
               </h2>
             </div>
             <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#374151]">
-              Most loved school books and recommended series for young learners.
+              Most loved English &amp; Hindi Medium school book series and stage-wise ranges for
+              young learners.
             </p>
             <Link
               to="/publications"
@@ -97,6 +108,70 @@ export function HomeDiscoveryStrips() {
               );
             })}
           </div>
+        </div>
+
+        {/* Separated English Medium & Hindi Medium Book Series */}
+        <div className="mt-8 border-t border-[#E5E7EB] pt-7 sm:mt-10 sm:pt-8">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="font-display text-lg font-bold text-[#111827] sm:text-xl">
+                Our Book Series — <span className="text-[#1E3A8A]">English Medium</span> &amp;{' '}
+                <span className="text-[#BE185D]">Hindi Medium</span>
+              </h3>
+              <p className="mt-0.5 text-xs font-semibold text-[#4B5563]">
+                Browse every series separated clearly by medium. Click Download to get the
+                catalogue or order form PDF.
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter Featured Series by medium"
+              className="flex flex-wrap items-center gap-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mediumTab === 'both'}
+                onClick={() => setMediumTab('both')}
+                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                  mediumTab === 'both'
+                    ? 'bg-[#111827] text-white shadow-xs'
+                    : 'border border-[#CBD5E1] bg-white text-[#374151] hover:border-[#111827]'
+                }`}
+              >
+                All Series ({ENGLISH_MEDIUM_SERIES.length + HINDI_MEDIUM_SERIES.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mediumTab === 'english'}
+                onClick={() => setMediumTab('english')}
+                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                  mediumTab === 'english'
+                    ? 'bg-[#1E3A8A] text-white shadow-xs'
+                    : 'border border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A] hover:bg-[#DBEAFE]'
+                }`}
+              >
+                English Medium ({ENGLISH_MEDIUM_SERIES.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mediumTab === 'hindi'}
+                onClick={() => setMediumTab('hindi')}
+                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
+                  mediumTab === 'hindi'
+                    ? 'bg-[#BE185D] text-white shadow-xs'
+                    : 'border border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D] hover:bg-[#FCE7F3]'
+                }`}
+              >
+                Hindi Medium ({HINDI_MEDIUM_SERIES.length})
+              </button>
+            </div>
+          </div>
+
+          <MediumSeriesSection mode={mediumTab} compact collapsible defaultOpen={false} />
         </div>
       </div>
     </section>

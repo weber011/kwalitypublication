@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowRight, Handshake, Search, BookOpen, Laptop } from 'lucide-react';
-import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
+import { BOOK_PRODUCTS, CATALOGUE_CATEGORIES } from '../../data/catalogue';
 import { DIGITAL_SOLUTIONS } from '../../data/digitalLearning';
 import { scrollToSectionAndOpen } from '../../utils/sectionNavigation';
 import { BrandLogo } from '../ui/BrandLogo';
@@ -53,6 +53,20 @@ export function Header() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
 
+    const seriesHits = BOOK_PRODUCTS.filter(
+      (book) =>
+        book.title.toLowerCase().includes(q) ||
+        book.medium.toLowerCase().includes(q) ||
+        (book.tagline && book.tagline.toLowerCase().includes(q)) ||
+        (book.searchAliases && book.searchAliases.some((a) => a.toLowerCase().includes(q)))
+    ).map((book) => ({
+      id: `series-${book.slug}`,
+      title: book.title,
+      subtitle: `${book.medium} Series`,
+      path: `/publications/${book.slug}`,
+      kind: 'book' as const,
+    }));
+
     const categoryHits = CATALOGUE_CATEGORIES.filter(
       (cat) =>
         cat.title.toLowerCase().includes(q) ||
@@ -80,7 +94,7 @@ export function Header() {
       kind: 'digital' as const,
     }));
 
-    return [...categoryHits, ...digitalHits].slice(0, 6);
+    return [...seriesHits, ...categoryHits, ...digitalHits].slice(0, 8);
   }, [searchQuery]);
 
   const handleSearchSelect = (path: string) => {

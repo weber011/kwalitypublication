@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Download,
   Info,
   MessageCircle,
   Phone,
@@ -11,22 +12,34 @@ import {
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import {
-  BOOK_PRODUCTS,
   CATALOGUE_CATEGORIES,
+  ENGLISH_MEDIUM_SERIES,
+  HINDI_MEDIUM_SERIES,
+  getBookBySlug,
   getCategoryBySlug,
+  type BookProduct,
 } from '../data/catalogue';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
+import { MediumSeriesSection } from '../components/ui/MediumSeriesSection';
+import {
+  SeriesDownloadModal,
+  SeriesDownloadOptions,
+} from '../components/ui/SeriesDownloadModal';
 
 export function PublicationDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
-  const book = BOOK_PRODUCTS.find((b) => b.slug === slug);
+  const book = getBookBySlug(slug);
   const category = getCategoryBySlug(slug);
 
-  const [selectedMedium, setSelectedMedium] = useState<string>(
-    category?.mediums.join(' & ') || book?.medium || 'English & Hindi Medium'
-  );
+  const defaultMedium = category?.mediums.join(' & ') || book?.medium || 'English & Hindi Medium';
+  const [selectedMedium, setSelectedMedium] = useState<string>(defaultMedium);
+  const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
+
+  useEffect(() => {
+    setSelectedMedium(defaultMedium);
+  }, [slug, defaultMedium]);
 
   const itemTitle = book?.title || category?.title || 'Publication Category';
 
@@ -58,9 +71,20 @@ export function PublicationDetailPage() {
     );
   }
 
-  const enquirySubject = book ? book.title : category!.whatsappSubject;
+  const enquirySubject = book ? `${book.title} Series` : category!.whatsappSubject;
   const whatsappUrl = buildWhatsAppUrl(buildBookEnquiryMessage(enquirySubject, selectedMedium));
   const relatedCategories = CATALOGUE_CATEGORIES.filter((c) => c.slug !== slug).slice(0, 3);
+  const categorySeriesMode =
+    category?.slug === 'english-medium'
+      ? 'english'
+      : category?.slug === 'hindi-medium'
+        ? 'hindi'
+        : 'both';
+  const sameMediumSeries = book
+    ? (book.medium === 'English Medium' ? ENGLISH_MEDIUM_SERIES : HINDI_MEDIUM_SERIES).filter(
+        (s) => s.slug !== book.slug
+      )
+    : [];
 
   return (
     <main className="pt-20">
@@ -79,7 +103,7 @@ export function PublicationDetailPage() {
               {itemTitle}
             </h1>
             <p className="mt-3 text-base font-bold text-[#7C3AED] sm:text-lg">
-              {book ? book.description : category!.stageLabel}
+              {book ? `${book.medium} Book Series${book.tagline ? ` — ${book.tagline}` : ''}` : category!.stageLabel}
             </p>
           </div>
         </div>
@@ -93,11 +117,43 @@ export function PublicationDetailPage() {
             <div className="lg:col-span-5">
               <div className="rounded-3xl border-2 border-[#DDD6FE] bg-[#FAF7FF] p-6 shadow-sm sm:p-8">
                 {book ? (
-                  <img
-                    src={book.coverImage}
-                    alt={`${book.title} cover`}
-                    className="mx-auto max-h-96 w-full rounded-2xl bg-white object-contain p-4 shadow-xs"
-                  />
+                  <div className="overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md">
+                    <div
+                      className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden p-4 sm:p-6"
+                      style={{ backgroundColor: book.coverBg }}
+                    >
+                      <img
+                        src={book.coverImage}
+                        alt={`${book.title} (${book.medium}) cover`}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7C3AED]">
+                        Kwality Publications Series
+                      </p>
+                      <h2 className="mt-1 font-display text-2xl font-bold text-[#1E1B4B]">
+                        {book.title}
+                      </h2>
+                      {book.tagline && (
+                        <p className="mt-1 text-sm font-semibold text-[#5B527A]">{book.tagline}</p>
+                      )}
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <span
+                          className={`rounded-full border px-3 py-1 text-xs font-extrabold ${
+                            book.medium === 'English Medium'
+                              ? 'border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A]'
+                              : 'border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D]'
+                          }`}
+                        >
+                          {book.medium}
+                        </span>
+                        <span className="rounded-full border border-[#DDD6FE] bg-[#F5F0FF] px-3 py-1 text-xs font-extrabold text-[#5B21B6]">
+                          {book.classGrade}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
                   <div className="overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md">
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -210,6 +266,42 @@ export function PublicationDetailPage() {
                   </div>
                 </dl>
 
+                {book && (
+                  <>
+                    <h3 className="mt-8 flex items-center gap-2 font-display text-xl font-bold text-[#1E1B4B]">
+                      <Download className="h-5 w-5 text-[#7C3AED]" />
+                      <span>Download Catalogue &amp; Order Form</span>
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-[#5B527A]">
+                      Download the official {book.title} series PDF documents below:
+                    </p>
+                    <div className="mt-4">
+                      <SeriesDownloadOptions series={book} />
+                    </div>
+
+                    <h3 className="mt-8 flex items-center gap-2 font-display text-xl font-bold text-[#1E1B4B]">
+                      <Sparkles className="h-5 w-5 text-[#7C3AED]" />
+                      <span>Available Supporting Digital &amp; Educator Resources</span>
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-[#5B527A]">
+                      Click any supporting solution below to explore how it enriches classroom
+                      teaching and student learning:
+                    </p>
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {book.supportingResources.map((res) => (
+                        <Link
+                          key={res.slug}
+                          to={`/digital-learning/${res.slug}`}
+                          className="flex items-center justify-between rounded-2xl border-2 border-[#DDD6FE] bg-[#FAF7FF] px-4 py-3 text-sm font-extrabold text-[#4C1D95] transition-colors hover:border-[#7C3AED] hover:bg-[#EFE7FF]"
+                        >
+                          <span>{res.name}</span>
+                          <ArrowRight className="h-4 w-4 text-[#7C3AED]" />
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+
                 {category && (
                   <>
                     <h3 className="mt-8 font-display text-xl font-bold text-[#1E1B4B]">
@@ -258,6 +350,85 @@ export function PublicationDetailPage() {
               </div>
             </div>
           </div>
+
+          {/* Separated Medium Series Showcase inside Category Pages */}
+          {category && (
+            <div className="mt-14 border-t border-[#DDD6FE] pt-10">
+              <div className="mb-6">
+                <span className="inline-block rounded-full border border-[#DDD6FE] bg-[#F5F0FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#5B21B6]">
+                  {category.slug === 'english-medium'
+                    ? 'English Medium Books'
+                    : category.slug === 'hindi-medium'
+                      ? 'Hindi Medium Books'
+                      : 'Separated by Medium'}
+                </span>
+                <h2 className="mt-2 font-display text-2xl font-bold text-[#1E1B4B] sm:text-3xl">
+                  {category.slug === 'english-medium'
+                    ? 'English Medium Book Series'
+                    : category.slug === 'hindi-medium'
+                      ? 'Hindi Medium Book Series'
+                      : `Book Series in ${category.title}`}
+                </h2>
+                <p className="mt-1 text-sm font-medium text-[#5B527A]">
+                  {category.slug === 'english-medium'
+                    ? 'Browse all 9 English Medium series included in our English Medium Range.'
+                    : category.slug === 'hindi-medium'
+                      ? 'Browse all 8 Hindi Medium series included in our Hindi Medium Range.'
+                      : 'Explore English Medium and Hindi Medium series separated clearly for easy selection.'}
+                </p>
+              </div>
+              <MediumSeriesSection mode={categorySeriesMode} showEnquiryCta />
+            </div>
+          )}
+
+          {/* Other Series in Same Medium (when viewing an individual series) */}
+          {book && sameMediumSeries.length > 0 && (
+            <div className="mt-14 border-t border-[#DDD6FE] pt-10">
+              <h2 className="font-display text-2xl font-bold text-[#1E1B4B]">
+                More {book.medium} Series
+              </h2>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                {sameMediumSeries.map((rel) => (
+                  <article
+                    key={rel.slug}
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#DDD6FE] bg-white p-2.5 transition-all hover:-translate-y-1 hover:border-[#7C3AED]"
+                  >
+                    <div>
+                      <Link
+                        to={`/publications/${rel.slug}`}
+                        className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 p-2"
+                        style={{ backgroundColor: rel.coverBg }}
+                      >
+                        <img
+                          src={rel.coverImage}
+                          alt={`${rel.title} cover`}
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </Link>
+                      <Link to={`/publications/${rel.slug}`} className="mt-2.5 block px-1">
+                        <h3 className="truncate font-display text-sm font-bold text-[#1E1B4B] sm:text-base">
+                          {rel.title}
+                        </h3>
+                      </Link>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setDownloadSeries(rel)}
+                      className="mt-2.5 inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-full bg-[#7C3AED] px-3 py-1.5 text-[11px] font-extrabold text-white transition-colors hover:bg-[#5B21B6]"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Download</span>
+                    </button>
+                  </article>
+                ))}
+              </div>
+              <SeriesDownloadModal
+                series={downloadSeries}
+                onClose={() => setDownloadSeries(null)}
+              />
+            </div>
+          )}
 
           {/* Related Categories */}
           <div className="mt-14 border-t border-[#DDD6FE] pt-10">

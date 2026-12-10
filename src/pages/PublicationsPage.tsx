@@ -8,6 +8,7 @@ import {
   type CatalogueFilterKey,
 } from '../data/catalogue';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { buildBreadcrumbSchema } from '../utils/seoSchema';
 import { buildBookEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { KidsBookStackIcon, KidsOpenBookBadge } from '../components/ui/KidsAccents';
@@ -19,8 +20,22 @@ export function PublicationsPage() {
   useDocumentMeta({
     title: `Publications Catalogue | ${BUSINESS_CONFIG.companyName}`,
     description:
-      'Explore Kwality Publications school book categories from Nursery to Class 8 in English and Hindi Medium, backed by NEP 2020 & NCF 2023 aligned digital learning.',
+      'Explore Kwality Publications school book categories and all 17 English Medium & Hindi Medium series from Nursery to Class 8 (plus Classes 9–10 Surbhi), with downloadable PDF catalogues and 2027 order forms.',
     canonicalPath: '/publications',
+    jsonLd: [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Publications', path: '/publications' },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Kwality Publications School Book Catalogue',
+        url: `${BUSINESS_CONFIG.siteUrl}/publications`,
+        description:
+          'NEP 2020 and NCF 2023 aligned English Medium and Hindi Medium school textbook series.',
+      },
+    ],
   });
 
   const visibleCategories = CATALOGUE_CATEGORIES.filter((cat) => cat.filterTags.includes(filter));

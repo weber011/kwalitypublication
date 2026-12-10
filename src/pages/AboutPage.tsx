@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { buildBreadcrumbSchema } from '../utils/seoSchema';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { KidsBookStackIcon, KidsOpenBookBadge } from '../components/ui/KidsAccents';
@@ -50,6 +51,10 @@ export function AboutPage() {
     description:
       'Learn about Kwality Publications, established in 2009 in Meerut, publishing Nursery to Class 8 English and Hindi medium books aligned with NEP 2020 and NCF 2023.',
     canonicalPath: '/about',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about' },
+    ]),
   });
 
   return (

@@ -16,6 +16,7 @@ import {
 import { BUSINESS_CONFIG } from '../config/business';
 import { CATALOGUE_CATEGORIES } from '../data/catalogue';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { buildBreadcrumbSchema } from '../utils/seoSchema';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { DealerEnquiryForm } from '../components/sections/DealerEnquiryForm';
@@ -74,6 +75,10 @@ export function DealershipPage() {
     description:
       'Partner with Kwality Publications as a distributor, wholesaler, retailer, or school partner. Explore Nursery to Class 8 English & Hindi medium books and submit your dealership enquiry.',
     canonicalPath: '/dealership',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Become a Dealer', path: '/dealership' },
+    ]),
   });
 
   const dealerWhatsApp = buildWhatsAppUrl(

@@ -27,7 +27,7 @@ type AdminTab = 'series' | 'gallery' | 'contact' | 'leads';
 export function AdminPage() {
   const [authenticated, setAuthenticated] = useState(() => isAdminAuthenticated());
   const [activeTab, setActiveTab] = useState<AdminTab>('series');
-  const { seriesList, galleryItems, leads } = useSiteData();
+  const { seriesList, galleryItems, leads, syncMode, refreshLeads } = useSiteData();
 
   // Prevent search engine indexing of the admin panel
   useEffect(() => {
@@ -70,6 +70,12 @@ export function AdminPage() {
       window.clearInterval(checkInterval);
     };
   }, [authenticated]);
+
+  useEffect(() => {
+    if (authenticated) {
+      void refreshLeads();
+    }
+  }, [authenticated, refreshLeads]);
 
   if (!authenticated) {
     return <AdminLoginGate onAuthenticated={() => setAuthenticated(true)} />;
@@ -129,9 +135,28 @@ export function AdminPage() {
               <h1 className="font-display text-lg font-bold leading-tight text-[#111827] sm:text-xl">
                 Kwality Publications — Admin Panel
               </h1>
-              <p className="text-[11px] font-semibold text-[#64748B]">
-                Scoped Editor: Series, Gallery, Bottom Contact &amp; Popup Leads
-              </p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                <p className="text-[11px] font-semibold text-[#64748B]">
+                  Scoped Editor: Series, Gallery, Bottom Contact &amp; Popup Leads
+                </p>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    syncMode === 'cloud' || syncMode === 'local-file'
+                      ? 'bg-[#DCFCE7] text-[#15803D]'
+                      : syncMode === 'unconfigured'
+                        ? 'bg-[#FEF3C7] text-[#B45309]'
+                        : 'bg-[#F1F5F9] text-[#475569]'
+                  }`}
+                >
+                  {syncMode === 'cloud'
+                    ? 'Cloud Sync Active'
+                    : syncMode === 'local-file'
+                      ? 'Local Network Sync'
+                      : syncMode === 'unconfigured'
+                        ? 'Browser-Only (Add Upstash Redis on Vercel for Cross-Device Sync)'
+                        : 'Checking Sync...'}
+                </span>
+              </div>
             </div>
           </div>
 

@@ -5,30 +5,73 @@ interface MetaOptions {
   title: string;
   description: string;
   canonicalPath?: string;
+  keywords?: string;
+  imagePath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-export function useDocumentMeta({ title, description, canonicalPath = '/' }: MetaOptions) {
+function setMetaAttr(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
+
+export function useDocumentMeta({
+  title,
+  description,
+  canonicalPath = '/',
+  keywords,
+  imagePath = '/assets/hero-desktop-kids.png',
+  jsonLd,
+}: MetaOptions) {
+  const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
+
   useEffect(() => {
     document.title = title;
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', description);
+    const fullUrl = `${BUSINESS_CONFIG.siteUrl}${canonicalPath === '/' ? '/' : canonicalPath}`;
+    const fullImage = imagePath.startsWith('http')
+      ? imagePath
+      : `${BUSINESS_CONFIG.siteUrl}${imagePath.startsWith('/') ? imagePath : `/${imagePath}`}`;
+
+    setMetaAttr('meta[name="description"]', description);
+    if (keywords) {
+      setMetaAttr('meta[name="keywords"]', keywords);
     }
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', title);
-    }
+    setMetaAttr('meta[property="og:title"]', title);
+    setMetaAttr('meta[property="og:description"]', description);
+    setMetaAttr('meta[property="og:url"]', fullUrl);
+    setMetaAttr('meta[property="og:image"]', fullImage);
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute('content', description);
-    }
+    setMetaAttr('meta[name="twitter:title"]', title);
+    setMetaAttr('meta[name="twitter:description"]', description);
+    setMetaAttr('meta[name="twitter:url"]', fullUrl);
+    setMetaAttr('meta[name="twitter:image"]', fullImage);
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute('href', `${BUSINESS_CONFIG.siteUrl}${canonicalPath}`);
+      canonical.setAttribute('href', fullUrl);
     }
-  }, [title, description, canonicalPath]);
+
+    const scriptId = 'kp-page-jsonld';
+    const existingScript = document.getElementById(scriptId);
+    if (jsonLdString) {
+      const scriptEl = existingScript ?? document.createElement('script');
+      scriptEl.id = scriptId;
+      scriptEl.setAttribute('type', 'application/ld+json');
+      scriptEl.textContent = jsonLdString;
+      if (!existingScript) {
+        document.head.appendChild(scriptEl);
+      }
+    } else if (existingScript) {
+      existingScript.remove();
+    }
+
+    return () => {
+      const stale = document.getElementById(scriptId);
+      if (stale) stale.remove();
+    };
+  }, [title, description, canonicalPath, keywords, imagePath, jsonLdString]);
 }

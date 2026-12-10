@@ -1,4 +1,40 @@
+# Kwality Publications — Search & AI Crawler Directives
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Explicit welcome for Search & Generative/Answer Engine Crawlers (GEO & AEO)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
 
 Sitemap: https://kwalitypublications.com/sitemap.xml

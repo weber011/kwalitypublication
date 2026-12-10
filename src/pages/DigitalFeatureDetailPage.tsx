@@ -15,6 +15,7 @@ import { BUSINESS_CONFIG } from '../config/business';
 import { DIGITAL_SOLUTIONS, getDigitalSolutionBySlug } from '../data/digitalLearning';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { buildDigitalFeatureEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { buildBreadcrumbSchema } from '../utils/seoSchema';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { DigitalSolutionVisual } from '../components/ui/DigitalVisuals';
 
@@ -30,6 +31,28 @@ export function DigitalFeatureDetailPage() {
       solution?.introduction ||
       'Explore Kwality Publications digital learning solutions including AI Genie, Video Lectures, E-Books, and Test Paper Generator.',
     canonicalPath: `/digital-learning/${slug}`,
+    imagePath:
+      solution?.slug === 'ai-genie'
+        ? '/assets/ai-genie-learning-partner.jpeg'
+        : '/assets/hero-desktop-kids.png',
+    jsonLd: solution
+      ? [
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Digital Learning', path: '/digital-learning' },
+            { name: solution.name, path: `/digital-learning/${slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'LearningResource',
+            name: solution.name,
+            description: solution.whatItIs,
+            educationalUse: 'Classroom Instruction and Self-Paced Study',
+            provider: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+            url: `${BUSINESS_CONFIG.siteUrl}/digital-learning/${slug}`,
+          },
+        ]
+      : undefined,
   });
 
   if (!solution) {

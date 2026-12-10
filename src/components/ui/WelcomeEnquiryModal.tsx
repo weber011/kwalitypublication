@@ -2,8 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
-  ExternalLink,
-  MessageCircle,
   Phone,
   School,
   Send,
@@ -15,11 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
-import {
-  buildQuickPopupEnquiryMessage,
-  buildWhatsAppUrl,
-  type QuickPopupEnquiryPayload,
-} from '../../utils/whatsapp';
+import { type QuickPopupEnquiryPayload } from '../../utils/whatsapp';
 import { CuteKidsGenieIcon } from './KidsAccents';
 
 let dismissedDuringPageVisit = false;
@@ -47,14 +41,14 @@ function isValidIndianPhone(raw: string): boolean {
 }
 
 export function WelcomeEnquiryModal() {
-  const { addLead, contactConfig } = useSiteData();
+  const { addLead } = useSiteData();
   const [isOpen, setIsOpen] = useState(false);
   const [role, setRole] = useState<QuickPopupEnquiryPayload['role'] | ''>('');
   const [organizationName, setOrganizationName] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (dismissedDuringPageVisit) return;
@@ -116,17 +110,8 @@ export function WelcomeEnquiryModal() {
       phone: normalizedPhone,
     });
 
-    const msg = buildQuickPopupEnquiryMessage({
-      role: role as QuickPopupEnquiryPayload['role'],
-      organizationName,
-      name,
-      phone: normalizedPhone,
-    });
-
-    const whatsappUrl = buildWhatsAppUrl(msg, contactConfig.whatsappDigits);
-    setPreparedUrl(whatsappUrl);
+    setSubmitted(true);
     dismissedDuringPageVisit = true;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const clearError = (field: string) => {
@@ -186,31 +171,21 @@ export function WelcomeEnquiryModal() {
 
         {/* Form Body or Confirmation */}
         <div className="px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
-          {preparedUrl ? (
-            <div className="rounded-2xl border-2 border-[#B91C1C] bg-white p-5 text-center">
-              <CheckCircle2 className="mx-auto h-9 w-9 text-[#B91C1C]" />
+          {submitted ? (
+            <div className="rounded-2xl border-2 border-[#15803D] bg-[#F0FDF4] p-5 text-center">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-[#15803D]" />
               <h3 className="mt-2.5 font-display text-lg font-bold text-[#111827]">
-                Enquiry Ready on WhatsApp!
+                Thank You! Enquiry Submitted
               </h3>
-              <p className="mt-1 text-xs font-medium leading-relaxed text-[#374151]">
-                Please tap <strong>Send</strong> in the WhatsApp chat to deliver your details to our
-                team.
+              <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#374151]">
+                Your enquiry has been saved for the Kwality Publications team. Our representative
+                will connect with you shortly.
               </p>
-              <div className="mt-4 flex flex-col gap-2.5">
-                <a
-                  href={preparedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#B91C1C] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#991B1B]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Open WhatsApp Chat</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+              <div className="mt-4">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-full border-2 border-[#B91C1C] bg-white px-4 py-2 text-xs font-extrabold text-[#B91C1C] hover:bg-[#FEF2F2]"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#166534]"
                 >
                   Continue to Website
                 </button>

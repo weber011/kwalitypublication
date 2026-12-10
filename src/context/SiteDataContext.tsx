@@ -10,6 +10,7 @@ import {
 import { BUSINESS_CONFIG, type PhoneContact } from '../config/business';
 import { BOOK_PRODUCTS, type BookProduct } from '../data/catalogue';
 import { GALLERY_VIDEOS, type GalleryVideoItem } from '../data/gallery';
+import { getAdminAuthToken } from '../utils/adminAuth';
 import { deleteMediaBlob } from '../utils/mediaDb';
 
 export interface EditableContactConfig {
@@ -31,6 +32,7 @@ export interface EditableContactConfig {
 }
 
 export type LeadStatus = 'New' | 'Contacted' | 'Converted';
+export type SyncMode = 'checking' | 'cloud' | 'local-file' | 'unconfigured';
 
 export interface LeadEnquiry {
   id: string;
@@ -96,7 +98,26 @@ function renumberGallery(items: GalleryVideoItem[]): GalleryVideoItem[] {
   }));
 }
 
+function pushSiteDataToServer(section: 'series' | 'gallery' | 'contact', value: unknown) {
+  const token = getAdminAuthToken();
+  if (!token) return;
+  void fetch('/api/site-data', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ section, value }),
+  }).catch(() => {
+    // ignore network failure; localStorage still persists locally
+  });
+}
+
 interface SiteDataContextValue {
+  syncMode: SyncMode;
+  leadsLoading: boolean;
+  refreshLeads: () => Promise<void>;
+
   seriesList: BookProduct[];
   englishSeries: BookProduct[];
   hindiSeries: BookProduct[];
@@ -124,6 +145,9 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue | null>(null);
 
 export function SiteDataProvider({ children }: { children: ReactNode }) {
+  const [syncMode, setSyncMode] = useState<SyncMode>('checking');
+  const [leadsLoading, setLeadsLoading] = useState(false);
+
   const [seriesList, setSeriesList] = useState<BookProduct[]>(() =>
     readJsonStorage<BookProduct[]>(STORAGE_KEYS.series, BOOK_PRODUCTS)
   );
@@ -147,7 +171,80 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Sync changes across open tabs (Admin tab <-> Main site tab)
+  // Load shared site data from /api/site-data across devices
+  useEffect(() => {
+    let active = true;
+    fetch('/api/site-data')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          payload: {
+            configured?: boolean;
+            mode?: SyncMode;
+            data?: {
+              series?: BookProduct[] | null;
+              gallery?: GalleryVideoItem[] | null;
+              contact?: EditableContactConfig | null;
+            };
+          } | null
+        ) => {
+          if (!active || !payload) return;
+          if (payload.mode) setSyncMode(payload.mode);
+          else setSyncMode(payload.configured ? 'cloud' : 'unconfigured');
+
+          if (!payload.configured || !payload.data) return;
+
+          if (Array.isArray(payload.data.series) && payload.data.series.length > 0) {
+            setSeriesList(payload.data.series);
+            writeJsonStorage(STORAGE_KEYS.series, payload.data.series);
+          }
+          if (Array.isArray(payload.data.gallery)) {
+            const cleanGallery = renumberGallery(payload.data.gallery);
+            setGalleryItems(cleanGallery);
+            writeJsonStorage(STORAGE_KEYS.gallery, cleanGallery);
+          }
+          if (payload.data.contact) {
+            setContactConfig(payload.data.contact);
+            writeJsonStorage(STORAGE_KEYS.contact, payload.data.contact);
+          }
+        }
+      )
+      .catch(() => {
+        if (active) setSyncMode('unconfigured');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const refreshLeads = useCallback(async () => {
+    const token = getAdminAuthToken();
+    if (!token) return;
+    setLeadsLoading(true);
+    try {
+      const resp = await fetch('/api/leads', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!resp.ok) return;
+      const payload = (await resp.json()) as {
+        configured?: boolean;
+        mode?: SyncMode;
+        leads?: LeadEnquiry[];
+      };
+      if (payload.mode) setSyncMode(payload.mode);
+      if (payload.configured && Array.isArray(payload.leads)) {
+        setLeads(payload.leads);
+        writeJsonStorage(STORAGE_KEYS.leads, payload.leads);
+      }
+    } catch {
+      // ignore offline error
+    } finally {
+      setLeadsLoading(false);
+    }
+  }, []);
+
+  // Sync changes across open tabs in the same browser
   useEffect(() => {
     const syncKey = (key: string | null) => {
       if (!key || key === STORAGE_KEYS.series) {
@@ -196,6 +293,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
           ? prev.map((s) => (s.slug === series.slug ? series : s))
           : [...prev, series];
         writeJsonStorage(STORAGE_KEYS.series, next);
+        pushSiteDataToServer('series', next);
         broadcastChange('series');
         return next;
       });
@@ -214,6 +312,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         }
         const next = prev.filter((s) => s.slug !== slug);
         writeJsonStorage(STORAGE_KEYS.series, next);
+        pushSiteDataToServer('series', next);
         broadcastChange('series');
         return next;
       });
@@ -224,6 +323,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const resetSeriesToDefault = useCallback(() => {
     localStorage.removeItem(STORAGE_KEYS.series);
     setSeriesList(BOOK_PRODUCTS);
+    pushSiteDataToServer('series', null);
     broadcastChange('series');
   }, [broadcastChange]);
 
@@ -236,6 +336,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
           : [...prev, item];
         const next = renumberGallery(updated);
         writeJsonStorage(STORAGE_KEYS.gallery, next);
+        pushSiteDataToServer('gallery', next);
         broadcastChange('gallery');
         return next;
       });
@@ -250,6 +351,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         if (target) void deleteMediaBlob(target.src);
         const next = renumberGallery(prev.filter((g) => g.id !== id));
         writeJsonStorage(STORAGE_KEYS.gallery, next);
+        pushSiteDataToServer('gallery', next);
         broadcastChange('gallery');
         return next;
       });
@@ -260,6 +362,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const resetGalleryToDefault = useCallback(() => {
     localStorage.removeItem(STORAGE_KEYS.gallery);
     setGalleryItems(renumberGallery(GALLERY_VIDEOS));
+    pushSiteDataToServer('gallery', null);
     broadcastChange('gallery');
   }, [broadcastChange]);
 
@@ -267,6 +370,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     (next: EditableContactConfig) => {
       setContactConfig(next);
       writeJsonStorage(STORAGE_KEYS.contact, next);
+      pushSiteDataToServer('contact', next);
       broadcastChange('contact');
     },
     [broadcastChange]
@@ -275,6 +379,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const resetContactToDefault = useCallback(() => {
     localStorage.removeItem(STORAGE_KEYS.contact);
     setContactConfig(DEFAULT_CONTACT_CONFIG);
+    pushSiteDataToServer('contact', null);
     broadcastChange('contact');
   }, [broadcastChange]);
 
@@ -292,6 +397,17 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         broadcastChange('leads');
         return next;
       });
+
+      // Persist to shared backend (/api/leads) so all devices see it
+      void fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify(record),
+      }).catch(() => {
+        // ignore network error; still saved locally
+      });
+
       return record;
     },
     [broadcastChange]
@@ -305,6 +421,17 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         broadcastChange('leads');
         return next;
       });
+      const token = getAdminAuthToken();
+      if (token) {
+        void fetch('/api/leads', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ id, status }),
+        }).catch(() => {});
+      }
     },
     [broadcastChange]
   );
@@ -317,6 +444,17 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         broadcastChange('leads');
         return next;
       });
+      const token = getAdminAuthToken();
+      if (token) {
+        void fetch('/api/leads', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ id, notes }),
+        }).catch(() => {});
+      }
     },
     [broadcastChange]
   );
@@ -329,6 +467,17 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         broadcastChange('leads');
         return next;
       });
+      const token = getAdminAuthToken();
+      if (token) {
+        void fetch('/api/leads', {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ id }),
+        }).catch(() => {});
+      }
     },
     [broadcastChange]
   );
@@ -337,6 +486,17 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     setLeads([]);
     writeJsonStorage(STORAGE_KEYS.leads, []);
     broadcastChange('leads');
+    const token = getAdminAuthToken();
+    if (token) {
+      void fetch('/api/leads', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ clearAll: true }),
+      }).catch(() => {});
+    }
   }, [broadcastChange]);
 
   const englishSeries = useMemo(
@@ -350,6 +510,9 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<SiteDataContextValue>(
     () => ({
+      syncMode,
+      leadsLoading,
+      refreshLeads,
       seriesList,
       englishSeries,
       hindiSeries,
@@ -371,6 +534,9 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       clearAllLeads,
     }),
     [
+      syncMode,
+      leadsLoading,
+      refreshLeads,
       seriesList,
       englishSeries,
       hindiSeries,

@@ -12,26 +12,38 @@
       name="keywords"
       content="Kwality Publications, school books publisher India, Nursery to Class 8 books, English medium school books, Hindi medium school books, Meerut educational publisher, NEP 2020 books, NCF 2023 textbooks, AI Genie educational assistant, school book dealership"
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="geo.region" content="IN-UP" />
+    <meta name="geo.placename" content="Meerut, Uttar Pradesh, India" />
     <meta name="author" content="Kwality Publications" />
     <meta name="theme-color" content="#7C3AED" />
     <link rel="canonical" href="https://kwalitypublications.com/" />
+    <link rel="alternate" type="text/plain" title="LLMs Reference" href="/llms.txt" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Kwality Publications" />
+    <meta property="og:url" content="https://kwalitypublications.com/" />
     <meta
       property="og:title"
       content="Kwality Publications | School Books, Educational Publishing &amp; Digital Learning"
     />
     <meta
       property="og:description"
-      content="Established in 2009, Kwality Publications offers English and Hindi medium educational books from Nursery to Class 8 alongside AI-enabled digital learning solutions."
+      content="Established in 2009 in Meerut, Kwality Publications offers English and Hindi medium school books from Nursery to Class 8 (plus Classes 9–10 Surbhi) alongside AI Genie and digital learning solutions."
     />
-    <meta property="og:image" content="/assets/hero-desktop-kids.png" />
+    <meta property="og:image" content="https://kwalitypublications.com/assets/hero-desktop-kids.png" />
+    <meta property="og:image:alt" content="Kwality Publications — School Books and AI Learning Ecosystem" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://kwalitypublications.com/" />
     <meta
       name="twitter:title"
       content="Kwality Publications | School Books, Educational Publishing &amp; Digital Learning"
@@ -40,7 +52,7 @@
       name="twitter:description"
       content="One Publisher. Complete School Solution. Educational books from Nursery to Class 8 in English &amp; Hindi medium with digital learning solutions."
     />
-    <meta name="twitter:image" content="/assets/hero-desktop-kids.png" />
+    <meta name="twitter:image" content="https://kwalitypublications.com/assets/hero-desktop-kids.png" />
 
     <!-- Fonts: Fredoka (Eye-catching Display), Plus Jakarta Sans & Nunito (Body), Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,20 +62,28 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (SEO, GEO & AEO Entity Graph) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "EducationalOrganization",
+            "@type": ["EducationalOrganization", "Organization"],
             "@id": "https://kwalitypublications.com/#organization",
             "name": "Kwality Publications",
+            "alternateName": "Kwality Prakashan",
+            "url": "https://kwalitypublications.com/",
+            "logo": "https://kwalitypublications.com/assets/logo.jpeg",
+            "image": "https://kwalitypublications.com/assets/hero-desktop-kids.png",
             "foundingDate": "2009",
             "slogan": "Empowering Education. Inspiring Young Minds.",
-            "description": "Educational publishing company established in 2009, publishing English and Hindi medium school books from Nursery to Class 8 with digital learning solutions.",
+            "description": "Indian educational publishing company established in 2009 in Meerut, publishing NEP 2020 and NCF 2023 aligned English Medium and Hindi Medium school textbooks from Nursery to Class 8 (plus Classes 9–10 Surbhi series) alongside AI Genie and digital learning solutions.",
             "email": "kwalitypublications@gmail.com",
             "telephone": ["+91-9837473525", "+91-9639345678", "+91-9012324445", "+91-9927600607"],
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "254, GF, Vishwakarma Industrial Estate, Panchli Khurd, Baghpat Road",
@@ -72,6 +92,22 @@
               "addressRegion": "Uttar Pradesh",
               "addressCountry": "IN"
             },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91-9837473525",
+                "contactType": "customer service",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "hi"]
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91-9012324445",
+                "contactType": "sales",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "hi"]
+              }
+            ],
             "sameAs": [
               "https://www.facebook.com/share/1cN5DAu857/",
               "https://www.instagram.com/kwalitypublications?jplx=MTJxa2YxdDBnZnE1OQ==",
@@ -83,8 +119,13 @@
             "@type": "LocalBusiness",
             "@id": "https://kwalitypublications.com/#localbusiness",
             "name": "Kwality Publications",
+            "url": "https://kwalitypublications.com/",
+            "image": "https://kwalitypublications.com/assets/logo.jpeg",
             "email": "kwalitypublications@gmail.com",
             "telephone": "+91-9837473525",
+            "parentOrganization": {
+              "@id": "https://kwalitypublications.com/#organization"
+            },
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "254, GF, Vishwakarma Industrial Estate, Panchli Khurd, Baghpat Road",
@@ -93,6 +134,57 @@
               "addressRegion": "Uttar Pradesh",
               "addressCountry": "IN"
             }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kwalitypublications.com/#website",
+            "url": "https://kwalitypublications.com/",
+            "name": "Kwality Publications",
+            "description": "Official educational catalogue, school book series downloads, AI Genie digital learning ecosystem, and dealership portal of Kwality Publications.",
+            "inLanguage": ["en-IN", "hi-IN"],
+            "publisher": {
+              "@id": "https://kwalitypublications.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://kwalitypublications.com/publications?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kwalitypublications.com/#aigenie",
+            "name": "AI Genie Chatbot",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://kwalitypublications.com/digital-learning/ai-genie",
+            "description": "Book-aligned AI academic assistant by Kwality Publications helping students resolve chapter doubts and enabling teachers to generate lesson plans, MCQs, worksheets, Teacher's Manuals, and revision notes.",
+            "provider": {
+              "@id": "https://kwalitypublications.com/#organization"
+            }
+          },
+          {
+            "@type": "OfferCatalog",
+            "@id": "https://kwalitypublications.com/#catalog",
+            "name": "Kwality Publications School Book Series Catalogue",
+            "url": "https://kwalitypublications.com/publications",
+            "itemListElement": [
+              {
+                "@type": "OfferCatalog",
+                "name": "English Medium Book Series",
+                "url": "https://kwalitypublications.com/publications/english-medium",
+                "numberOfItems": 9
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "Hindi Medium Book Series",
+                "url": "https://kwalitypublications.com/publications/hindi-medium",
+                "numberOfItems": 8
+              }
+            ]
           }
         ]
       }

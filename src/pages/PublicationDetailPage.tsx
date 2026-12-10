@@ -17,6 +17,7 @@ import {
 import { useSiteData } from '../context/SiteDataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useResolvedMediaUrl } from '../utils/mediaDb';
+import { buildBreadcrumbSchema } from '../utils/seoSchema';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { MediumSeriesSection } from '../components/ui/MediumSeriesSection';
 import {
@@ -78,6 +79,39 @@ export function PublicationDetailPage() {
   const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
 
   const itemTitle = book?.title || category?.title || 'Publication Category';
+  const itemImagePath =
+    book && !book.coverImage.startsWith('idb://')
+      ? book.coverImage
+      : category?.coverImage || '/assets/hero-desktop-kids.png';
+
+  const pageJsonLd =
+    book || category
+      ? [
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Publications', path: '/publications' },
+            { name: itemTitle, path: `/publications/${slug}` },
+          ]),
+          book
+            ? {
+                '@context': 'https://schema.org',
+                '@type': 'CreativeWorkSeries',
+                name: `${book.title} (${book.medium})`,
+                description: book.description || book.shortDescription,
+                inLanguage: book.medium === 'Hindi Medium' ? 'hi-IN' : 'en-IN',
+                educationalLevel: book.classGrade,
+                publisher: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+                url: `${BUSINESS_CONFIG.siteUrl}/publications/${slug}`,
+              }
+            : {
+                '@context': 'https://schema.org',
+                '@type': 'CollectionPage',
+                name: category!.title,
+                description: category!.shortDescription,
+                url: `${BUSINESS_CONFIG.siteUrl}/publications/${slug}`,
+              },
+        ]
+      : undefined;
 
   useDocumentMeta({
     title: `${itemTitle} | Publications — ${BUSINESS_CONFIG.companyName}`,
@@ -86,6 +120,8 @@ export function PublicationDetailPage() {
       category?.shortDescription ||
       'Explore Kwality Publications educational book series from Nursery to Class 8.',
     canonicalPath: `/publications/${slug}`,
+    imagePath: itemImagePath,
+    jsonLd: pageJsonLd,
   });
 
   if (!book && !category) {

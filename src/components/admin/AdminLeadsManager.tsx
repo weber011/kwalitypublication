@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import {
+  AlertTriangle,
   Building2,
   Download,
   MessageCircle,
   Phone,
+  RefreshCw,
   Search,
   Trash2,
   User,
@@ -18,7 +20,16 @@ const STATUS_BADGE: Record<LeadStatus, string> = {
 };
 
 export function AdminLeadsManager() {
-  const { leads, updateLeadStatus, updateLeadNotes, deleteLead, clearAllLeads } = useSiteData();
+  const {
+    leads,
+    leadsLoading,
+    syncMode,
+    refreshLeads,
+    updateLeadStatus,
+    updateLeadNotes,
+    deleteLead,
+    clearAllLeads,
+  } = useSiteData();
   const [roleFilter, setRoleFilter] = useState<'All' | 'School' | 'Distributor' | 'Seller'>('All');
   const [statusFilter, setStatusFilter] = useState<'All' | LeadStatus>('All');
   const [search, setSearch] = useState('');
@@ -67,6 +78,21 @@ export function AdminLeadsManager() {
 
   return (
     <div className="space-y-5">
+      {syncMode === 'unconfigured' && (
+        <div className="flex items-start gap-3 rounded-2xl border border-[#F59E0B] bg-[#FFFBEB] p-4 text-xs text-[#92400E]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+          <div>
+            <p className="font-bold">Cross-device cloud database is not connected on Vercel yet.</p>
+            <p className="mt-1 font-medium">
+              To view leads submitted from other devices on Vercel, open{' '}
+              <span className="font-bold">Vercel Dashboard → Storage → Add Upstash Redis</span>{' '}
+              (connects <code className="font-mono">KV_REST_API_URL</code> &amp;{' '}
+              <code className="font-mono">KV_REST_API_TOKEN</code> automatically) and redeploy.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="font-display text-lg font-bold text-[#111827] sm:text-xl">
@@ -78,6 +104,15 @@ export function AdminLeadsManager() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void refreshLeads()}
+            disabled={leadsLoading}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-60"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${leadsLoading ? 'animate-spin' : ''}`} />
+            {leadsLoading ? 'Syncing...' : 'Refresh'}
+          </button>
           <button
             type="button"
             onClick={exportCsv}

@@ -10,6 +10,7 @@ const MAX_ATTEMPTS = 5;
 interface AdminSessionRecord {
   nonce: string;
   sig: string;
+  serverToken?: string;
   lastActiveAt: number;
   expiresAt: number;
 }
@@ -144,7 +145,7 @@ function computeSessionSig(nonce: string, expiresAt: number): string {
   return bytesToHex(sha256Fallback(bytes));
 }
 
-function createSession(): void {
+function createSession(serverToken?: string): void {
   const randomArr = new Uint8Array(16);
   if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
     window.crypto.getRandomValues(randomArr);
@@ -157,10 +158,23 @@ function createSession(): void {
   const session: AdminSessionRecord = {
     nonce,
     sig: computeSessionSig(nonce, expiresAt),
+    serverToken,
     lastActiveAt: now,
     expiresAt,
   };
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+}
+
+export function getAdminAuthToken(): string | null {
+  try {
+    if (!isAdminAuthenticated()) return null;
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw) as Partial<AdminSessionRecord>;
+    return session.serverToken || null;
+  } catch {
+    return null;
+  }
 }
 
 export function isAdminAuthenticated(): boolean {
@@ -221,17 +235,43 @@ export async function verifyAdminCredentials(
   const trimmedId = accessId.trim();
   const trimmedPw = password.trim();
 
-  const [idHash, pwHash] = await Promise.all([
-    hashSecretIterated(trimmedId),
-    hashSecretIterated(trimmedPw),
-  ]);
+  // Prefer server-side verification + signed token when /api/admin-login is available
+  let serverVerified: { ok: boolean; token?: string; authoritative?: boolean } = { ok: false };
+  try {
+    const resp = await fetch('/api/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accessId: trimmedId, password: trimmedPw }),
+    });
+    if (resp.ok) {
+      const data = (await resp.json()) as { ok?: boolean; token?: string };
+      if (data.ok && data.token) {
+        serverVerified = { ok: true, token: data.token, authoritative: true };
+      }
+    } else if (resp.status === 401) {
+      serverVerified = { ok: false, authoritative: true };
+    }
+  } catch {
+    // Offline or static-only preview fallback below
+  }
 
-  const idOk = constantTimeEquals(idHash, EXPECTED_ID_HASH);
-  const pwOk = constantTimeEquals(pwHash, EXPECTED_PW_HASH);
+  let idOk = false;
+  let pwOk = false;
+  if (serverVerified.authoritative) {
+    idOk = serverVerified.ok;
+    pwOk = serverVerified.ok;
+  } else {
+    const [idHash, pwHash] = await Promise.all([
+      hashSecretIterated(trimmedId),
+      hashSecretIterated(trimmedPw),
+    ]);
+    idOk = constantTimeEquals(idHash, EXPECTED_ID_HASH);
+    pwOk = constantTimeEquals(pwHash, EXPECTED_PW_HASH);
+  }
 
   if (idOk && pwOk) {
     writeLockout({ failedAttempts: 0, lockedUntil: 0 });
-    createSession();
+    createSession(serverVerified.token);
     return { ok: true };
   }
 

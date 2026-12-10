@@ -4,12 +4,15 @@ import {
   ChevronRight,
   Clock,
   Film,
+  Image as ImageIcon,
   Pause,
   Play,
   Volume2,
   X,
 } from 'lucide-react';
-import { GALLERY_VIDEOS, type GalleryVideoItem } from '../../data/gallery';
+import { type GalleryVideoItem } from '../../data/gallery';
+import { useSiteData } from '../../context/SiteDataContext';
+import { useResolvedMediaUrl } from '../../utils/mediaDb';
 import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -22,7 +25,132 @@ const REEL_BADGES = [
   'bg-[#C2410C] text-white',
 ];
 
+function GalleryMarqueeCard({
+  item,
+  badgeStyle,
+  onSelect,
+}: {
+  item: GalleryVideoItem;
+  badgeStyle: string;
+  onSelect: (item: GalleryVideoItem) => void;
+}) {
+  const mediaSrc = useResolvedMediaUrl(item.src);
+  const isImage = item.mediaType === 'image';
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(item)}
+      aria-label={
+        isImage
+          ? `View ${item.title} image in full screen`
+          : `Play ${item.title} (${item.duration}) with sound`
+      }
+      className="group relative w-[205px] shrink-0 overflow-hidden rounded-3xl border-2 border-[#1E3A8A] bg-white text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#C2410C] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] sm:w-[240px] lg:w-[260px]"
+    >
+      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#111827]">
+        {isImage ? (
+          <img
+            src={mediaSrc || item.src}
+            alt={item.title}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        ) : (
+          <video
+            src={mediaSrc || item.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
+
+        {/* Top Badges */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/45 via-black/15 to-transparent p-3">
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-2xs ${badgeStyle}`}
+          >
+            {isImage ? `Photo ${item.number}` : `Reel ${item.number}`}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E3A8A] shadow-2xs">
+            {isImage ? (
+              <>
+                <ImageIcon className="h-3 w-3 text-[#C2410C]" aria-hidden="true" />
+                <span>Photo</span>
+              </>
+            ) : (
+              <>
+                <Clock className="h-3 w-3 text-[#C2410C]" aria-hidden="true" />
+                <span>{item.duration}</span>
+              </>
+            )}
+          </span>
+        </div>
+
+        {/* Center Play / View Indicator */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#1E3A8A] bg-white/95 text-[#1E3A8A] shadow-md backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:border-[#C2410C] group-hover:bg-[#C2410C] group-hover:text-white">
+            {isImage ? (
+              <ImageIcon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
+            )}
+          </span>
+        </div>
+
+        {/* Bottom Scrim & Metadata */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3.5 pt-10">
+          <p className="font-display text-base font-bold leading-snug text-white">{item.title}</p>
+          <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-white/90">
+            {item.subtitle}
+          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-extrabold text-white">
+            {isImage ? (
+              <>
+                <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Tap to View</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Tap to Watch</span>
+              </>
+            )}
+          </span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function GalleryLightboxMedia({ item }: { item: GalleryVideoItem }) {
+  const mediaSrc = useResolvedMediaUrl(item.src);
+  if (item.mediaType === 'image') {
+    return (
+      <img
+        src={mediaSrc || item.src}
+        alt={item.title}
+        className="max-h-[68vh] w-auto max-w-full rounded-xl object-contain"
+      />
+    );
+  }
+  return (
+    <video
+      key={item.id}
+      src={mediaSrc || item.src}
+      controls
+      autoPlay
+      playsInline
+      className="max-h-[68vh] w-auto max-w-full rounded-xl object-contain"
+    />
+  );
+}
+
 export function GallerySection({ standalone = false }: { standalone?: boolean }) {
+  const { galleryItems } = useSiteData();
   const [isTrackPaused, setIsTrackPaused] = useState(false);
   const [activeVideo, setActiveVideo] = useState<GalleryVideoItem | null>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -39,34 +167,34 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  // Keyboard navigation in Video Lightbox
+  // Keyboard navigation in Lightbox
   useEffect(() => {
-    if (!activeVideo) return;
+    if (!activeVideo || galleryItems.length === 0) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveVideo(null);
       } else if (e.key === 'ArrowLeft') {
-        const idx = GALLERY_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-        setActiveVideo(GALLERY_VIDEOS[(idx - 1 + GALLERY_VIDEOS.length) % GALLERY_VIDEOS.length]);
+        const idx = galleryItems.findIndex((v) => v.id === activeVideo.id);
+        setActiveVideo(galleryItems[(idx - 1 + galleryItems.length) % galleryItems.length]);
       } else if (e.key === 'ArrowRight') {
-        const idx = GALLERY_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-        setActiveVideo(GALLERY_VIDEOS[(idx + 1) % GALLERY_VIDEOS.length]);
+        const idx = galleryItems.findIndex((v) => v.id === activeVideo.id);
+        setActiveVideo(galleryItems[(idx + 1) % galleryItems.length]);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeVideo]);
+  }, [activeVideo, galleryItems]);
 
   const stepVideo = (dir: -1 | 1) => {
-    if (!activeVideo) return;
-    const idx = GALLERY_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-    const nextIdx = (idx + dir + GALLERY_VIDEOS.length) % GALLERY_VIDEOS.length;
-    setActiveVideo(GALLERY_VIDEOS[nextIdx]);
+    if (!activeVideo || galleryItems.length === 0) return;
+    const idx = galleryItems.findIndex((v) => v.id === activeVideo.id);
+    const nextIdx = (idx + dir + galleryItems.length) % galleryItems.length;
+    setActiveVideo(galleryItems[nextIdx]);
   };
 
-  // Render videos immediately on dedicated Gallery page or when expanded
+  // Render media immediately on dedicated Gallery page or when expanded
   const shouldRenderVideos = standalone || isDesktop || isMobileOpen;
-  const marqueeItems = [...GALLERY_VIDEOS, ...GALLERY_VIDEOS];
+  const marqueeItems = galleryItems.length > 0 ? [...galleryItems, ...galleryItems] : [];
 
   return (
     <section
@@ -97,8 +225,8 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
           to="/gallery"
           standalone={standalone}
           label="Open Video Gallery"
-          sublabel="Watch our 4 running showcase videos"
-          badge="4 Videos"
+          sublabel={`Watch our ${galleryItems.length} showcase videos & photos`}
+          badge={`${galleryItems.length} Items`}
           icon={<Film className="h-5 w-5" aria-hidden="true" />}
           variant="combo8"
           onOpenChange={setIsMobileOpen}
@@ -147,7 +275,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
               className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-white to-transparent sm:block"
             />
 
-            {shouldRenderVideos && (
+            {shouldRenderVideos && marqueeItems.length > 0 ? (
               <div
                 className={`gallery-marquee-track gap-4 px-4 sm:gap-6 sm:px-6 ${
                   isTrackPaused || activeVideo ? 'is-paused' : ''
@@ -156,69 +284,29 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
                 {marqueeItems.map((video, idx) => {
                   const badgeStyle = REEL_BADGES[idx % REEL_BADGES.length];
                   return (
-                    <button
+                    <GalleryMarqueeCard
                       key={`${video.id}-${idx}`}
-                      type="button"
-                      onClick={() => setActiveVideo(video)}
-                      aria-label={`Play ${video.title} (${video.duration}) with sound`}
-                      className="group relative w-[205px] shrink-0 overflow-hidden rounded-3xl border-2 border-[#1E3A8A] bg-white text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#C2410C] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] sm:w-[240px] lg:w-[260px]"
-                    >
-                      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#111827]">
-                        <video
-                          src={video.src}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-
-                        {/* Top Badges */}
-                        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/45 via-black/15 to-transparent p-3">
-                          <span
-                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-2xs ${badgeStyle}`}
-                          >
-                            Reel {video.number}
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E3A8A] shadow-2xs">
-                            <Clock className="h-3 w-3 text-[#C2410C]" aria-hidden="true" />
-                            <span>{video.duration}</span>
-                          </span>
-                        </div>
-
-                        {/* Center Play Indicator */}
-                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#1E3A8A] bg-white/95 text-[#1E3A8A] shadow-md backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#C2410C] group-hover:border-[#C2410C] group-hover:text-white">
-                            <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
-                          </span>
-                        </div>
-
-                        {/* Bottom Scrim & Metadata */}
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3.5 pt-10">
-                          <p className="font-display text-base font-bold leading-snug text-white">
-                            {video.title}
-                          </p>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-white/90">
-                            {video.subtitle}
-                          </p>
-                          <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-extrabold text-white">
-                            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Tap to Watch</span>
-                          </span>
-                        </div>
-                      </div>
-                    </button>
+                      item={video}
+                      badgeStyle={badgeStyle}
+                      onSelect={setActiveVideo}
+                    />
                   );
                 })}
               </div>
+            ) : (
+              shouldRenderVideos && (
+                <p className="px-4 text-center text-sm font-semibold text-[#4B5563]">
+                  No gallery items available yet.
+                </p>
+              )
             )}
           </div>
 
-          {/* Quick-Jump Pills for Instant Video Selection */}
+          {/* Quick-Jump Pills for Instant Media Selection */}
           <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {GALLERY_VIDEOS.map((video, idx) => {
+            {galleryItems.map((video, idx) => {
               const chipBadge = REEL_BADGES[idx % REEL_BADGES.length];
+              const isImage = video.mediaType === 'image';
               return (
                 <button
                   key={video.id}
@@ -228,7 +316,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
                 >
                   <div className="min-w-0">
                     <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#C2410C]">
-                      Video {video.number} &bull; {video.duration}
+                      {isImage ? `Photo ${video.number}` : `Video ${video.number} • ${video.duration}`}
                     </span>
                     <span className="block truncate font-display text-sm font-bold text-[#111827]">
                       {video.title}
@@ -237,7 +325,11 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${chipBadge}`}
                   >
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    {isImage ? (
+                      <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    )}
                   </span>
                 </button>
               );
@@ -263,7 +355,9 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
             <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white px-4 py-3">
               <div className="min-w-0">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">
-                  Reel {activeVideo.number} &bull; {activeVideo.duration}
+                  {activeVideo.mediaType === 'image'
+                    ? `Photo ${activeVideo.number}`
+                    : `Reel ${activeVideo.number} • ${activeVideo.duration}`}
                 </span>
                 <h3 className="truncate font-display text-base font-bold text-[#111827]">
                   {activeVideo.title}
@@ -279,16 +373,9 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
               </button>
             </div>
 
-            {/* Portrait Video Player */}
+            {/* Portrait Media Viewer */}
             <div className="flex flex-1 items-center justify-center bg-[#111827] p-2">
-              <video
-                key={activeVideo.id}
-                src={activeVideo.src}
-                controls
-                autoPlay
-                playsInline
-                className="max-h-[68vh] w-auto max-w-full rounded-xl object-contain"
-              />
+              <GalleryLightboxMedia item={activeVideo} />
             </div>
 
             {/* Footer Controls */}
@@ -303,8 +390,8 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
               </button>
 
               <span className="text-xs font-bold text-[#374151]">
-                {GALLERY_VIDEOS.findIndex((v) => v.id === activeVideo.id) + 1} of{' '}
-                {GALLERY_VIDEOS.length}
+                {galleryItems.findIndex((v) => v.id === activeVideo.id) + 1} of{' '}
+                {galleryItems.length}
               </span>
 
               <button

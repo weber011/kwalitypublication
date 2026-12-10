@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ChevronDown, Download } from 'lucide-react';
-import {
-  ENGLISH_MEDIUM_SERIES,
-  HINDI_MEDIUM_SERIES,
-  type BookProduct,
-} from '../../data/catalogue';
+import { type BookProduct } from '../../data/catalogue';
+import { useSiteData } from '../../context/SiteDataContext';
+import { useResolvedMediaUrl } from '../../utils/mediaDb';
 import { SeriesDownloadModal } from './SeriesDownloadModal';
 
 interface MediumSeriesSectionProps {
@@ -28,34 +26,39 @@ interface MediumGroupConfig {
   wrapperClass: string;
 }
 
-const MEDIUM_GROUPS: MediumGroupConfig[] = [
-  {
-    key: 'english',
-    title: 'English Medium Series',
-    subtitle: 'Complete English Medium school book series from Nursery to Class 8',
-    items: ENGLISH_MEDIUM_SERIES,
-    accentHex: '#1E3A8A',
-    borderClass:
-      'border-[#1E3A8A]/25 hover:border-[#1E3A8A] hover:shadow-[0_10px_26px_-8px_rgba(30,58,138,0.28)]',
-    badgeClass: 'bg-[#1E3A8A] text-white',
-    pillClass: 'border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A]',
-    arrowClass: 'bg-[#1E3A8A] text-white group-hover:bg-[#BE185D]',
-    wrapperClass: 'border-[#BFDBFE] bg-[#F8FAFF]',
-  },
-  {
-    key: 'hindi',
-    title: 'Hindi Medium Series',
-    subtitle: 'Thoughtfully crafted Hindi Medium school book series from Nursery to Class 8',
-    items: HINDI_MEDIUM_SERIES,
-    accentHex: '#BE185D',
-    borderClass:
-      'border-[#BE185D]/25 hover:border-[#BE185D] hover:shadow-[0_10px_26px_-8px_rgba(190,24,93,0.28)]',
-    badgeClass: 'bg-[#BE185D] text-white',
-    pillClass: 'border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D]',
-    arrowClass: 'bg-[#BE185D] text-white group-hover:bg-[#1E3A8A]',
-    wrapperClass: 'border-[#FBCFE8] bg-[#FFF8FB]',
-  },
-];
+function buildMediumGroups(
+  englishItems: BookProduct[],
+  hindiItems: BookProduct[]
+): MediumGroupConfig[] {
+  return [
+    {
+      key: 'english',
+      title: 'English Medium Series',
+      subtitle: 'Complete English Medium school book series from Nursery to Class 8',
+      items: englishItems,
+      accentHex: '#1E3A8A',
+      borderClass:
+        'border-[#1E3A8A]/25 hover:border-[#1E3A8A] hover:shadow-[0_10px_26px_-8px_rgba(30,58,138,0.28)]',
+      badgeClass: 'bg-[#1E3A8A] text-white',
+      pillClass: 'border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A]',
+      arrowClass: 'bg-[#1E3A8A] text-white group-hover:bg-[#BE185D]',
+      wrapperClass: 'border-[#BFDBFE] bg-[#F8FAFF]',
+    },
+    {
+      key: 'hindi',
+      title: 'Hindi Medium Series',
+      subtitle: 'Thoughtfully crafted Hindi Medium school book series from Nursery to Class 8',
+      items: hindiItems,
+      accentHex: '#BE185D',
+      borderClass:
+        'border-[#BE185D]/25 hover:border-[#BE185D] hover:shadow-[0_10px_26px_-8px_rgba(190,24,93,0.28)]',
+      badgeClass: 'bg-[#BE185D] text-white',
+      pillClass: 'border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D]',
+      arrowClass: 'bg-[#BE185D] text-white group-hover:bg-[#1E3A8A]',
+      wrapperClass: 'border-[#FBCFE8] bg-[#FFF8FB]',
+    },
+  ];
+}
 
 function SeriesCard({
   series,
@@ -66,6 +69,8 @@ function SeriesCard({
   group: MediumGroupConfig;
   onOpenDownload: (series: BookProduct) => void;
 }) {
+  const coverSrc = useResolvedMediaUrl(series.coverImage);
+
   return (
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 ${group.borderClass}`}
@@ -80,7 +85,7 @@ function SeriesCard({
           style={{ backgroundColor: series.coverBg }}
         >
           <img
-            src={series.coverImage}
+            src={coverSrc || series.coverImage}
             alt={`${series.title} — ${series.medium} cover`}
             className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
@@ -132,6 +137,7 @@ export function MediumSeriesSection({
   collapsible = false,
   defaultOpen = true,
 }: MediumSeriesSectionProps) {
+  const { englishSeries, hindiSeries } = useSiteData();
   const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
   const [openMap, setOpenMap] = useState<Record<'english' | 'hindi', boolean>>({
     english: mode === 'english' ? true : defaultOpen,
@@ -151,7 +157,9 @@ export function MediumSeriesSection({
     setOpenMap((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const visibleGroups = MEDIUM_GROUPS.filter((g) => mode === 'both' || g.key === mode);
+  const visibleGroups = buildMediumGroups(englishSeries, hindiSeries).filter(
+    (g) => mode === 'both' || g.key === mode
+  );
 
   return (
     <>

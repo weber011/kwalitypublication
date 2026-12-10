@@ -11,9 +11,11 @@ import {
   Compass,
 } from 'lucide-react';
 import { BUSINESS_CONFIG, isGoogleReviewConfigured } from '../../config/business';
+import { useSiteData } from '../../context/SiteDataContext';
 import { BrandLogo } from '../ui/BrandLogo';
 
 export function Footer() {
+  const { contactConfig } = useSiteData();
   const currentYear = new Date().getFullYear();
   const googleReviewReady = isGoogleReviewConfigured();
 
@@ -177,14 +179,14 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                 <span className="font-medium">
-                  {BUSINESS_CONFIG.address.line1} {BUSINESS_CONFIG.address.line2}{' '}
-                  {BUSINESS_CONFIG.address.cityStatePin}
+                  {contactConfig.address.line1} {contactConfig.address.line2}{' '}
+                  {contactConfig.address.cityStatePin}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
                 <div className="flex flex-wrap gap-x-2 gap-y-1">
-                  {BUSINESS_CONFIG.generalPhones.map((phone) => (
+                  {contactConfig.generalPhones.map((phone) => (
                     <a
                       key={phone.e164}
                       href={`tel:${phone.e164}`}
@@ -202,7 +204,7 @@ export function Footer() {
                     Dealership Enquiries
                   </span>
                   <div className="flex flex-wrap gap-x-2 gap-y-1">
-                    {BUSINESS_CONFIG.dealershipPhones.map((phone) => (
+                    {contactConfig.dealershipPhones.map((phone) => (
                       <a
                         key={phone.e164}
                         href={`tel:${phone.e164}`}
@@ -217,10 +219,10 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                 <a
-                  href={`mailto:${BUSINESS_CONFIG.email}`}
+                  href={`mailto:${contactConfig.email}`}
                   className="break-all font-bold text-[#111827] hover:text-[#B91C1C]"
                 >
-                  {BUSINESS_CONFIG.email}
+                  {contactConfig.email}
                 </a>
               </li>
             </ul>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, Send } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../../config/business';
+import { useSiteData } from '../../context/SiteDataContext';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import { KidsOpenBookBadge } from '../ui/KidsAccents';
 import { Reveal } from '../ui/Reveal';
@@ -12,7 +13,12 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ standalone = false, focusMap = false }: ContactSectionProps) {
-  const whatsappUrl = buildWhatsAppUrl(buildGeneralWhatsAppMessage());
+  const { contactConfig } = useSiteData();
+  const whatsappUrl = buildWhatsAppUrl(
+    buildGeneralWhatsAppMessage(),
+    contactConfig.whatsappDigits
+  );
+  const firstGeneralPhone = contactConfig.generalPhones[0] ?? BUSINESS_CONFIG.generalPhones[0];
 
   return (
     <section
@@ -129,11 +135,11 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                         Office Address
                       </p>
                       <address className="mt-1 text-sm font-medium not-italic leading-relaxed text-[#111827]">
-                        {BUSINESS_CONFIG.address.line1}
+                        {contactConfig.address.line1}
                         <br />
-                        {BUSINESS_CONFIG.address.line2}
+                        {contactConfig.address.line2}
                         <br />
-                        {BUSINESS_CONFIG.address.cityStatePin}
+                        {contactConfig.address.cityStatePin}
                       </address>
                     </div>
                   </div>
@@ -148,7 +154,7 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                         Phone Numbers
                       </p>
                       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                        {BUSINESS_CONFIG.generalPhones.map((phone) => (
+                        {contactConfig.generalPhones.map((phone) => (
                           <a
                             key={phone.e164}
                             href={`tel:${phone.e164}`}
@@ -171,7 +177,7 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                         Dealership Enquiry Numbers
                       </p>
                       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                        {BUSINESS_CONFIG.dealershipPhones.map((phone) => (
+                        {contactConfig.dealershipPhones.map((phone) => (
                           <a
                             key={phone.e164}
                             href={`tel:${phone.e164}`}
@@ -194,10 +200,10 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                         Email
                       </p>
                       <a
-                        href={`mailto:${BUSINESS_CONFIG.email}`}
+                        href={`mailto:${contactConfig.email}`}
                         className="mt-1 block break-all text-sm font-extrabold text-[#111827] hover:text-[#B91C1C] hover:underline"
                       >
-                        {BUSINESS_CONFIG.email}
+                        {contactConfig.email}
                       </a>
                     </div>
                   </div>
@@ -206,7 +212,7 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                 {/* Action Buttons */}
                 <div className="mt-7 grid grid-cols-2 gap-2.5 border-t-2 border-dashed border-[#E5E7EB] pt-6">
                   <a
-                    href={`tel:${BUSINESS_CONFIG.generalPhones[0].e164}`}
+                    href={`tel:${firstGeneralPhone.e164}`}
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#B91C1C] px-3 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#991B1B] sm:text-sm"
                   >
                     <Phone className="h-4 w-4" />
@@ -224,7 +230,7 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                   </a>
 
                   <a
-                    href={BUSINESS_CONFIG.maps.directionsUrl}
+                    href={contactConfig.maps.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#EA580C] bg-white px-3 py-2.5 text-xs font-extrabold text-[#EA580C] transition-colors hover:bg-[#EA580C] hover:text-white sm:text-sm"
@@ -250,7 +256,7 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                 <div className="relative min-h-[340px] flex-1 bg-white sm:min-h-[420px]">
                   <iframe
                     title="Kwality Publications Location — Meerut, Uttar Pradesh"
-                    src={BUSINESS_CONFIG.maps.embedUrl}
+                    src={contactConfig.maps.embedUrl}
                     className="h-full min-h-[340px] w-full border-0 sm:min-h-[420px]"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -259,11 +265,11 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                 </div>
                 <div className="flex flex-col items-start justify-between gap-3 border-t border-[#E5E7EB] bg-white px-5 py-4 sm:flex-row sm:items-center">
                   <p className="text-xs font-semibold text-[#111827]">
-                    254, GF Vishwakarma Industrial Estate, Panchli Khurd, Baghpat Road, Meerut –
-                    250002
+                    {contactConfig.address.line1} {contactConfig.address.line2}{' '}
+                    {contactConfig.address.cityStatePin}
                   </p>
                   <a
-                    href={BUSINESS_CONFIG.maps.openInMapsUrl}
+                    href={contactConfig.maps.openInMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#B91C1C] px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-[#EA580C]"

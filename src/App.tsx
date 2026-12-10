@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { SiteDataProvider } from './context/SiteDataContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp';
@@ -20,16 +21,27 @@ import { PublicationDetailPage } from './pages/PublicationDetailPage';
 import { DigitalFeatureDetailPage } from './pages/DigitalFeatureDetailPage';
 import { DealershipPage } from './pages/DealershipPage';
 import { SectionDetailPage } from './pages/SectionDetailPage';
+import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-export function App() {
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+
+  if (isAdminRoute) {
+    return (
+      <Routes>
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/*" element={<AdminPage />} />
+      </Routes>
+    );
+  }
+
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex min-h-screen flex-col bg-white text-[#1E1B4B]">
-        <Header />
-        <div className="flex-1">
-          <Routes>
+    <div className="flex min-h-screen flex-col bg-white text-[#1E1B4B]">
+      <Header />
+      <div className="flex-1">
+        <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route
@@ -185,10 +197,20 @@ export function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
-        <Footer />
-        <FloatingWhatsApp />
-      </div>
-    </BrowserRouter>
+      <Footer />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <SiteDataProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <AppShell />
+      </BrowserRouter>
+    </SiteDataProvider>
   );
 }
 

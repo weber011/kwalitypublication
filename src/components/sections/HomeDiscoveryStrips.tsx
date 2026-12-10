@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import {
-  CATALOGUE_CATEGORIES,
-  ENGLISH_MEDIUM_SERIES,
-  HINDI_MEDIUM_SERIES,
-} from '../../data/catalogue';
+import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
+import { useSiteData } from '../../context/SiteDataContext';
 import { MediumSeriesSection } from '../ui/MediumSeriesSection';
 
 type FeaturedMediumTab = 'both' | 'english' | 'hindi';
@@ -13,6 +10,7 @@ type FeaturedMediumTab = 'both' | 'english' | 'hindi';
 /* Section 2: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
 export function HomeDiscoveryStrips() {
   const [mediumTab, setMediumTab] = useState<FeaturedMediumTab>('both');
+  const { englishSeries, hindiSeries } = useSiteData();
 
   return (
     <section
@@ -140,7 +138,7 @@ export function HomeDiscoveryStrips() {
                     : 'border border-[#CBD5E1] bg-white text-[#374151] hover:border-[#111827]'
                 }`}
               >
-                All Series ({ENGLISH_MEDIUM_SERIES.length + HINDI_MEDIUM_SERIES.length})
+                All Series ({englishSeries.length + hindiSeries.length})
               </button>
               <button
                 type="button"
@@ -153,7 +151,7 @@ export function HomeDiscoveryStrips() {
                     : 'border border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A] hover:bg-[#DBEAFE]'
                 }`}
               >
-                English Medium ({ENGLISH_MEDIUM_SERIES.length})
+                English Medium ({englishSeries.length})
               </button>
               <button
                 type="button"
@@ -166,7 +164,7 @@ export function HomeDiscoveryStrips() {
                     : 'border border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D] hover:bg-[#FCE7F3]'
                 }`}
               >
-                Hindi Medium ({HINDI_MEDIUM_SERIES.length})
+                Hindi Medium ({hindiSeries.length})
               </button>
             </div>
           </div>

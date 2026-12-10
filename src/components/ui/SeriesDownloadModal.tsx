@@ -7,6 +7,7 @@ import {
   X,
 } from 'lucide-react';
 import type { BookProduct, SeriesDocument } from '../../data/catalogue';
+import { useResolvedMediaUrl } from '../../utils/mediaDb';
 
 interface DocumentRowProps {
   title: string;
@@ -28,6 +29,7 @@ function DocumentOptionCard({
   isEnglish,
 }: DocumentRowProps) {
   const Icon = icon === 'catalogue' ? BookOpen : ClipboardList;
+  const resolvedDocUrl = useResolvedMediaUrl(doc?.url);
 
   if (doc) {
     return (
@@ -58,7 +60,7 @@ function DocumentOptionCard({
         </div>
 
         <a
-          href={doc.url}
+          href={resolvedDocUrl || doc.url}
           download={doc.fileName}
           className={`inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-all ${
             isEnglish
@@ -135,6 +137,8 @@ interface SeriesDownloadModalProps {
 }
 
 export function SeriesDownloadModal({ series, onClose }: SeriesDownloadModalProps) {
+  const coverSrc = useResolvedMediaUrl(series?.coverImage);
+
   useEffect(() => {
     if (!series) return;
 
@@ -175,7 +179,7 @@ export function SeriesDownloadModal({ series, onClose }: SeriesDownloadModalProp
               style={{ backgroundColor: series.coverBg }}
             >
               <img
-                src={series.coverImage}
+                src={coverSrc || series.coverImage}
                 alt={`${series.title} cover`}
                 className="h-full w-full object-contain"
               />

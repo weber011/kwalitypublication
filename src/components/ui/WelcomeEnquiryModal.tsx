@@ -14,7 +14,7 @@ import {
   Building2,
   X,
 } from 'lucide-react';
-import { BUSINESS_CONFIG } from '../../config/business';
+import { useSiteData } from '../../context/SiteDataContext';
 import {
   buildQuickPopupEnquiryMessage,
   buildWhatsAppUrl,
@@ -47,6 +47,7 @@ function isValidIndianPhone(raw: string): boolean {
 }
 
 export function WelcomeEnquiryModal() {
+  const { addLead, contactConfig } = useSiteData();
   const [isOpen, setIsOpen] = useState(false);
   const [role, setRole] = useState<QuickPopupEnquiryPayload['role'] | ''>('');
   const [organizationName, setOrganizationName] = useState('');
@@ -107,14 +108,22 @@ export function WelcomeEnquiryModal() {
       return;
     }
 
+    const normalizedPhone = normalizePhone(phone);
+    addLead({
+      role: role as QuickPopupEnquiryPayload['role'],
+      organizationName: organizationName.trim(),
+      name: name.trim(),
+      phone: normalizedPhone,
+    });
+
     const msg = buildQuickPopupEnquiryMessage({
       role: role as QuickPopupEnquiryPayload['role'],
       organizationName,
       name,
-      phone: normalizePhone(phone),
+      phone: normalizedPhone,
     });
 
-    const whatsappUrl = buildWhatsAppUrl(msg, BUSINESS_CONFIG.whatsapp.primaryDigits);
+    const whatsappUrl = buildWhatsAppUrl(msg, contactConfig.whatsappDigits);
     setPreparedUrl(whatsappUrl);
     dismissedDuringPageVisit = true;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

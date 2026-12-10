@@ -11,13 +11,12 @@ import {
 import { BUSINESS_CONFIG } from '../config/business';
 import {
   CATALOGUE_CATEGORIES,
-  ENGLISH_MEDIUM_SERIES,
-  HINDI_MEDIUM_SERIES,
-  getBookBySlug,
   getCategoryBySlug,
   type BookProduct,
 } from '../data/catalogue';
+import { useSiteData } from '../context/SiteDataContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useResolvedMediaUrl } from '../utils/mediaDb';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { MediumSeriesSection } from '../components/ui/MediumSeriesSection';
 import {
@@ -25,10 +24,56 @@ import {
   SeriesDownloadOptions,
 } from '../components/ui/SeriesDownloadModal';
 
+function RelatedSeriesCard({
+  rel,
+  onDownload,
+}: {
+  rel: BookProduct;
+  onDownload: (series: BookProduct) => void;
+}) {
+  const coverSrc = useResolvedMediaUrl(rel.coverImage);
+  return (
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#DDD6FE] bg-white p-2.5 transition-all hover:-translate-y-1 hover:border-[#7C3AED]">
+      <div>
+        <Link
+          to={`/publications/${rel.slug}`}
+          className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 p-2"
+          style={{ backgroundColor: rel.coverBg }}
+        >
+          <img
+            src={coverSrc || rel.coverImage}
+            alt={`${rel.title} cover`}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        </Link>
+        <Link to={`/publications/${rel.slug}`} className="mt-2.5 block px-1">
+          <h3 className="truncate font-display text-sm font-bold text-[#1E1B4B] sm:text-base">
+            {rel.title}
+          </h3>
+          <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-snug text-[#5B527A]">
+            {rel.shortDescription}
+          </p>
+        </Link>
+      </div>
+      <button
+        type="button"
+        onClick={() => onDownload(rel)}
+        className="mt-2.5 inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-full bg-[#7C3AED] px-3 py-1.5 text-[11px] font-extrabold text-white transition-colors hover:bg-[#5B21B6]"
+      >
+        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Download</span>
+      </button>
+    </article>
+  );
+}
+
 export function PublicationDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
-  const book = getBookBySlug(slug);
+  const { seriesList, englishSeries, hindiSeries } = useSiteData();
+  const book = seriesList.find((b) => b.slug === slug);
   const category = getCategoryBySlug(slug);
+  const resolvedBookCover = useResolvedMediaUrl(book?.coverImage);
 
   const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
 
@@ -70,7 +115,7 @@ export function PublicationDetailPage() {
         ? 'hindi'
         : 'both';
   const sameMediumSeries = book
-    ? (book.medium === 'English Medium' ? ENGLISH_MEDIUM_SERIES : HINDI_MEDIUM_SERIES).filter(
+    ? (book.medium === 'English Medium' ? englishSeries : hindiSeries).filter(
         (s) => s.slug !== book.slug
       )
     : [];
@@ -112,7 +157,7 @@ export function PublicationDetailPage() {
                       style={{ backgroundColor: book.coverBg }}
                     >
                       <img
-                        src={book.coverImage}
+                        src={resolvedBookCover || book.coverImage}
                         alt={`${book.title} (${book.medium}) cover`}
                         className="h-full w-full object-contain"
                       />
@@ -342,9 +387,9 @@ export function PublicationDetailPage() {
                 </h2>
                 <p className="mt-1 text-sm font-medium text-[#5B527A]">
                   {category.slug === 'english-medium'
-                    ? 'Browse all 9 English Medium series included in our English Medium Range.'
+                    ? `Browse all ${englishSeries.length} English Medium series included in our English Medium Range.`
                     : category.slug === 'hindi-medium'
-                      ? 'Browse all 8 Hindi Medium series included in our Hindi Medium Range.'
+                      ? `Browse all ${hindiSeries.length} Hindi Medium series included in our Hindi Medium Range.`
                       : 'Explore English Medium and Hindi Medium series separated clearly for easy selection.'}
                 </p>
               </div>
@@ -360,41 +405,7 @@ export function PublicationDetailPage() {
               </h2>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                 {sameMediumSeries.map((rel) => (
-                  <article
-                    key={rel.slug}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#DDD6FE] bg-white p-2.5 transition-all hover:-translate-y-1 hover:border-[#7C3AED]"
-                  >
-                    <div>
-                      <Link
-                        to={`/publications/${rel.slug}`}
-                        className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 p-2"
-                        style={{ backgroundColor: rel.coverBg }}
-                      >
-                        <img
-                          src={rel.coverImage}
-                          alt={`${rel.title} cover`}
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                      </Link>
-                      <Link to={`/publications/${rel.slug}`} className="mt-2.5 block px-1">
-                        <h3 className="truncate font-display text-sm font-bold text-[#1E1B4B] sm:text-base">
-                          {rel.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-snug text-[#5B527A]">
-                          {rel.shortDescription}
-                        </p>
-                      </Link>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setDownloadSeries(rel)}
-                      className="mt-2.5 inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-full bg-[#7C3AED] px-3 py-1.5 text-[11px] font-extrabold text-white transition-colors hover:bg-[#5B21B6]"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Download</span>
-                    </button>
-                  </article>
+                  <RelatedSeriesCard key={rel.slug} rel={rel} onDownload={setDownloadSeries} />
                 ))}
               </div>
               <SeriesDownloadModal

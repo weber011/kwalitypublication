@@ -5,6 +5,7 @@ export interface GalleryVideoItem {
   subtitle: string;
   duration: string;
   src: string;
+  mediaType?: 'video' | 'image';
 }
 
 export const GALLERY_VIDEOS: GalleryVideoItem[] = [
@@ -15,6 +16,7 @@ export const GALLERY_VIDEOS: GalleryVideoItem[] = [
     subtitle: 'Kwality Publications • Educational Highlights',
     duration: '01:53',
     src: '/assets/gallery/galvid1.mp4',
+    mediaType: 'video',
   },
   {
     id: 'galvid2',
@@ -23,6 +25,7 @@ export const GALLERY_VIDEOS: GalleryVideoItem[] = [
     subtitle: 'School Books • Nursery to Class 8',
     duration: '00:43',
     src: '/assets/gallery/galvid2.mp4',
+    mediaType: 'video',
   },
   {
     id: 'galvid3',
@@ -31,6 +34,7 @@ export const GALLERY_VIDEOS: GalleryVideoItem[] = [
     subtitle: 'Engaging Academic Content & Design',
     duration: '01:31',
     src: '/assets/gallery/galvid3.mp4',
+    mediaType: 'video',
   },
   {
     id: 'galvid4',
@@ -39,5 +43,6 @@ export const GALLERY_VIDEOS: GalleryVideoItem[] = [
     subtitle: 'Print Books + Digital Learning Ecosystem',
     duration: '01:27',
     src: '/assets/gallery/galvid4.mp4',
+    mediaType: 'video',
   },
 ];

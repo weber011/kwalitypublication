@@ -1,8 +1,13 @@
 import { MessageCircle } from 'lucide-react';
+import { useSiteData } from '../../context/SiteDataContext';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 
 export function FloatingWhatsApp() {
-  const whatsappUrl = buildWhatsAppUrl(buildGeneralWhatsAppMessage());
+  const { contactConfig } = useSiteData();
+  const whatsappUrl = buildWhatsAppUrl(
+    buildGeneralWhatsAppMessage(),
+    contactConfig.whatsappDigits
+  );
 
   return (
     <a

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowRight, Handshake, Search, BookOpen, Laptop } from 'lucide-react';
-import { BOOK_PRODUCTS, CATALOGUE_CATEGORIES } from '../../data/catalogue';
+import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
 import { DIGITAL_SOLUTIONS } from '../../data/digitalLearning';
+import { useSiteData } from '../../context/SiteDataContext';
 import { scrollToSectionAndOpen } from '../../utils/sectionNavigation';
 import { BrandLogo } from '../ui/BrandLogo';
 
@@ -17,6 +18,7 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
+  const { seriesList } = useSiteData();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,7 +55,7 @@ export function Header() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
 
-    const seriesHits = BOOK_PRODUCTS.filter(
+    const seriesHits = seriesList.filter(
       (book) =>
         book.title.toLowerCase().includes(q) ||
         book.medium.toLowerCase().includes(q) ||
@@ -95,7 +97,7 @@ export function Header() {
     }));
 
     return [...seriesHits, ...categoryHits, ...digitalHits].slice(0, 8);
-  }, [searchQuery]);
+  }, [searchQuery, seriesList]);
 
   const handleSearchSelect = (path: string) => {
     setSearchQuery('');

@@ -105,9 +105,29 @@ export function DigitalFeatureDetailPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border-2 border-[#DDD6FE] bg-white p-3 shadow-sm">
-                <DigitalSolutionVisual slug={solution.slug} />
-              </div>
+              {solution.slug === 'ai-genie' ? (
+                <div className="overflow-hidden rounded-3xl border-2 border-[#DDD6FE] bg-white p-4 shadow-sm sm:p-5">
+                  <div className="flex items-center justify-center rounded-2xl bg-white p-2 sm:p-3">
+                    <img
+                      src="/assets/ai-genie-learning-partner.jpeg"
+                      alt="AI Genie — Your Learning Partner"
+                      className="max-h-64 w-full object-contain sm:max-h-72"
+                    />
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] pt-3">
+                    <span className="text-xs font-extrabold text-[#4C1D95]">
+                      AI Genie • Your Learning Partner
+                    </span>
+                    <span className="rounded-full bg-[#F5F0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7C3AED]">
+                      Books + AI Ecosystem
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-3xl border-2 border-[#DDD6FE] bg-white p-3 shadow-sm">
+                  <DigitalSolutionVisual slug={solution.slug} />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -125,6 +145,12 @@ export function DigitalFeatureDetailPage() {
               <p className="mt-3 text-sm font-medium leading-relaxed text-[#5B527A]">
                 {solution.shortDescription}
               </p>
+
+              {solution.slug === 'ai-genie' && (
+                <div className="mt-6">
+                  <DigitalSolutionVisual slug="ai-genie" />
+                </div>
+              )}
 
               {solution.capabilities && (
                 <div className="mt-7 rounded-2xl border-2 border-[#DDD6FE] bg-[#FAF7FF] p-5 sm:p-6">

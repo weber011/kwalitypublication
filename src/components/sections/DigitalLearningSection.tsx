@@ -243,7 +243,15 @@ export function DigitalLearningSection({ standalone = false }: { standalone?: bo
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5">
+                  <div className="space-y-4 lg:col-span-5">
+                    <div className="overflow-hidden rounded-2xl border-2 border-[#15803D]/30 bg-white p-3 shadow-xs">
+                      <img
+                        src="/assets/ai-genie-learning-partner.jpeg"
+                        alt="AI Genie — Your Learning Partner"
+                        className="mx-auto max-h-48 w-full object-contain sm:max-h-56"
+                        loading="lazy"
+                      />
+                    </div>
                     <DigitalSolutionVisual slug="ai-genie" />
                   </div>
                 </div>

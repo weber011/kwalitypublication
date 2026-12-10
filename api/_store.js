@@ -1,11 +1,14 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { get as blobGetSdk, list as blobList, put as blobPut } from '@vercel/blob';
 
 const AUTH_SALT = 'KP_WB_2027_SEC_SALT_9f4a7c2e';
 const EXPECTED_ID_HASH = 'c461c6a31ba75d70d9e5b77dc9a1241b85f84c1f2df336016360dd5a57352ad4';
 const EXPECTED_PW_HASH = '5bd27e859307e1a13eaae85783a43358538255a3b215570aa9213d0c816a0926';
 const LOCAL_STORE_PATH = path.resolve(process.cwd(), '.data', 'kp-store.json');
+
+let detectedBlobAccess = null;
 
 function getRedisCreds() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
@@ -13,12 +16,28 @@ function getRedisCreds() {
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
+function hasVercelBlob() {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN ||
+      (process.env.BLOB_STORE_ID && (process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL))
+  );
+}
+
+function getBlobPathname(key) {
+  const digest = crypto
+    .createHmac('sha256', getSigningSecret())
+    .update(`blob:${key}`)
+    .digest('hex')
+    .slice(0, 24);
+  return `kp-store/${digest}.json`;
+}
+
 export function isCloudStoreConfigured() {
-  return Boolean(getRedisCreds()) || !process.env.VERCEL;
+  return Boolean(getRedisCreds()) || hasVercelBlob() || !process.env.VERCEL;
 }
 
 export function getStoreMode() {
-  if (getRedisCreds()) return 'cloud';
+  if (getRedisCreds() || hasVercelBlob()) return 'cloud';
   if (!process.env.VERCEL) return 'local-file';
   return 'unconfigured';
 }
@@ -53,6 +72,23 @@ export async function kvGet(key, fallback = null) {
     }
   }
 
+  if (hasVercelBlob()) {
+    const pathname = getBlobPathname(key);
+    const { blobs } = await blobList({ prefix: pathname, limit: 1 });
+    const match = blobs.find((b) => b.pathname === pathname) || blobs[0];
+    if (!match) return fallback;
+    const access = match.url.includes('.private.blob.') ? 'private' : 'public';
+    detectedBlobAccess = access;
+    const result = await blobGetSdk(match.url, { access, useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) return fallback;
+    const raw = await new Response(result.stream).text();
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
   if (!process.env.VERCEL) {
     const store = await readLocalStore();
     return key in store ? store[key] : fallback;
@@ -74,6 +110,29 @@ export async function kvSet(key, value) {
     });
     if (!resp.ok) throw new Error(`Redis SET failed (${resp.status})`);
     return true;
+  }
+
+  if (hasVercelBlob()) {
+    const pathname = getBlobPathname(key);
+    const body = JSON.stringify(value);
+    const accessOrder = detectedBlobAccess === 'public' ? ['public', 'private'] : ['private', 'public'];
+    let lastError = null;
+    for (const access of accessOrder) {
+      try {
+        await blobPut(pathname, body, {
+          access,
+          allowOverwrite: true,
+          addRandomSuffix: false,
+          cacheControlMaxAge: 60,
+          contentType: 'application/json',
+        });
+        detectedBlobAccess = access;
+        return true;
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    throw lastError || new Error('Vercel Blob PUT failed');
   }
 
   if (!process.env.VERCEL) {

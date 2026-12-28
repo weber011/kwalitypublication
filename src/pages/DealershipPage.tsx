@@ -75,10 +75,19 @@ export function DealershipPage() {
     description:
       'Partner with Kwality Publications as a distributor, wholesaler, retailer, or school partner. Explore Nursery to Class 8 English & Hindi medium books and submit your dealership enquiry.',
     canonicalPath: '/dealership',
-    jsonLd: buildBreadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'Become a Dealer', path: '/dealership' },
-    ]),
+    jsonLd: [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Become a Dealer', path: '/dealership' },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: `Become an Authorized Dealer | ${BUSINESS_CONFIG.companyName}`,
+        url: `${BUSINESS_CONFIG.siteUrl}/dealership`,
+        about: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+      },
+    ],
   });
 
   const dealerWhatsApp = buildWhatsAppUrl(

@@ -1,6 +1,8 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { BUSINESS_CONFIG } from './config/business';
+import { HOMEPAGE_FAQS, buildFaqPageSchema } from './data/faq';
+import { buildBreadcrumbSchema } from './utils/seoSchema';
 import { SiteDataProvider } from './context/SiteDataContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -56,6 +58,10 @@ function AppShell() {
                   pageTitle="Our Establishment & Journey"
                   metaDescription="Explore Kwality Publications milestones since 2009—serving schools, booksellers, and learners across India."
                   canonicalPath="/journey"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Our Journey', path: '/journey' },
+                  ])}
                 >
                   <JourneySection standalone />
                 </SectionDetailPage>
@@ -69,6 +75,10 @@ function AppShell() {
                   pageTitle="Achievements & Excellence Milestones"
                   metaDescription="Discover all 9 key milestones of Kwality Publications across print books, bilingual reach, Pan-India distribution, and digital learning."
                   canonicalPath="/achievements"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Our Achievements', path: '/achievements' },
+                  ])}
                 >
                   <AchievementsSection standalone />
                 </SectionDetailPage>
@@ -84,6 +94,19 @@ function AppShell() {
                   pageTitle="Digital & AI Learning Solutions"
                   metaDescription="Explore Video Lectures, E-Books, Test Paper Generator, AI Genie Chatbot, Language Translator, Worksheets, Teacher's Manuals & Animation."
                   canonicalPath="/digital-learning"
+                  jsonLd={[
+                    buildBreadcrumbSchema([
+                      { name: 'Home', path: '/' },
+                      { name: 'Digital Learning', path: '/digital-learning' },
+                    ]),
+                    {
+                      '@context': 'https://schema.org',
+                      '@type': 'CollectionPage',
+                      name: 'Digital & AI Learning Solutions',
+                      url: `${BUSINESS_CONFIG.siteUrl}/digital-learning`,
+                      provider: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+                    },
+                  ]}
                 >
                   <DigitalLearningSection standalone />
                 </SectionDetailPage>
@@ -98,6 +121,10 @@ function AppShell() {
                   pageTitle="One Publisher. Complete School Solution."
                   metaDescription="Books + Digital + AI learning ecosystem supporting schools from Nursery to Class 8."
                   canonicalPath="/complete-solution"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Complete School Solution', path: '/complete-solution' },
+                  ])}
                 >
                   <CompleteSolutionSection standalone />
                 </SectionDetailPage>
@@ -111,6 +138,18 @@ function AppShell() {
                   pageTitle="Video Gallery"
                   metaDescription="Watch Kwality Publications showcase reels, classroom highlights, and learning solutions in motion."
                   canonicalPath="/gallery"
+                  jsonLd={[
+                    buildBreadcrumbSchema([
+                      { name: 'Home', path: '/' },
+                      { name: 'Video Gallery', path: '/gallery' },
+                    ]),
+                    {
+                      '@context': 'https://schema.org',
+                      '@type': 'CollectionPage',
+                      name: 'Kwality Publications Video & Media Gallery',
+                      url: `${BUSINESS_CONFIG.siteUrl}/gallery`,
+                    },
+                  ]}
                 >
                   <GallerySection standalone />
                 </SectionDetailPage>
@@ -124,6 +163,10 @@ function AppShell() {
                   pageTitle="Customer Reviews & Testimonials"
                   metaDescription="Read verified Google and Justdial reviews from schools, booksellers, and educational partners across India."
                   canonicalPath="/reviews"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Customer Reviews', path: '/reviews' },
+                  ])}
                 >
                   <ReviewsSection standalone />
                 </SectionDetailPage>
@@ -138,6 +181,10 @@ function AppShell() {
                   pageTitle="Dealer & School Book Enquiry Form"
                   metaDescription="Submit your bookstore, wholesaler, distributor, or school book enquiry and upload your visiting card or banner via WhatsApp."
                   canonicalPath="/enquiry"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Enquiry Form', path: '/enquiry' },
+                  ])}
                 >
                   <section className="bg-white py-10 sm:py-14 lg:py-18">
                     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -167,6 +214,19 @@ function AppShell() {
                   pageTitle="Contact Us & Location Map"
                   metaDescription="Reach Kwality Publications in Meerut by phone, email, WhatsApp, or visit our office via Google Maps."
                   canonicalPath="/contact"
+                  jsonLd={[
+                    buildBreadcrumbSchema([
+                      { name: 'Home', path: '/' },
+                      { name: 'Contact Details', path: '/contact' },
+                    ]),
+                    {
+                      '@context': 'https://schema.org',
+                      '@type': 'ContactPage',
+                      name: 'Contact Kwality Publications',
+                      url: `${BUSINESS_CONFIG.siteUrl}/contact`,
+                      mainEntity: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+                    },
+                  ]}
                 >
                   <ContactSection standalone />
                 </SectionDetailPage>
@@ -180,6 +240,10 @@ function AppShell() {
                   pageTitle="Office Location Map — Meerut"
                   metaDescription="Find Kwality Publications at Baghpat Road, Meerut on Google Maps and get driving directions."
                   canonicalPath="/location-map"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Location Map', path: '/location-map' },
+                  ])}
                 >
                   <ContactSection standalone focusMap />
                 </SectionDetailPage>
@@ -193,6 +257,10 @@ function AppShell() {
                   pageTitle="Official Social Media Channels"
                   metaDescription="Follow Kwality Publications on Facebook, Instagram, YouTube, and Justdial."
                   canonicalPath="/social-channels"
+                  jsonLd={buildBreadcrumbSchema([
+                    { name: 'Home', path: '/' },
+                    { name: 'Official Social Channels', path: '/social-channels' },
+                  ])}
                 >
                   <SocialMediaSection standalone />
                 </SectionDetailPage>
@@ -206,6 +274,13 @@ function AppShell() {
                   pageTitle="Frequently Asked Questions"
                   metaDescription="Answers about Kwality Publications English and Hindi Medium school books, PDF catalogues, AI Genie digital learning tools, and dealership partnerships."
                   canonicalPath="/faq"
+                  jsonLd={[
+                    buildBreadcrumbSchema([
+                      { name: 'Home', path: '/' },
+                      { name: 'FAQs', path: '/faq' },
+                    ]),
+                    buildFaqPageSchema(HOMEPAGE_FAQS, `${BUSINESS_CONFIG.siteUrl}/faq`),
+                  ]}
                 >
                   <FaqSection standalone />
                 </SectionDetailPage>

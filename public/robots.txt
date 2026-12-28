@@ -3,38 +3,60 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /api/
 
-# Explicit welcome for Search & Generative/Answer Engine Crawlers (GEO & AEO)
+# Explicit welcome for Search, Image & Generative/Answer Engine Crawlers (SEO, GEO & AEO)
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://kwalitypublications.com/sitemap.xml
+Sitemap: https://www.kwalitypublication.com/sitemap.xml

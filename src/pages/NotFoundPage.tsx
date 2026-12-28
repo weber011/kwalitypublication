@@ -7,7 +7,7 @@ export function NotFoundPage() {
   useDocumentMeta({
     title: `Page Not Found | ${BUSINESS_CONFIG.companyName}`,
     description: 'The requested page could not be found on Kwality Publications.',
-    canonicalPath: '/',
+    noindex: true,
   });
 
   return (

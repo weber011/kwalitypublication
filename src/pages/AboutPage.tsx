@@ -97,10 +97,19 @@ export function AboutPage() {
     description:
       'Learn about Kwality Publications, established in 2009 in Meerut, our journey, and our Nursery to Class 8 English and Hindi medium books aligned with NEP 2020 and NCF 2023.',
     canonicalPath: '/about',
-    jsonLd: buildBreadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'About Us', path: '/about' },
-    ]),
+    jsonLd: [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: `About ${BUSINESS_CONFIG.companyName}`,
+        url: `${BUSINESS_CONFIG.siteUrl}/about`,
+        mainEntity: { '@id': `${BUSINESS_CONFIG.siteUrl}/#organization` },
+      },
+    ],
   });
 
   return (

@@ -9,7 +9,7 @@ export const BUSINESS_CONFIG = {
   establishedYear: 2009,
   tagline: 'Empowering Education. Inspiring Young Minds.',
   secondaryPositioning: 'One Publisher. Complete School Solution.',
-  siteUrl: 'https://kwalitypublications.com',
+  siteUrl: 'https://www.kwalitypublication.com',
   email: 'kwalitypublications@gmail.com',
 
   address: {
@@ -71,6 +71,7 @@ export const BUSINESS_CONFIG = {
 
   assets: {
     logo: '/assets/logo.jpeg',
+    logoSquare: '/assets/logo-square.png',
     heroDesktop: '/assets/hero-desktop-kids.png',
     heroMobile: '/assets/hero-mobile-kids.png',
   },

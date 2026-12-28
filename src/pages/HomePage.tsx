@@ -19,7 +19,7 @@ export function HomePage() {
     description:
       'Kwality Publications is an educational publishing company established in 2009 in Meerut, offering English and Hindi medium school books from Nursery to Class 8 (plus Class 9–10 Surbhi), along with AI Genie and digital learning solutions.',
     canonicalPath: '/',
-    jsonLd: buildFaqPageSchema(HOMEPAGE_FAQS, `${BUSINESS_CONFIG.siteUrl}/`),
+    jsonLd: buildFaqPageSchema(HOMEPAGE_FAQS.slice(0, 4), `${BUSINESS_CONFIG.siteUrl}/`),
   });
 
   return (

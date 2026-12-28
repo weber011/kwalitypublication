@@ -10,6 +10,8 @@ interface SectionDetailPageProps {
   pageTitle: string;
   metaDescription: string;
   canonicalPath: string;
+  keywords?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   children: ReactNode;
 }
 
@@ -18,12 +20,16 @@ export function SectionDetailPage({
   pageTitle,
   metaDescription,
   canonicalPath,
+  keywords,
+  jsonLd,
   children,
 }: SectionDetailPageProps) {
   useDocumentMeta({
     title: `${pageTitle} | ${BUSINESS_CONFIG.companyName}`,
     description: metaDescription,
     canonicalPath,
+    keywords,
+    jsonLd,
   });
 
   return (

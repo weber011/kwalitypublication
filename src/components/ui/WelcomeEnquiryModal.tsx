@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
+  MessageCircle,
   Phone,
   School,
-  Send,
   Sparkles,
   Store,
   Truck,
@@ -13,7 +14,11 @@ import {
   X,
 } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
-import { type QuickPopupEnquiryPayload } from '../../utils/whatsapp';
+import {
+  buildQuickPopupEnquiryMessage,
+  buildWhatsAppUrl,
+  type QuickPopupEnquiryPayload,
+} from '../../utils/whatsapp';
 import { CuteKidsGenieIcon } from './KidsAccents';
 
 interface WelcomeEnquiryModalProps {
@@ -44,25 +49,25 @@ function isValidIndianPhone(raw: string): boolean {
 }
 
 export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProps) {
-  const { addLead } = useSiteData();
+  const { contactConfig } = useSiteData();
   const [role, setRole] = useState<QuickPopupEnquiryPayload['role'] | ''>('');
   const [organizationName, setOrganizationName] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const handleClose = useCallback(() => {
-    if (submitted) {
+    if (whatsappUrl) {
       setRole('');
       setOrganizationName('');
       setName('');
       setPhone('');
-      setSubmitted(false);
+      setWhatsappUrl(null);
     }
     setErrors({});
     onClose();
-  }, [onClose, submitted]);
+  }, [onClose, whatsappUrl]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -102,14 +107,16 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
     }
 
     const normalizedPhone = normalizePhone(phone);
-    addLead({
+    const message = buildQuickPopupEnquiryMessage({
       role: role as QuickPopupEnquiryPayload['role'],
       organizationName: organizationName.trim(),
       name: name.trim(),
       phone: normalizedPhone,
     });
+    const url = buildWhatsAppUrl(message, contactConfig.whatsappDigits);
 
-    setSubmitted(true);
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const clearError = (field: string) => {
@@ -150,9 +157,9 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
           <div className="flex items-center gap-3 pr-9">
             <CuteKidsGenieIcon className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
             <div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#B91C1C] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#15803D] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                 <Sparkles className="h-3 w-3 text-[#FDE68A]" aria-hidden="true" />
-                <span>Quick Connect</span>
+                <span>WhatsApp Quick Connect</span>
               </span>
               <h2
                 id="welcome-enquiry-title"
@@ -161,7 +168,7 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
                 Welcome to Kwality!
               </h2>
               <p className="text-xs font-semibold text-[#374151]">
-                Tell us who you are for quick book &amp; dealership info.
+                Fill your details to send your enquiry directly on WhatsApp.
               </p>
             </div>
           </div>
@@ -169,21 +176,31 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
 
         {/* Form Body or Confirmation */}
         <div className="px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
-          {submitted ? (
+          {whatsappUrl ? (
             <div className="rounded-2xl border-2 border-[#15803D] bg-[#F0FDF4] p-5 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-[#15803D]" />
               <h3 className="mt-2.5 font-display text-lg font-bold text-[#111827]">
-                Thank You! Enquiry Submitted
+                WhatsApp Chat Ready!
               </h3>
               <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#374151]">
-                Your enquiry has been saved for the Kwality Publications team. Our representative
-                will connect with you shortly.
+                Your enquiry message is prepared for WhatsApp. If WhatsApp did not open
+                automatically, tap the button below.
               </p>
-              <div className="mt-4">
+              <div className="mt-4 space-y-2.5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#166534]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Open WhatsApp Chat</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="inline-flex min-h-[42px] w-full items-center justify-center rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#166534]"
+                  className="inline-flex min-h-[40px] w-full items-center justify-center rounded-full border-2 border-[#E5E7EB] bg-white px-5 py-2 text-xs font-extrabold text-[#374151] hover:border-[#B91C1C] hover:text-[#B91C1C]"
                 >
                   Continue to Website
                 </button>
@@ -224,7 +241,11 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
                         <span className="mt-1 truncate font-display text-[11px] font-bold sm:mt-1.5 sm:text-sm">
                           {opt.label}
                         </span>
-                        <span className={`mt-0.5 text-[9px] font-semibold leading-tight sm:text-[10px] ${active ? 'text-white/90' : 'text-[#4B5563]'}`}>
+                        <span
+                          className={`mt-0.5 text-[9px] font-semibold leading-tight sm:text-[10px] ${
+                            active ? 'text-white/90' : 'text-[#4B5563]'
+                          }`}
+                        >
                           {opt.caption}
                         </span>
                       </button>
@@ -358,10 +379,10 @@ export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProp
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="cta-shine inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#B91C1C] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(239,68,68,0.48)] transition-all hover:bg-[#DC2626]"
+                  className="cta-shine inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(22,163,74,0.45)] transition-all hover:bg-[#166534]"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Quick Enquiry</span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Send on WhatsApp</span>
                 </button>
 
                 <button

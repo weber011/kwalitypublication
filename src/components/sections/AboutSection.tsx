@@ -165,7 +165,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
                 {/* Established 2009 Badge */}
                 <div className="mb-6 flex items-center justify-between gap-4 border-b-2 border-dashed border-[#E5E7EB] pb-5">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-14 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#0D0709] p-1.5 ring-2 ring-[#B91C1C] shadow-xs">
+                    <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden">
                       <img
                         src={BUSINESS_CONFIG.assets.logo}
                         alt="Kwality Publications Crest"

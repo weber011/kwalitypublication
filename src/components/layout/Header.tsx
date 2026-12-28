@@ -134,7 +134,7 @@ export function Header() {
       }`}
     >
       <div className="rainbow-strip h-1 w-full" aria-hidden="true" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2.5 py-2 sm:gap-3 sm:px-6 sm:py-2.5 lg:px-8">
         <BrandLogo
           compact
           onClick={() => {
@@ -249,7 +249,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-[#B91C1C] text-white transition-colors hover:bg-[#991B1B] lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-[#B91C1C] text-white transition-colors hover:bg-[#991B1B] sm:h-11 sm:w-11 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -124,7 +124,7 @@ export function PublicationDetailPage() {
         : englishSeries.length + hindiSeries.length;
 
   return (
-    <main className="pt-20">
+    <main className="pt-22">
       {/* Compact Top Bar with Breadcrumb & Back */}
       <div className="border-b border-[#E2E8F0] bg-white py-3.5">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 lg:px-8">

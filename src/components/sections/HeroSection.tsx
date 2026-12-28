@@ -35,15 +35,15 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="hero-canvas relative flex min-h-[520px] items-center overflow-hidden border-b border-[#E5E7EB] bg-white pt-22 pb-10 sm:min-h-[600px] sm:pt-28 sm:pb-14 md:min-h-[580px] md:py-22 lg:min-h-[620px] lg:py-24"
+      className="hero-canvas relative flex min-h-[520px] items-center overflow-hidden border-b border-[#E5E7EB] bg-white pt-24 pb-10 sm:min-h-[600px] sm:pt-28 sm:pb-14 md:min-h-[580px] md:py-22 lg:min-h-[620px] lg:py-24"
     >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Left Hero Column — Section 1: More Crimson Red (#B91C1C / #DC2626) + subtle warm amber touch on Pure White */}
           <div className="text-center md:col-span-6 md:text-left lg:col-span-6">
-            <div className="cta-shine inline-flex items-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#B91C1C] px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.15em] text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] sm:text-xs">
+            <div className="cta-shine inline-flex items-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#B91C1C] px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] sm:text-xs">
               <Sparkles className="fluoro-spark h-3.5 w-3.5 text-[#FDE047]" aria-hidden="true" />
-              <span>Established {BUSINESS_CONFIG.establishedYear}</span>
+              <span>{BUSINESS_CONFIG.companyName} • Est. {BUSINESS_CONFIG.establishedYear}</span>
             </div>
 
             <h1 className="mt-4 font-display text-[2.25rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">

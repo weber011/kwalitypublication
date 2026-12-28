@@ -113,7 +113,7 @@ export function AboutPage() {
   });
 
   return (
-    <main className="pt-20">
+    <main className="pt-22">
       {/* Consistent Top Bar */}
       <div className="border-b border-[#E2E8F0] bg-white py-3.5">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 lg:px-8">
@@ -217,7 +217,7 @@ export function AboutPage() {
               <aside className="lg:col-span-5">
                 <div className="rounded-3xl border-2 border-[#DDD6FE] bg-[#FAF7FF] p-5 shadow-sm sm:p-6">
                   <div className="flex items-center gap-3.5 border-b-2 border-dashed border-[#C4B5FD] pb-4">
-                    <div className="flex h-12 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#0D0709] p-1.5 ring-2 ring-[#8B5CF6]">
+                    <div className="flex h-12 w-18 shrink-0 items-center justify-center overflow-hidden">
                       <img
                         src={BUSINESS_CONFIG.assets.logo}
                         alt="Kwality Publications logo"

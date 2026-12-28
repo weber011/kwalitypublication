@@ -70,7 +70,8 @@ export const BUSINESS_CONFIG = {
   },
 
   assets: {
-    logo: '/assets/logo.jpeg',
+    logo: '/assets/logo-emblem.png',
+    logoFull: '/assets/logo-transparent.png',
     logoSquare: '/assets/logo-square.png',
     heroDesktop: '/assets/hero-desktop-kids.png',
     heroMobile: '/assets/hero-mobile-kids.png',

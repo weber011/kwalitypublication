@@ -48,7 +48,7 @@ export function SocialMediaSection({ standalone = false }: { standalone?: boolea
   return (
     <section
       id="social-media"
-      className={standalone ? 'bg-white py-10 sm:py-16 lg:py-20' : 'border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16'}
+      className={standalone ? 'bg-white py-8 sm:py-12 lg:py-16' : 'border-b border-[#E5E7EB] bg-white py-6 sm:py-9'}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>

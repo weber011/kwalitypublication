@@ -74,8 +74,8 @@ export function CompleteSolutionSection({ standalone = false }: { standalone?: b
       aria-label="One Publisher Complete School Solution"
       className={
         standalone
-          ? 'relative overflow-hidden bg-white py-10 text-[#111827] sm:py-16 lg:py-20'
-          : 'relative overflow-hidden border-b border-[#E5E7EB] bg-white py-10 text-[#111827] sm:py-14 lg:py-16'
+          ? 'relative overflow-hidden bg-white py-8 text-[#111827] sm:py-12 lg:py-16'
+          : 'relative overflow-hidden border-b border-[#E5E7EB] bg-white py-6 text-[#111827] sm:py-9'
       }
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

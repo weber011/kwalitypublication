@@ -21,7 +21,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16"
+      className="relative overflow-hidden border-b border-[#E5E7EB] bg-white py-6 sm:py-9"
     >
       <PlayfulCloud className="kids-float pointer-events-none absolute -top-3 right-8 hidden h-16 w-28 text-[#E5E7EB] md:block" />
       <SparkleStar className="kids-float-delayed pointer-events-none absolute bottom-10 left-8 hidden h-7 w-7 text-[#EA580C] lg:block" />

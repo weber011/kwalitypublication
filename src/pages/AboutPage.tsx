@@ -59,10 +59,23 @@ export function AboutPage() {
 
   return (
     <main className="pt-20">
-      {/* Page Hero Banner */}
-      <section className="border-b border-[#E2E8F0] bg-white py-14 text-[#1E1B4B] sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Consistent Top Bar */}
+      <div className="border-b border-[#E2E8F0] bg-white py-3.5">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 lg:px-8">
           <Breadcrumb theme="light" items={[{ label: 'About Us' }]} />
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#C4B5FD] bg-white px-4 py-1.5 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Page Hero Banner */}
+      <section className="border-b border-[#E2E8F0] bg-white py-8 text-[#1E1B4B] sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#C4B5FD] bg-white px-4 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#5B21B6]">
               <KidsBookStackIcon className="h-4 w-4" />

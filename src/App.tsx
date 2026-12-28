@@ -1,4 +1,6 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { BUSINESS_CONFIG } from './config/business';
 import { SiteDataProvider } from './context/SiteDataContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -10,6 +12,7 @@ import { DigitalLearningSection } from './components/sections/DigitalLearningSec
 import { CompleteSolutionSection } from './components/sections/CompleteSolutionSection';
 import { GallerySection } from './components/sections/GallerySection';
 import { ReviewsSection } from './components/sections/ReviewsSection';
+import { FaqSection } from './components/sections/FaqSection';
 import { DealerEnquiryForm } from './components/sections/DealerEnquiryForm';
 import { ContactSection } from './components/sections/ContactSection';
 import { SocialMediaSection } from './components/sections/SocialMediaSection';
@@ -27,6 +30,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 function AppShell() {
   const { pathname } = useLocation();
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isHomePage = pathname === '/';
 
   if (isAdminRoute) {
     return (
@@ -194,10 +198,40 @@ function AppShell() {
                 </SectionDetailPage>
               }
             />
+            <Route
+              path="/faq"
+              element={
+                <SectionDetailPage
+                  breadcrumbLabel="FAQs"
+                  pageTitle="Frequently Asked Questions"
+                  metaDescription="Answers about Kwality Publications English and Hindi Medium school books, PDF catalogues, AI Genie digital learning tools, and dealership partnerships."
+                  canonicalPath="/faq"
+                >
+                  <FaqSection standalone />
+                </SectionDetailPage>
+              }
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
-      <Footer />
+      {isHomePage ? (
+        <Footer />
+      ) : (
+        <footer className="border-t border-[#E5E7EB] bg-white py-5">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#C4B5FD] bg-[#FAF7FF] px-4 py-2 text-xs font-extrabold text-[#5B21B6] transition-colors hover:bg-[#EFE7FF]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Home</span>
+            </Link>
+            <p className="text-xs font-semibold text-[#4B5563]">
+              © {new Date().getFullYear()} {BUSINESS_CONFIG.companyName}
+            </p>
+          </div>
+        </footer>
+      )}
       <FloatingWhatsApp />
     </div>
   );

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronDown, Download } from 'lucide-react';
+import { BookOpen, Download } from 'lucide-react';
 import { type BookProduct } from '../../data/catalogue';
 import { useSiteData } from '../../context/SiteDataContext';
 import { useResolvedMediaUrl } from '../../utils/mediaDb';
@@ -9,8 +9,6 @@ import { SeriesDownloadModal } from './SeriesDownloadModal';
 interface MediumSeriesSectionProps {
   mode?: 'both' | 'english' | 'hindi';
   compact?: boolean;
-  collapsible?: boolean;
-  defaultOpen?: boolean;
 }
 
 interface MediumGroupConfig {
@@ -134,28 +132,9 @@ function SeriesCard({
 export function MediumSeriesSection({
   mode = 'both',
   compact = false,
-  collapsible = false,
-  defaultOpen = true,
 }: MediumSeriesSectionProps) {
   const { englishSeries, hindiSeries } = useSiteData();
   const [downloadSeries, setDownloadSeries] = useState<BookProduct | null>(null);
-  const [openMap, setOpenMap] = useState<Record<'english' | 'hindi', boolean>>({
-    english: mode === 'english' ? true : defaultOpen,
-    hindi: mode === 'hindi' ? true : defaultOpen,
-  });
-
-  useEffect(() => {
-    if (!collapsible) return;
-    if (mode === 'english') {
-      setOpenMap((prev) => ({ ...prev, english: true }));
-    } else if (mode === 'hindi') {
-      setOpenMap((prev) => ({ ...prev, hindi: true }));
-    }
-  }, [mode, collapsible]);
-
-  const toggleGroup = (key: 'english' | 'hindi') => {
-    setOpenMap((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   const visibleGroups = buildMediumGroups(englishSeries, hindiSeries).filter(
     (g) => mode === 'both' || g.key === mode
@@ -164,106 +143,54 @@ export function MediumSeriesSection({
   return (
     <>
       <div className="space-y-4 sm:space-y-6">
-        {visibleGroups.map((group) => {
-          const isOpen = collapsible ? openMap[group.key] : true;
-
-          return (
-            <div
-              key={group.key}
-              className={`rounded-3xl border-2 p-3.5 transition-all sm:p-5 lg:p-6 ${group.wrapperClass}`}
-            >
-              {collapsible ? (
-                <button
-                  type="button"
-                  onClick={() => toggleGroup(group.key)}
-                  aria-expanded={isOpen}
-                  className={`flex w-full items-center justify-between gap-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
-                    isOpen ? 'border-b border-black/10 pb-3 sm:pb-4' : ''
-                  }`}
+        {visibleGroups.map((group) => (
+          <div
+            key={group.key}
+            className={`rounded-3xl border-2 p-3.5 transition-all sm:p-5 lg:p-6 ${group.wrapperClass}`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-black/10 pb-3 sm:pb-4">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-2xs ${group.badgeClass}`}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-2xs sm:h-10 sm:w-10 ${group.badgeClass}`}
-                    >
-                      <BookOpen className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3
-                          className="font-display text-base font-bold leading-tight sm:text-lg lg:text-xl"
-                          style={{ color: group.accentHex }}
-                        >
-                          {group.title}
-                        </h3>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold shadow-2xs sm:text-[11px] ${group.badgeClass}`}
-                        >
-                          {group.items.length} Book Series
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] font-semibold text-[#4B5563] sm:text-xs">
-                        {isOpen ? 'Tap to collapse series list' : group.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ${group.badgeClass} ${
-                      isOpen ? 'rotate-180' : 'rotate-0'
-                    }`}
-                    aria-hidden="true"
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3
+                    className="font-display text-base font-bold leading-tight sm:text-lg lg:text-xl"
+                    style={{ color: group.accentHex }}
                   >
-                    <ChevronDown className="h-5 w-5" />
-                  </span>
-                </button>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-black/10 pb-3 sm:pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-2xs ${group.badgeClass}`}
-                    >
-                      <BookOpen className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3
-                        className="font-display text-base font-bold leading-tight sm:text-lg lg:text-xl"
-                        style={{ color: group.accentHex }}
-                      >
-                        {group.title}
-                      </h3>
-                      <p className="text-[11px] font-semibold text-[#4B5563] sm:text-xs">
-                        {group.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-extrabold shadow-2xs ${group.badgeClass}`}
-                  >
-                    {group.items.length} Book Series
-                  </span>
+                    {group.title}
+                  </h3>
+                  <p className="text-[11px] font-semibold text-[#4B5563] sm:text-xs">
+                    {group.subtitle}
+                  </p>
                 </div>
-              )}
+              </div>
 
-              {isOpen && (
-                <div
-                  className={`mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 ${
-                    compact ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
-                  }`}
-                >
-                  {group.items.map((series) => (
-                    <SeriesCard
-                      key={series.slug}
-                      series={series}
-                      group={group}
-                      onOpenDownload={setDownloadSeries}
-                    />
-                  ))}
-                </div>
-              )}
+              <span
+                className={`rounded-full px-3 py-1 text-[11px] font-extrabold shadow-2xs ${group.badgeClass}`}
+              >
+                {group.items.length} Book Series
+              </span>
             </div>
-          );
-        })}
+
+            <div
+              className={`mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 ${
+                compact ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+              }`}
+            >
+              {group.items.map((series) => (
+                <SeriesCard
+                  key={series.slug}
+                  series={series}
+                  group={group}
+                  onOpenDownload={setDownloadSeries}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       <SeriesDownloadModal series={downloadSeries} onClose={() => setDownloadSeries(null)} />

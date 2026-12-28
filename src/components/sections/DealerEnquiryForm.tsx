@@ -758,7 +758,7 @@ export function DealerEnquiryForm({ embeddedOnDetailPage = false }: DealerEnquir
   return (
     <section
       id="enquiry-form"
-      className={embeddedOnDetailPage ? 'bg-white py-4' : 'border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16'}
+      className={embeddedOnDetailPage ? 'bg-white py-4' : 'border-b border-[#E5E7EB] bg-white py-6 sm:py-9'}
     >
       <div className={embeddedOnDetailPage ? '' : 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8'}>
         {!embeddedOnDetailPage && (

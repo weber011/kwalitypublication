@@ -10,7 +10,7 @@ import { BrandLogo } from '../ui/BrandLogo';
 const NAV_LINKS = [
   { label: 'Home', sectionId: 'hero', path: '/' },
   { label: 'About Us', sectionId: '', path: '/about' },
-  { label: 'Our Products', sectionId: 'publications', path: '/#publications' },
+  { label: 'Our Products', sectionId: '', path: '/publications' },
   { label: 'Digital Learning', sectionId: '', path: '/digital-learning' },
   { label: 'Gallery', sectionId: '', path: '/gallery' },
   { label: 'Reviews', sectionId: '', path: '/reviews' },

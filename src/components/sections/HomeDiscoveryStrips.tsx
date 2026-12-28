@@ -1,15 +1,10 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
 import { useSiteData } from '../../context/SiteDataContext';
-import { MediumSeriesSection } from '../ui/MediumSeriesSection';
-
-type FeaturedMediumTab = 'both' | 'english' | 'hindi';
 
 /* Section 2: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
 export function HomeDiscoveryStrips() {
-  const [mediumTab, setMediumTab] = useState<FeaturedMediumTab>('both');
   const { englishSeries, hindiSeries } = useSiteData();
 
   return (
@@ -108,68 +103,75 @@ export function HomeDiscoveryStrips() {
           </div>
         </div>
 
-        {/* Separated English Medium & Hindi Medium Book Series */}
-        <div className="mt-8 border-t border-[#E5E7EB] pt-7 sm:mt-10 sm:pt-8">
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Separated English Medium & Hindi Medium Book Series (Page-by-Page Portals) */}
+        <div className="mt-7 border-t border-[#E5E7EB] pt-6 sm:mt-9 sm:pt-7">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-lg font-bold text-[#111827] sm:text-xl">
                 Our Book Series — <span className="text-[#1E3A8A]">English Medium</span> &amp;{' '}
                 <span className="text-[#BE185D]">Hindi Medium</span>
               </h3>
               <p className="mt-0.5 text-xs font-semibold text-[#4B5563]">
-                Browse every series separated clearly by medium. Click Download to get the
-                catalogue or order form PDF.
+                Select a medium below to open its dedicated page with all series &amp; PDF downloads.
               </p>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filter Featured Series by medium"
-              className="flex flex-wrap items-center gap-2"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mediumTab === 'both'}
-                onClick={() => setMediumTab('both')}
-                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
-                  mediumTab === 'both'
-                    ? 'bg-[#111827] text-white shadow-xs'
-                    : 'border border-[#CBD5E1] bg-white text-[#374151] hover:border-[#111827]'
-                }`}
-              >
-                All Series ({englishSeries.length + hindiSeries.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mediumTab === 'english'}
-                onClick={() => setMediumTab('english')}
-                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
-                  mediumTab === 'english'
-                    ? 'bg-[#1E3A8A] text-white shadow-xs'
-                    : 'border border-[#93C5FD] bg-[#EFF6FF] text-[#1E3A8A] hover:bg-[#DBEAFE]'
-                }`}
-              >
-                English Medium ({englishSeries.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mediumTab === 'hindi'}
-                onClick={() => setMediumTab('hindi')}
-                className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all ${
-                  mediumTab === 'hindi'
-                    ? 'bg-[#BE185D] text-white shadow-xs'
-                    : 'border border-[#F9A8D4] bg-[#FDF2F8] text-[#BE185D] hover:bg-[#FCE7F3]'
-                }`}
-              >
-                Hindi Medium ({hindiSeries.length})
-              </button>
             </div>
           </div>
 
-          <MediumSeriesSection mode={mediumTab} compact collapsible defaultOpen={false} />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+            <Link
+              to="/publications/english-medium"
+              className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-[#1E3A8A] bg-[#F8FAFF] p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgba(30,58,138,0.28)] sm:rounded-3xl sm:p-5"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E3A8A] text-white shadow-2xs">
+                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-display text-base font-bold text-[#1E3A8A] sm:text-lg">
+                      English Medium Series
+                    </span>
+                    <span className="rounded-full bg-[#1E3A8A] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                      {englishSeries.length} Series
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-semibold text-[#374151]">
+                    Complete English Medium series, catalogues &amp; order forms
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-white transition-colors group-hover:bg-[#BE185D]">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              to="/publications/hindi-medium"
+              className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-[#BE185D] bg-[#FFF8FB] p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-8px_rgba(190,24,93,0.28)] sm:rounded-3xl sm:p-5"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#BE185D] text-white shadow-2xs">
+                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-display text-base font-bold text-[#BE185D] sm:text-lg">
+                      Hindi Medium Series
+                    </span>
+                    <span className="rounded-full bg-[#BE185D] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                      {hindiSeries.length} Series
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-semibold text-[#374151]">
+                    Complete Hindi Medium series, catalogues &amp; order forms
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#BE185D] text-white transition-colors group-hover:bg-[#1E3A8A]">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

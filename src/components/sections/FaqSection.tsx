@@ -1,17 +1,19 @@
-import { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import { HOMEPAGE_FAQS } from '../../data/faq';
+import { MobileDropdown } from '../ui/MobileDropdown';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
-export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+export function FaqSection({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-b border-[#E5E7EB] bg-white py-10 sm:py-14 lg:py-16"
+      className={
+        standalone
+          ? 'bg-white py-8 sm:py-12 lg:py-16'
+          : 'border-b border-[#E5E7EB] bg-white py-6 sm:py-9'
+      }
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -27,52 +29,37 @@ export function FaqSection() {
           />
         </Reveal>
 
-        <div className="mt-8 space-y-3">
-          {HOMEPAGE_FAQS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
+        <MobileDropdown
+          sectionId="faq"
+          to="/faq"
+          standalone={standalone}
+          label="View All Frequently Asked Questions"
+          sublabel="Books, PDF catalogues, AI Genie & dealership answers"
+          badge={`${HOMEPAGE_FAQS.length} FAQs`}
+          icon={<HelpCircle className="h-5 w-5" aria-hidden="true" />}
+          variant="combo4"
+        >
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 md:grid-cols-2">
+            {HOMEPAGE_FAQS.map((item) => (
               <article
                 key={item.question}
-                className={`overflow-hidden rounded-2xl border-2 bg-white transition-colors ${
-                  isOpen ? 'border-[#1D4ED8] shadow-sm' : 'border-[#E2E8F0] hover:border-[#93C5FD]'
-                }`}
+                className="flex flex-col rounded-2xl border-2 border-[#E2E8F0] bg-white p-4 shadow-2xs transition-colors hover:border-[#93C5FD] sm:p-5"
               >
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:px-6"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                          isOpen ? 'bg-[#1D4ED8] text-white' : 'bg-[#EFF6FF] text-[#1D4ED8]'
-                        }`}
-                      >
-                        <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-display text-sm font-bold leading-snug text-[#111827] sm:text-base">
-                        {item.question}
-                      </span>
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#1D4ED8] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : 'rotate-0'
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
-                {isOpen && (
-                  <div className="border-t border-[#E2E8F0] bg-[#F8FAFF] px-4 py-3.5 text-xs font-medium leading-relaxed text-[#334155] sm:px-6 sm:text-sm">
-                    {item.answer}
-                  </div>
-                )}
+                <div className="flex items-start gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
+                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-sm font-bold leading-snug text-[#111827] sm:text-base">
+                    {item.question}
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-xs font-medium leading-relaxed text-[#334155] sm:text-sm">
+                  {item.answer}
+                </p>
               </article>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </MobileDropdown>
       </div>
     </section>
   );

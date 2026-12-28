@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, PlayCircle, Sparkles, Star, Wand2, Award } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../../config/business';
 import { CATALOGUE_CATEGORIES } from '../../data/catalogue';
-import { scrollToSectionAndOpen } from '../../utils/sectionNavigation';
 import { CuteKidsGenieIcon, SparkleStar } from '../ui/KidsAccents';
 
 const HERO_STATIC_BOOKS = [
@@ -33,14 +32,10 @@ const HERO_STATIC_BOOKS = [
 ];
 
 export function HeroSection() {
-  const scrollToSection = (id: string) => {
-    scrollToSectionAndOpen(id);
-  };
-
   return (
     <section
       id="hero"
-      className="hero-canvas relative flex min-h-[580px] items-center overflow-hidden border-b border-[#E5E7EB] bg-white pt-24 pb-14 sm:min-h-[620px] sm:pt-28 sm:pb-16 md:min-h-[590px] md:py-24 lg:min-h-[630px] lg:py-24"
+      className="hero-canvas relative flex min-h-[520px] items-center overflow-hidden border-b border-[#E5E7EB] bg-white pt-22 pb-10 sm:min-h-[600px] sm:pt-28 sm:pb-14 md:min-h-[580px] md:py-22 lg:min-h-[620px] lg:py-24"
     >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
@@ -66,15 +61,14 @@ export function HeroSection() {
 
             {/* Primary Glowing Red & Secondary Fluorescent Crimson Pills */}
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
-              <button
-                type="button"
-                onClick={() => scrollToSection('publications')}
+              <Link
+                to="/publications"
                 className="cta-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#991B1B] bg-[#DC2626] px-6 py-3 text-sm font-extrabold text-white shadow-[0_0_22px_rgba(239,68,68,0.48)] transition-all hover:bg-[#EF4444] hover:shadow-[0_0_28px_rgba(244,63,94,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] sm:w-auto"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>Explore Our Books</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </Link>
 
               <Link
                 to="/gallery"

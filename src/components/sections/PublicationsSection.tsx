@@ -55,7 +55,7 @@ const CATEGORY_THEMES: Record<
   },
 };
 
-export function PublicationsSection() {
+export function PublicationsSection({ standalone = false }: { standalone?: boolean }) {
   const [activeFilter, setActiveFilter] = useState<CatalogueFilterKey>('all');
 
   const filteredCategories = CATALOGUE_CATEGORIES.filter((cat) =>
@@ -67,7 +67,11 @@ export function PublicationsSection() {
   return (
     <section
       id="publications"
-      className="bg-gradient-to-b from-[#E4F8FF] via-[#EEFFEA] to-[#F7FFF6] py-10 sm:py-16 lg:py-24"
+      className={
+        standalone
+          ? 'bg-white py-8 sm:py-12'
+          : 'bg-gradient-to-b from-[#E4F8FF] via-[#EEFFEA] to-[#F7FFF6] py-6 sm:py-10'
+      }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -85,6 +89,8 @@ export function PublicationsSection() {
 
         <MobileDropdown
           sectionId="publications"
+          to="/publications"
+          standalone={standalone}
           label="All Categories"
           sublabel="Nursery to Class 8 • English & Hindi Medium"
           badge={`${CATALOGUE_CATEGORIES.length} Categories`}

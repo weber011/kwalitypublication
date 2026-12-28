@@ -244,7 +244,7 @@ export function MobileDropdown({
   // Portal Link Card mode: opens a new page instead of dropdown toggle
   if (to) {
     return (
-      <div className={`mx-auto mt-6 max-w-3xl ${className}`}>
+      <div className={`mx-auto mt-4 max-w-3xl sm:mt-5 ${className}`}>
         <Link
           to={to}
           className={`group flex w-full items-center justify-between gap-2.5 rounded-2xl border-2 px-3.5 py-3.5 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] sm:gap-4 sm:rounded-3xl sm:px-6 sm:py-5 ${styles.button}`}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -16,7 +16,10 @@ import { useSiteData } from '../../context/SiteDataContext';
 import { type QuickPopupEnquiryPayload } from '../../utils/whatsapp';
 import { CuteKidsGenieIcon } from './KidsAccents';
 
-let dismissedDuringPageVisit = false;
+interface WelcomeEnquiryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
 
 const ROLE_OPTIONS: {
   value: QuickPopupEnquiryPayload['role'];
@@ -40,9 +43,8 @@ function isValidIndianPhone(raw: string): boolean {
   return /^[6-9]\d{9}$/.test(normalizePhone(raw));
 }
 
-export function WelcomeEnquiryModal() {
+export function WelcomeEnquiryModal({ isOpen, onClose }: WelcomeEnquiryModalProps) {
   const { addLead } = useSiteData();
-  const [isOpen, setIsOpen] = useState(false);
   const [role, setRole] = useState<QuickPopupEnquiryPayload['role'] | ''>('');
   const [organizationName, setOrganizationName] = useState('');
   const [name, setName] = useState('');
@@ -50,20 +52,17 @@ export function WelcomeEnquiryModal() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    if (dismissedDuringPageVisit) return;
-
-    const timer = window.setTimeout(() => {
-      setIsOpen(true);
-    }, 550);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const handleClose = () => {
-    setIsOpen(false);
-    dismissedDuringPageVisit = true;
-  };
+  const handleClose = useCallback(() => {
+    if (submitted) {
+      setRole('');
+      setOrganizationName('');
+      setName('');
+      setPhone('');
+      setSubmitted(false);
+    }
+    setErrors({});
+    onClose();
+  }, [onClose, submitted]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -72,7 +71,7 @@ export function WelcomeEnquiryModal() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen]);
+  }, [isOpen, handleClose]);
 
   if (!isOpen) return null;
 
@@ -111,7 +110,6 @@ export function WelcomeEnquiryModal() {
     });
 
     setSubmitted(true);
-    dismissedDuringPageVisit = true;
   };
 
   const clearError = (field: string) => {

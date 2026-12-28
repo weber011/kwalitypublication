@@ -227,6 +227,16 @@ export function Footer() {
               </li>
             </ul>
 
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#B91C1C] bg-[#FEF2F2] px-3.5 py-1.5 text-xs font-extrabold text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white"
+              >
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Full Contact &amp; Location Map</span>
+              </Link>
+            </div>
+
             {/* Social Media Links */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <a

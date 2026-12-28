@@ -5,7 +5,6 @@ import { HeroSection } from '../components/sections/HeroSection';
 import { HomeDiscoveryStrips } from '../components/sections/HomeDiscoveryStrips';
 import { TrustHighlightsSection } from '../components/sections/TrustHighlightsSection';
 import { AboutSection } from '../components/sections/AboutSection';
-import { JourneySection } from '../components/sections/JourneySection';
 import { AchievementsSection } from '../components/sections/AchievementsSection';
 import { DigitalLearningSection } from '../components/sections/DigitalLearningSection';
 import { CompleteSolutionSection } from '../components/sections/CompleteSolutionSection';
@@ -13,10 +12,6 @@ import { GallerySection } from '../components/sections/GallerySection';
 import { ReviewsSection } from '../components/sections/ReviewsSection';
 import { FaqSection } from '../components/sections/FaqSection';
 import { BecomeDealerSection } from '../components/sections/BecomeDealerSection';
-import { DealerEnquiryForm } from '../components/sections/DealerEnquiryForm';
-import { ContactSection } from '../components/sections/ContactSection';
-import { SocialMediaSection } from '../components/sections/SocialMediaSection';
-import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 
 export function HomePage() {
   useDocumentMeta({
@@ -33,7 +28,6 @@ export function HomePage() {
       <HomeDiscoveryStrips />
       <TrustHighlightsSection />
       <AboutSection />
-      <JourneySection />
       <AchievementsSection />
       <DigitalLearningSection />
       <CompleteSolutionSection />
@@ -41,10 +35,6 @@ export function HomePage() {
       <ReviewsSection />
       <FaqSection />
       <BecomeDealerSection />
-      <DealerEnquiryForm />
-      <ContactSection />
-      <SocialMediaSection />
-      <FinalCtaSection />
     </main>
   );
 }

@@ -49,33 +49,48 @@ export function BecomeDealerSection({ standalone = false }: { standalone?: boole
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {!standalone && (
-          <div className="mx-auto max-w-3xl text-center">
+        {!standalone ? (
+          <div className="mx-auto max-w-3xl rounded-3xl border-2 border-[#9D174D] bg-white p-5 text-center shadow-sm sm:p-7">
             <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#78350F] bg-[#9D174D] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white">
               <Handshake className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-              <span>YOUR CITY. YOUR DEALERSHIP.</span>
+              <span>Dealer Information</span>
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl">
-              Become an <span className="text-[#9D174D]">Authorized</span>{' '}
-              <span className="text-[#78350F]">Dealer</span>
+            <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[#111827] sm:text-3xl">
+              Partner as a <span className="text-[#9D174D]">Dealer</span> or{' '}
+              <span className="text-[#78350F]">School</span>
             </h2>
-            <p className="mt-2 text-sm font-semibold text-[#374151] sm:text-base">
-              Explore partner roles as a book distributor, wholesaler, retailer, or school partner
-              with dedicated dealership support.
+            <p className="mt-2 text-xs font-semibold text-[#374151] sm:text-sm">
+              Distributors, wholesalers, booksellers, and schools can view full partnership
+              benefits or submit a quick dealership enquiry on our dedicated pages.
             </p>
+            <div className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
+              <Link
+                to="/dealership"
+                className="cta-shine inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#9D174D] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#BE185D] sm:w-auto sm:text-sm"
+              >
+                <span>View Full Dealer Details</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/enquiry"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#78350F] bg-white px-5 py-2.5 text-xs font-extrabold text-[#78350F] transition-colors hover:bg-[#78350F] hover:text-white sm:w-auto sm:text-sm"
+              >
+                <span>Open Enquiry Form</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        )}
-
-        <MobileDropdown
-          sectionId="become-dealer"
-          to="/dealership"
-          standalone={standalone}
-          label="Become an Authorized Dealer"
-          sublabel="Partner benefits, roles & dealership phone numbers"
-          badge="Partner With Us"
-          icon={<Handshake className="h-5 w-5" aria-hidden="true" />}
-          variant="combo10"
-        >
+        ) : (
+          <MobileDropdown
+            sectionId="become-dealer"
+            to="/dealership"
+            standalone={standalone}
+            label="Become an Authorized Dealer"
+            sublabel="Partner benefits, roles & dealership phone numbers"
+            badge="Partner With Us"
+            icon={<Handshake className="h-5 w-5" aria-hidden="true" />}
+            variant="combo10"
+          >
           <div className="mt-6 grid grid-cols-1 gap-8 md:mt-0 lg:grid-cols-12 lg:items-center lg:gap-10">
             <Reveal className="lg:col-span-7">
               <div className="rounded-3xl border-2 border-[#9D174D] bg-white p-6 shadow-md sm:p-8">
@@ -199,6 +214,7 @@ export function BecomeDealerSection({ standalone = false }: { standalone?: boole
             </Reveal>
           </div>
         </MobileDropdown>
+        )}
       </div>
     </section>
   );

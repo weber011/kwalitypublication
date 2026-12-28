@@ -115,15 +115,15 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Customer Reviews & Testimonials"
+            eyebrow="Customer Reviews"
             accent="combo9"
             title={
               <>
-                What Our <span className="text-[#15803D]">Customers</span>{' '}
-                <span className="text-[#6D28D9]">Say</span>
+                Selected <span className="text-[#15803D]">Customer</span>{' '}
+                <span className="text-[#6D28D9]">Reviews</span>
               </>
             }
-            subtitle="Trusted by Schools, Booksellers and Educational Partners."
+            subtitle="Verified Google and Justdial testimonials from schools, booksellers, and educational partners."
           />
         </Reveal>
 
@@ -131,8 +131,8 @@ export function ReviewsSection({ standalone = false }: { standalone?: boolean })
           sectionId="reviews"
           to="/reviews"
           standalone={standalone}
-          label="See Our Reviews"
-          sublabel="View verified Google & Justdial customer screenshots"
+          label="View Selected Reviews"
+          sublabel="Verified Google & Justdial customer screenshots"
           badge={`${REVIEW_SCREENSHOTS.length} Reviews`}
           icon={<Star className="h-5 w-5" aria-hidden="true" />}
           variant="combo9"

@@ -33,8 +33,8 @@ export function FaqSection({ standalone = false }: { standalone?: boolean }) {
           sectionId="faq"
           to="/faq"
           standalone={standalone}
-          label="View All Frequently Asked Questions"
-          sublabel="Books, PDF catalogues, AI Genie & dealership answers"
+          label="Essential Questions & Answers"
+          sublabel="Books, PDF catalogues & AI Genie quick answers"
           badge={`${HOMEPAGE_FAQS.length} FAQs`}
           icon={<HelpCircle className="h-5 w-5" aria-hidden="true" />}
           variant="combo4"

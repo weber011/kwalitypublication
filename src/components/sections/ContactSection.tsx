@@ -1,5 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, Send } from 'lucide-react';
+import {
+  ArrowRight,
+  Compass,
+  ExternalLink,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
+  Send,
+  Youtube,
+} from 'lucide-react';
 import { BUSINESS_CONFIG } from '../../config/business';
 import { useSiteData } from '../../context/SiteDataContext';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
@@ -246,6 +259,53 @@ export function ContactSection({ standalone = false, focusMap = false }: Contact
                     <Send className="h-4 w-4" />
                     <span>Send Enquiry</span>
                   </Link>
+                </div>
+
+                {/* Official Social Media Links inside Contact Page */}
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] pt-4">
+                  <span className="mr-1 text-xs font-extrabold uppercase tracking-wider text-[#374151]">
+                    Follow Us:
+                  </span>
+                  <a
+                    href={BUSINESS_CONFIG.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kwality Publications on Facebook"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-[#1D4ED8] bg-white px-2.5 text-xs font-extrabold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8] hover:text-white"
+                  >
+                    <Facebook className="h-3.5 w-3.5" />
+                    <span>Facebook</span>
+                  </a>
+                  <a
+                    href={BUSINESS_CONFIG.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kwality Publications on Instagram"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-[#BE185D] bg-white px-2.5 text-xs font-extrabold text-[#BE185D] transition-colors hover:bg-[#BE185D] hover:text-white"
+                  >
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>Instagram</span>
+                  </a>
+                  <a
+                    href={BUSINESS_CONFIG.social.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kwality Publications on YouTube"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-[#B91C1C] bg-white px-2.5 text-xs font-extrabold text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white"
+                  >
+                    <Youtube className="h-3.5 w-3.5" />
+                    <span>YouTube</span>
+                  </a>
+                  <a
+                    href={BUSINESS_CONFIG.social.justdial}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kwality Publications on Justdial"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-[#78350F] bg-white px-2.5 text-xs font-extrabold text-[#78350F] transition-colors hover:bg-[#78350F] hover:text-white"
+                  >
+                    <Compass className="h-3.5 w-3.5" />
+                    <span>Justdial</span>
+                  </a>
                 </div>
               </div>
             </Reveal>

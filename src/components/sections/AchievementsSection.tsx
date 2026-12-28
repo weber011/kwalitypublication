@@ -86,23 +86,51 @@ export function AchievementsSection({ standalone = false }: { standalone?: boole
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Our Achievements"
+            eyebrow="Achievements"
             accent="combo5"
             title={
               <>
-                Our Commitment to <span className="text-[#BE185D]">Excellence</span>
+                Key <span className="text-[#BE185D]">Milestones</span> &amp;{' '}
+                <span className="text-[#78350F]">Reach</span>
               </>
             }
-            subtitle="Every publication and partnership reflects years of academic integrity, thoughtful design, and dependable service."
+            subtitle={
+              standalone
+                ? 'Every publication and partnership reflects years of academic integrity, thoughtful design, and dependable service.'
+                : '16+ years of educational publishing, Nursery–Class 8 bilingual coverage, and Pan-India school distribution.'
+            }
           />
         </Reveal>
+
+        {!standalone && (
+          <div className="mx-auto mt-4 grid max-w-4xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {[
+              { label: 'Established', value: 'Since 2009' },
+              { label: 'Book Range', value: 'Nursery – Class 8' },
+              { label: 'Mediums', value: 'English & Hindi' },
+              { label: 'Network', value: 'Pan-India' },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border-2 border-[#DDD6FE] bg-[#FAF7FF] px-3 py-2.5 text-center"
+              >
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#5B527A]">
+                  {stat.label}
+                </p>
+                <p className="mt-0.5 font-display text-sm font-bold text-[#BE185D] sm:text-base">
+                  {stat.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <MobileDropdown
           sectionId="achievements"
           to="/achievements"
           standalone={standalone}
-          label="All Achievements"
-          sublabel="View all 9 commitment & excellence milestones"
+          label="View All Achievements"
+          sublabel="Explore all 9 academic & distribution milestones"
           badge={`${ACHIEVEMENTS.length} Milestones`}
           icon={<Award className="h-5 w-5" aria-hidden="true" />}
           variant="combo5"

@@ -1,19 +1,19 @@
 import { Award, BookOpen, Globe2, Languages, Layers } from 'lucide-react';
 import { Reveal } from '../ui/Reveal';
 
-/* Section 2 matching cards: Dark Pink (#BE185D) + Dark Blue (#1E3A8A) on Pure White */
+/* Section 2 matching cards: Why Kwality (Merged Our Commitment & Core Pillars) */
 const BRAND_HIGHLIGHTS = [
   {
     icon: Award,
-    title: 'Established in 2009',
-    subtitle: 'Trusted Educational Legacy',
+    title: 'Trusted Legacy (2009)',
+    subtitle: '16+ Years of Academic Integrity',
     cardClass: 'border-[#BE185D] bg-white hover:border-[#EC4899] hover:shadow-[0_0_22px_rgba(236,72,153,0.42)]',
     iconClass: 'fluoro-spark bg-[#BE185D] text-white shadow-[0_0_14px_rgba(236,72,153,0.45)]',
   },
   {
     icon: BookOpen,
     title: 'Nursery to Class 8',
-    subtitle: 'Complete Academic Range',
+    subtitle: 'NEP 2020 & NCF 2023 Aligned',
     cardClass: 'border-[#1E3A8A] bg-white hover:border-[#3B82F6] hover:shadow-[0_0_22px_rgba(59,130,246,0.42)]',
     iconClass: 'fluoro-spark bg-[#1E3A8A] text-white shadow-[0_0_14px_rgba(59,130,246,0.45)]',
   },
@@ -27,14 +27,14 @@ const BRAND_HIGHLIGHTS = [
   {
     icon: Globe2,
     title: 'Pan-India Distribution',
-    subtitle: 'Serving Schools & Booksellers',
+    subtitle: 'Reliable Supply & Support',
     cardClass: 'border-[#1E3A8A] bg-white hover:border-[#3B82F6] hover:shadow-[0_0_22px_rgba(59,130,246,0.42)]',
     iconClass: 'fluoro-spark bg-[#1E3A8A] text-white shadow-[0_0_14px_rgba(59,130,246,0.45)]',
   },
   {
     icon: Layers,
     title: 'Complete School Solution',
-    subtitle: 'Books + Digital + AI Ecosystem',
+    subtitle: 'Print Books + Digital + AI Genie',
     cardClass: 'border-[#BE185D] bg-white hover:border-[#EC4899] hover:shadow-[0_0_22px_rgba(236,72,153,0.42)]',
     iconClass: 'fluoro-spark bg-[#9D174D] text-white shadow-[0_0_14px_rgba(236,72,153,0.45)]',
   },
@@ -43,10 +43,19 @@ const BRAND_HIGHLIGHTS = [
 export function TrustHighlightsSection() {
   return (
     <section
-      aria-label="Brand Highlights"
-      className="relative z-20 border-b border-[#E5E7EB] bg-white py-5 text-[#111827] sm:py-8"
+      aria-label="Why Kwality Publications"
+      className="relative z-20 border-b border-[#E5E7EB] bg-white py-6 text-[#111827] sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-4 text-center sm:mb-5">
+          <span className="inline-block rounded-full border border-[#BE185D]/40 bg-[#FDF2F8] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#BE185D]">
+            Why Kwality
+          </span>
+          <h2 className="mt-1.5 font-display text-xl font-bold text-[#111827] sm:text-2xl">
+            Our Commitment to <span className="text-[#BE185D]">Quality</span> &amp;{' '}
+            <span className="text-[#1E3A8A]">Schools</span>
+          </h2>
+        </div>
         <Reveal>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-5 lg:gap-5">
             {BRAND_HIGHLIGHTS.map((item, idx) => {

@@ -27,33 +27,43 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
       <SparkleStar className="kids-float-delayed pointer-events-none absolute bottom-10 left-8 hidden h-7 w-7 text-[#EA580C] lg:block" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section 3: Orange (#EA580C) + Red (#B91C1C) on Pure White */}
-        {!standalone && (
+        {/* Merged Brand Message & About Us Summary on Homepage (2–3 concise lines + Read More) */}
+        {!standalone ? (
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#B91C1C] bg-[#EA580C] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-2xs">
               <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
               <span>About Kwality Publications</span>
             </div>
-            <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl">
-              Education That <span className="text-[#EA580C]">Builds</span>{' '}
-              <span className="text-[#B91C1C]">Tomorrow.</span>
+            <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[#111827] sm:text-4xl">
+              Shaping <span className="text-[#EA580C]">Future-Ready</span>{' '}
+              <span className="text-[#B91C1C]">Classrooms Since 2009.</span>
             </h2>
-            <p className="mt-1.5 font-display text-base font-bold text-[#374151] sm:text-lg">
-              A Trusted Name in Educational Publishing Since 2009.
+            <p className="mt-2.5 text-sm font-semibold leading-relaxed text-[#374151] sm:text-base">
+              From Nursery to Class 8 across English &amp; Hindi medium, Kwality Publications blends
+              NEP 2020 &amp; NCF 2023 textbooks with AI-powered digital tools—trusted by schools,
+              booksellers, and distributors across India.
             </p>
+            <div className="mt-5 flex justify-center">
+              <Link
+                to="/about"
+                className="cta-shine inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#EA580C] px-6 py-2.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all hover:bg-[#B91C1C]"
+              >
+                <span>Read More About Us &amp; Our Journey</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        )}
-
-        <MobileDropdown
-          sectionId="about"
-          to="/about"
-          standalone={standalone}
-          label="Read About Us"
-          sublabel="Our mission, NEP 2020 alignment & story"
-          badge="Since 2009"
-          icon={<BookOpenCheck className="h-5 w-5" aria-hidden="true" />}
-          variant="combo3"
-        >
+        ) : (
+          <MobileDropdown
+            sectionId="about"
+            to="/about"
+            standalone={standalone}
+            label="Read About Us"
+            sublabel="Our mission, NEP 2020 alignment & story"
+            badge="Since 2009"
+            icon={<BookOpenCheck className="h-5 w-5" aria-hidden="true" />}
+            variant="combo3"
+          >
           <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-0 lg:grid-cols-12 lg:gap-10">
             {/* Card-Based Editorial Copy Column */}
             <Reveal className="lg:col-span-7">
@@ -234,6 +244,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
             </Reveal>
           </div>
         </MobileDropdown>
+        )}
       </div>
     </section>
   );

@@ -158,7 +158,7 @@ export function Header() {
                 key={item.label}
                 type="button"
                 onClick={() => handleNavClick(item.sectionId, item.path)}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-extrabold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] xl:px-3.5 xl:text-sm ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12.5px] font-extrabold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] xl:px-3 xl:text-[13px] ${
                   isActive
                     ? 'bg-[#B91C1C] text-white shadow-sm'
                     : 'text-[#111827] hover:bg-[#FEE2E2]/60 hover:text-[#991B1B]'
@@ -170,10 +170,10 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           {/* Interactive Search Pill (Desktop) */}
           <div ref={searchBoxRef} className="relative hidden xl:block">
-            <div className="flex items-center gap-2 rounded-full border-2 border-[#B91C1C]/75 bg-white px-3.5 py-1.5 shadow-2xs transition-colors focus-within:border-[#B91C1C]">
+            <div className="flex items-center gap-1.5 rounded-full border-2 border-[#B91C1C]/75 bg-white px-3 py-1.5 shadow-2xs transition-colors focus-within:border-[#B91C1C]">
               <Search className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
               <input
                 type="search"
@@ -189,9 +189,9 @@ export function Header() {
                     handleSearchSelect(searchResults[0].path);
                   }
                 }}
-                placeholder="Search books, series, topics..."
+                placeholder="Search books, series..."
                 aria-label="Search books, series, or digital topics"
-                className="w-44 bg-transparent text-xs font-bold text-[#111827] placeholder-[#6B7280] focus:outline-none"
+                className="w-32 bg-transparent text-xs font-bold text-[#111827] placeholder-[#6B7280] focus:outline-none 2xl:w-44"
               />
             </div>
 
